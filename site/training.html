@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training &amp; Onboarding Guides — ZTHR Files</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span>ZTHR Files</span><span class="badge">Training</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Tech Docs &amp; API</a>
+        <a href="security.html">Security</a>
+        <a class="active" href="training.html">Training</a>
+        <a href="https://github.com/russlittle/zthr-files">GitHub</a>
+        <a href="https://zthr.ai">Built with ZTHR →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top:0">
+      <h1>User &amp; Administrator Training Guide</h1>
+      <p class="lead">Role-based hands-on modules for everyday users, external collaborators, and administrators. Also built into every running server at <code>/apps/files/help</code>.</p>
+    </section>
+
+    <section>
+      <h2>Module 1 — Connecting Desktop, Mobile &amp; Browser WebDAV Clients</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Nextcloud Desktop, Android &amp; iOS</h3>
+          <p>1. Open the Nextcloud client and enter your ZTHR Files server URL.<br>2. Approve the browser sign-in (Login Flow v2) — each device receives its own app password.<br>3. Manage or remotely wipe lost devices anytime under <strong>Devices and apps</strong> (<code>/apps/files/devices</code>).</p>
+        </div>
+        <div class="card">
+          <h3>Browser WebDAV Tools (Obsidian, Zotero)</h3>
+          <p>Admins can set <code>FILES_CORS_ORIGINS=https://app.obsidian.md</code> so browser-based WebDAV tools connect securely with origin-scoped CORS and <code>OC-Checksum</code> exposure.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Module 2 — Organizing, Searching, Diffing &amp; Bulk Actions</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Instant Search, Tags &amp; Favorites</h3>
+          <p>Use the top search bar (<code>/apps/files?q=...</code>) to match filenames, tags, or file text. Star priority files with <code>☆</code>/<code>★</code> and filter via <strong>Favorites ★</strong> (<code>?fav=1</code>), or click column headers to sort by <em>Name</em>, <em>Size</em>, <em>Modified</em>, or <em>Uploaded</em>.</p>
+        </div>
+        <div class="card">
+          <h3>Bulk Operations &amp; Version Diff</h3>
+          <p>Select multiple checkboxes to download a <strong>Bulk ZIP</strong>, batch-tag, or batch-delete. On any versioned file, click <strong>Diff</strong> (<code>/apps/files/diff</code>) to inspect line-by-line edits and restore with one click.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Module 3 — Sharing, File Drop &amp; View-Only Links</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Anonymous File Drop</h3>
+          <p>Click <strong>Share link</strong> on a folder and check <strong>File Drop (allow upload)</strong>. External recipients can drop files at <code>/s/&lt;token&gt;</code> without an account; write-only drops (<code>permissions=4</code>) hide existing files.</p>
+        </div>
+        <div class="card">
+          <h3>View-Only Links (Hide Download)</h3>
+          <p>Check <strong>View-only (hide download)</strong> on a share link to render sandboxed inline previews while blocking raw file downloads with <code>403 Forbidden</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Module 4 — Administration, Deduplication &amp; Automation</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Delegated Group Admins &amp; Login Rename</h3>
+          <p>Delegate group management via <code>POST /ocs/v2.php/cloud/users/&lt;id&gt;/groupadmin</code> (managed in <code>/apps/files/groups</code>), or rename a user's login atomically via <code>POST /ocs/v2.php/cloud/users/&lt;id&gt;/rename</code> without breaking file IDs or shares.</p>
+        </div>
+        <div class="card">
+          <h3>Activity, Storage Dedup &amp; Flow Webhooks</h3>
+          <p>Monitor events and physical byte savings at <code>/apps/files/activity</code>, enforce link passwords/expiry via env vars, and trigger signed downstream automations with <code>FILES_WEBHOOK_URL</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div><strong>ZTHR Files</strong> (<code>FSL-1.1-ALv2</code>) · <a href="https://github.com/russlittle/zthr-files">GitHub</a> · <a href="https://zthr.ai">Built with ZTHR (zthr.ai)</a></div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

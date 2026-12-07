@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Architecture &amp; Threat Model — ZTHR Files</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span>ZTHR Files</span><span class="badge">Security</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="docs.html">Tech Docs &amp; API</a>
+        <a class="active" href="security.html">Security</a>
+        <a href="training.html">Training</a>
+        <a href="https://github.com/russlittle/zthr-files">GitHub</a>
+        <a href="https://zthr.ai">Built with ZTHR →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top:0">
+      <h1>Security Architecture &amp; Guarantees</h1>
+      <p class="lead">Built zero-trust from the ground up: strict session isolation, cryptographic integrity, permission monotonicity, and crash-safe durability.</p>
+    </section>
+
+    <section>
+      <h2>Defense-in-Depth Controls</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Authentication &amp; Scoped App Passwords</h3>
+          <p>Account passwords are hashed with <code>scrypt</code> (N=2<sup>14</sup>, r=8, p=1) and upgraded transparently on sign-in. Per-device app passwords can be scoped to read-only (<code>scope=read</code>) or a folder prefix (<code>prefix=/docs</code>), and remotely wiped at any time.</p>
+        </div>
+        <div class="card">
+          <h3>Session &amp; CSRF Hardening</h3>
+          <p>Web sessions use <code>__Host-files_session</code> cookies (<code>Secure</code>, <code>HttpOnly</code>, <code>SameSite=Lax</code>, 30-minute idle / 12-hour max). State-changing requests require both a matching origin and a per-session CSRF token; OCS endpoints enforce <code>OCS-APIRequest: true</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Reshare &amp; Link Monotonicity</h3>
+          <p>A reshare never exceeds the giver's remaining permissions. Revoking or leaving a parent share immediately kills downstream reshares and public links. Admin guardrails can enforce mandatory link passwords (<code>FILES_ENFORCE_LINK_PASSWORD</code>) and cap expiry days.</p>
+        </div>
+        <div class="card">
+          <h3>View-Only &amp; File Drop Isolation</h3>
+          <p><code>hideDownload=true</code> links block raw downloads (<code>403</code>) while rendering sandboxed previews. Write-only File Drop links (<code>permissions=4</code>) hide existing folder contents from anonymous uploaders.</p>
+        </div>
+        <div class="card">
+          <h3>Filename &amp; Content Safety</h3>
+          <p>Mac decomposed and Linux/Windows composed filenames normalize to canonical Unicode NFC. <code>.htaccess</code>, <code>.part</code>, and Windows-reserved names (<code>CON</code>, <code>NUL</code>, <code>COM1..9</code>) are rejected before storing bytes. Previews enforce strict CSP + <code>nosniff</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Crash-Safe WAL &amp; Zero Orphans</h3>
+          <p>Every state delta is <code>fsync</code>ed to the write-ahead log (or Cloud Storage generation-guarded) before acknowledging writes. Reference-safe blob cleanup ensures zero orphaned objects remain after deletions or user purges.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Signed Flow Webhooks &amp; Rate Limiting</h2>
+      <p class="sub">All failed sign-ins and password-protected public links are rate-limited per IP and per login. Outbound Flow webhooks are signed with <code>HMAC-SHA256</code>:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code>// Verify X-ZTHR-Signature on incoming Flow webhook payloads
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+const expected = 'sha256=' + createHmac('sha256', WEBHOOK_SECRET).update(rawBody).digest('hex');
+const valid = timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers['x-zthr-signature']));</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div><strong>ZTHR Files</strong> (<code>FSL-1.1-ALv2</code>) · <a href="https://github.com/russlittle/zthr-files">GitHub</a> · <a href="https://zthr.ai">Built with ZTHR (zthr.ai)</a></div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

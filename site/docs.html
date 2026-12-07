@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical Docs &amp; API Reference — ZTHR Files</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span>ZTHR Files</span><span class="badge">Tech Docs</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a class="active" href="docs.html">Tech Docs &amp; API</a>
+        <a href="security.html">Security</a>
+        <a href="training.html">Training</a>
+        <a href="https://github.com/russlittle/zthr-files">GitHub</a>
+        <a href="https://zthr.ai">Built with ZTHR →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top:0">
+      <h1>Architecture, Configuration &amp; API Reference</h1>
+      <p class="lead">Everything needed to run, configure, and integrate ZTHR Files in Docker, local disk, or serverless Cloud Run + Cloud Storage.</p>
+    </section>
+
+    <section>
+      <h2>System Architecture</h2>
+      <p class="sub">Zero runtime npm dependencies. 23 self-contained TypeScript blocks under a clean WebDAV, OCS, and Web UI protocol router.</p>
+      <div class="arch">
+        <svg viewBox="0 0 860 220" width="100%" style="max-width:860px;display:block;margin:0 auto" role="img" aria-label="ZTHR Files Architecture">
+          <rect x="10" y="25" width="175" height="170" rx="10" fill="none" stroke="currentColor" stroke-opacity=".3"/>
+          <text x="97" y="52" text-anchor="middle" fill="currentColor" font-weight="700" font-size="13">Clients</text>
+          <text x="97" y="82" text-anchor="middle" fill="currentColor" font-size="12">Nextcloud Desktop</text>
+          <text x="97" y="106" text-anchor="middle" fill="currentColor" font-size="12">Android / iOS Apps</text>
+          <text x="97" y="130" text-anchor="middle" fill="currentColor" font-size="12">Browser WebDAV + CORS</text>
+          <text x="97" y="154" text-anchor="middle" fill="currentColor" font-size="12">Web UI + File Drop</text>
+
+          <line x1="185" y1="110" x2="235" y2="110" stroke="currentColor" stroke-width="2"/>
+          <rect x="235" y="25" width="210" height="170" rx="10" fill="none" stroke="currentColor" stroke-opacity=".3"/>
+          <text x="340" y="52" text-anchor="middle" fill="currentColor" font-weight="700" font-size="13">Protocol Layer (src/)</text>
+          <text x="340" y="82" text-anchor="middle" fill="currentColor" font-size="12">Router &amp; Auth (server.ts)</text>
+          <text x="340" y="106" text-anchor="middle" fill="currentColor" font-size="12">WebDAV + PATCH (webdav.ts)</text>
+          <text x="340" y="130" text-anchor="middle" fill="currentColor" font-size="12">OCS v1/v2 + Search (ocs.ts)</text>
+          <text x="340" y="154" text-anchor="middle" fill="currentColor" font-size="12">Web UI + Diff + Bulk (web.ts)</text>
+
+          <line x1="445" y1="110" x2="495" y2="110" stroke="currentColor" stroke-width="2"/>
+          <rect x="495" y="25" width="165" height="170" rx="10" fill="none" stroke="currentColor" stroke-opacity=".3"/>
+          <text x="577" y="52" text-anchor="middle" fill="currentColor" font-weight="700" font-size="13">23 Blocks (blocks/)</text>
+          <text x="577" y="82" text-anchor="middle" fill="currentColor" font-size="12">tree · grants · leases</text>
+          <text x="577" y="106" text-anchor="middle" fill="currentColor" font-size="12">uploads · objects · dav</text>
+          <text x="577" y="130" text-anchor="middle" fill="currentColor" font-size="12">sessions · devices</text>
+          <text x="577" y="154" text-anchor="middle" fill="currentColor" font-size="12">scrypt · secheaders</text>
+
+          <line x1="660" y1="110" x2="705" y2="110" stroke="currentColor" stroke-width="2"/>
+          <rect x="705" y="25" width="145" height="170" rx="10" fill="none" stroke="currentColor" stroke-opacity=".3"/>
+          <text x="777" y="52" text-anchor="middle" fill="currentColor" font-weight="700" font-size="13">Storage</text>
+          <text x="777" y="88" text-anchor="middle" fill="currentColor" font-size="12">Local Disk WAL</text>
+          <text x="777" y="114" text-anchor="middle" fill="currentColor" font-size="12">or</text>
+          <text x="777" y="140" text-anchor="middle" fill="currentColor" font-size="12">Cloud Storage (GCS)</text>
+          <text x="777" y="164" text-anchor="middle" fill="currentColor" font-size="12">SHA-256 Dedup Blobs</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>Environment Variables</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>PORT</code></td><td><code>8080</code></td><td>HTTP listening port</td></tr>
+            <tr><td><code>FILES_STORE</code></td><td><code>disk</code></td><td>Storage backend: <code>disk</code>, <code>gcs</code>, or <code>memory</code></td></tr>
+            <tr><td><code>FILES_DIR</code></td><td><code>./data</code></td><td>Local directory for objects and WAL when <code>FILES_STORE=disk</code></td></tr>
+            <tr><td><code>FILES_BUCKET</code></td><td>—</td><td>Cloud Storage bucket name when <code>FILES_STORE=gcs</code></td></tr>
+            <tr><td><code>FILES_ADMIN</code> / <code>FILES_ADMIN_PASSWORD</code></td><td>—</td><td>Initial admin account created on first boot (min 10 chars)</td></tr>
+            <tr><td><code>FILES_CORS_ORIGINS</code></td><td>—</td><td>Comma-separated allowed WebDAV/OCS CORS origins (or <code>*</code>)</td></tr>
+            <tr><td><code>FILES_DISABLE_ZIP</code></td><td><code>false</code></td><td>Set <code>true</code> to disable folder-as-ZIP streaming downloads</td></tr>
+            <tr><td><code>FILES_ENFORCE_LINK_PASSWORD</code></td><td><code>false</code></td><td>Require passwords on all newly created public link shares</td></tr>
+            <tr><td><code>FILES_MAX_LINK_EXPIRY_DAYS</code></td><td>—</td><td>Maximum lifetime (in days) enforced on public link shares</td></tr>
+            <tr><td><code>FILES_WEBHOOK_URL</code> / <code>FILES_WEBHOOK_SECRET</code></td><td>—</td><td>Default Flow webhook target and HMAC-SHA256 signing secret</td></tr>
+            <tr><td><code>FILES_QUOTA</code> / <code>FILES_MAX_CHUNK</code></td><td>unlimited / 30 MiB</td><td>Default user storage quota and chunked upload max size</td></tr>
+            <tr><td><code>FILES_PROXY_HOPS</code></td><td><code>0</code></td><td>Trusted reverse proxy hops for <code>X-Forwarded-For</code> (<code>1</code> on Cloud Run)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Endpoints</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Surface</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>WebDAV</td><td><code>/remote.php/dav/files/&lt;user&gt;/...</code></td><td>File CRUD, <code>PROPFIND</code>, <code>PROPPATCH oc:tags/oc:favorite</code>, byte-range <code>PATCH</code> delta-sync</td></tr>
+            <tr><td>Chunked v2</td><td><code>/remote.php/dav/uploads/&lt;user&gt;/...</code></td><td>Resumable out-of-order chunks with up-front quota verification</td></tr>
+            <tr><td>Unified Search</td><td><code>GET /ocs/v2.php/search/providers/files/search?term=...</code></td><td>Instant filename, tag, MIME, and text content search</td></tr>
+            <tr><td>Activity v2</td><td><code>GET /ocs/v2.php/apps/activity/api/v2/activity</code></td><td>WAL-persisted file and share activity timeline</td></tr>
+            <tr><td>Storage Dedup</td><td><code>GET /ocs/v2.php/apps/files/api/v1/storage</code></td><td>Logical bytes, unique physical blob bytes, and dedup ratio</td></tr>
+            <tr><td>Webhooks</td><td><code>/ocs/v2.php/apps/files/api/v1/webhooks</code></td><td>Admin registration and delivery logs for signed Flow webhooks</td></tr>
+            <tr><td>File Drop</td><td><code>PUT|POST /s/&lt;token&gt;/upload/&lt;name&gt;</code></td><td>Anonymous public upload into shared File Drop folders</td></tr>
+            <tr><td>Web UI</td><td><code>/apps/files</code>, <code>/apps/files/diff</code>, <code>/apps/files/activity</code>, <code>/apps/files/about</code></td><td>Browser file manager, version diff &amp; restore, activity dashboard, feature catalog</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div><strong>ZTHR Files</strong> (<code>FSL-1.1-ALv2</code>) · <a href="https://github.com/russlittle/zthr-files">GitHub</a> · <a href="https://zthr.ai">Built with ZTHR (zthr.ai)</a></div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
