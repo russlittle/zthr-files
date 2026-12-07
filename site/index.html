@@ -3,22 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZTHR Files — Zero-PHP, Nextcloud-Compatible Cloud Storage</title>
-  <meta name="description" content="Open-source, zero-dependency, Nextcloud-compatible cloud file server with byte-range delta sync, SHA-256 checksums, instant content search, blob deduplication, and File Drop.">
+  <title>ZTHR Files — Your Own Private Cloud Drive, Ready in 60 Seconds</title>
+  <meta name="description" content="Store, search, preview, version, and share files from any computer or phone without per-seat SaaS fees or complex server maintenance. Open source and scale-to-zero.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <div class="wrap nav">
       <a class="brand" href="index.html">
+        <span class="logo-mark">ZF</span>
         <span>ZTHR Files</span>
-        <span class="badge">FSL-1.1-ALv2 · 0 Runtime Deps</span>
+        <span class="badge">Open Source</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="active" href="index.html">Overview</a>
-        <a href="#comparison">vs. Nextcloud</a>
-        <a href="#opex">Operating Cost</a>
-        <a href="docs.html">Tech Docs &amp; API</a>
+        <a href="#how">How It Works</a>
+        <a href="#opex">Cost Savings</a>
+        <a href="#comparison">Compare</a>
+        <a href="docs.html">Tech Docs</a>
         <a href="security.html">Security</a>
         <a href="training.html">Training</a>
         <a href="https://github.com/russlittle/zthr-files">GitHub</a>
@@ -27,126 +29,192 @@
     </div>
   </header>
 
+  <div class="hero-bg">
+    <main class="wrap">
+      <section class="hero" style="border-top:0">
+        <div>
+          <div class="eyebrow">Private Cloud Storage · $0 Idle Compute</div>
+          <h1>Your own private cloud drive. Zero per-seat tax.</h1>
+          <p class="lead">
+            Store, search inside documents, preview safely, track versions, and share files with clients—from any laptop or phone—without paying Dropbox/Google per-user fees or babysitting fragile servers.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#quickstart">Start in 60 Seconds</a>
+            <a class="btn" href="https://files-567326777025.us-central1.run.app/login">Open Live Demo Server</a>
+            <a class="btn" href="https://github.com/russlittle/zthr-files">View Source on GitHub</a>
+          </div>
+          <p class="trust-note">
+            Free &amp; open source (<code>FSL-1.1-ALv2</code>) · Works with existing Desktop, iOS &amp; Android sync apps · <a href="https://zthr.ai">Built with ZTHR</a>
+          </p>
+        </div>
+
+        <div class="mockup" aria-label="ZTHR Files workspace preview">
+          <div class="mock-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="mock-url">files.yourcompany.com/apps/files</div>
+            <span class="chip">★ Favorites</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-bar">
+              <div class="mock-search">Search files, #tags, or text inside docs…</div>
+              <span class="mock-pill">+ Upload</span>
+              <span class="mock-pill">Bulk ZIP</span>
+            </div>
+            <div class="mock-row">
+              <div class="mock-name">★ Q4-Launch-Plan.md <span class="chip">#launch</span> <span class="chip">3 versions</span></div>
+              <div class="mock-acts"><span class="mock-btn">Diff</span><span class="mock-btn">Share</span></div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-name">Client-Uploads/ <span class="chip">File Drop</span></div>
+              <div class="mock-acts"><span class="mock-btn">ZIP</span><span class="mock-btn">Link</span></div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-name">Contract-Signed.pdf <span class="chip">View-only</span></div>
+              <div class="mock-acts"><span class="mock-btn">Preview</span><span class="mock-btn">Share</span></div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-name">Design-Assets-2GB.zip <span class="chip">99.8% delta</span></div>
+              <div class="mock-acts"><span class="mock-btn">SHA-256 ✓</span></div>
+            </div>
+            <div class="mock-foot">
+              <span>12.4 GB logical · 8.1 GB stored (35% dedup saved)</span>
+              <span class="pass">0 orphaned files</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
   <main class="wrap">
-    <section class="hero" style="border-top:0">
-      <div class="eyebrow">Open Source · Nextcloud 32 Protocol Compatible · Scale to Zero</div>
-      <h1>Nextcloud-compatible cloud files, without PHP, MySQL, or server bloat.</h1>
-      <p class="lead">
-        <strong>ZTHR Files</strong> is a clean-room TypeScript file server for Docker, local disk, or serverless Google Cloud Run &amp; Cloud Storage.
-        Unchanged Nextcloud Desktop, Android, iOS, and WebDAV apps connect and sync out of the box—while delivering 25 community-requested features Nextcloud users have waited years for.
-      </p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/russlittle/zthr-files">Get ZTHR Files on GitHub</a>
-        <a class="btn" href="https://files-567326777025.us-central1.run.app/login">Live Cloud Run Instance</a>
-        <a class="btn" href="docs.html">Read Tech Docs</a>
-        <a class="btn" href="https://zthr.ai">Built with ZTHR ↗</a>
+    <section id="how">
+      <h2>How it works in 3 simple steps</h2>
+      <p class="sub">You don't need to be a Linux sysadmin. ZTHR Files runs as a single lightweight program with zero external databases to configure.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Launch your private drive</h3>
+          <p>Run one command on your laptop, a $5 VPS, Docker, or Google Cloud Run. No MySQL, no Postgres, no Redis, and no PHP setup.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Connect your devices</h3>
+          <p>Use the clean web workspace in any browser, or connect Windows, macOS, Linux, iOS, and Android sync folders with one-click browser approval.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Share with clients &amp; teams</h3>
+          <p>Send password-protected links, block downloads with view-only previews, or open a File Drop folder so clients can send files without creating an account.</p>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat"><strong>99.80%</strong><span>Wire bytes saved via byte-range <code>PATCH</code> delta-sync</span></div>
-        <div class="stat"><strong>$0 Idle</strong><span>Scale-to-zero Cloud Run compute; 0 PHP/Redis/DB containers</span></div>
-        <div class="stat"><strong>25 Features</strong><span>Unified search, File Drop, Dedup, Diff, Webhooks &amp; more</span></div>
-        <div class="stat"><strong>107 / 107</strong><span>Protocol, <code>litmus</code>, <code>nextcloudcmd</code> sync &amp; WAL tests passing</span></div>
+    </section>
+
+    <section>
+      <h2>Built for real workflows</h2>
+      <p class="sub">Whether you're replacing a $20/user/month SaaS drive or escaping a slow legacy self-hosted setup, ZTHR Files stays fast and predictable.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Freelancers &amp; Agencies</span>
+          <h3>Collect &amp; deliver client files effortlessly</h3>
+          <p>Send a <strong>File Drop</strong> link so clients upload large deliverables without registering, or share <strong>View-Only</strong> links that let them review proofs without downloading raw files.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Teams &amp; Engineering</span>
+          <h3>Zero maintenance, full auditability</h3>
+          <p>Automatic duplicate removal, instant search inside text/markdown/JSON files, side-by-side version diffs, and signed webhooks whenever files change.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Privacy-First Individuals</span>
+          <h3>Your bucket, your rules, pennies a month</h3>
+          <p>Keep photos, tax docs, and notes in your own storage bucket. When nobody is syncing, serverless compute scales to zero ($0.00/mo).</p>
+        </div>
       </div>
     </section>
 
     <section id="quickstart">
-      <h2>Deploy in 30 seconds</h2>
-      <p class="sub">No build step, no PHP-FPM, no separate database container. Point your existing Nextcloud Desktop, iOS, or Android app at <code>http://localhost:8080</code>.</p>
+      <h2>Start in 60 seconds</h2>
+      <p class="sub">Pick Docker Compose or run directly with Node.js 22.18+. Your first admin account is ready immediately at <code>http://localhost:8080/login</code>.</p>
       <div class="code-wrap">
         <button class="copy-btn" type="button">Copy</button>
         <pre><code>git clone https://github.com/russlittle/zthr-files.git
 cd zthr-files
 
-# Option 1: Run directly on Node 22.18+ (0 npm runtime dependencies)
+# Run directly on Node 22.18+ (0 runtime npm dependencies)
 FILES_STORE=disk FILES_DIR=./data FILES_ADMIN=admin FILES_ADMIN_PASSWORD='change-this-long-password' node src/main.ts
 
-# Option 2: Docker Compose
-FILES_ADMIN_PASSWORD='change-this-long-password' docker compose up --build
+# Or with Docker Compose:
+FILES_ADMIN_PASSWORD='change-this-long-password' docker compose up --build</code></pre>
+      </div>
+    </section>
 
-# Verify locally: tests, docs freshness hook, and 9-point superiority scorecard
-npm test &amp;&amp; node tools/docs-check.ts &amp;&amp; node tools/superiority.ts</code></pre>
+    <section id="opex">
+      <h2>See how much you save every month</h2>
+      <p class="sub">No per-seat pricing, no database server, and automatic SHA-256 deduplication means you pay only for the unique bytes you actually store.</p>
+      <div class="calc">
+        <div>
+          <label for="opex-gb">Total Files Stored: <span id="opex-gb-val">100 GB</span></label>
+          <input id="opex-gb" type="range" min="10" max="2000" step="10" value="100">
+          <label for="opex-users" style="margin-top:1rem">Team Size: <span id="opex-users-val">10 users</span></label>
+          <input id="opex-users" type="range" min="1" max="100" step="1" value="10">
+          <label for="opex-dedup" style="margin-top:1rem">Duplicate Files Saved: <span id="opex-dedup-val">20%</span></label>
+          <input id="opex-dedup" type="range" min="0" max="60" step="5" value="20">
+        </div>
+        <div class="calc-out">
+          <span class="sub" style="margin:0">Estimated ZTHR Files Cost (Cloud Run + GCS)</span>
+          <div class="big" id="zthr-cost">$1.60/mo</div>
+          <div id="zthr-detail" class="sub" style="margin:0;font-size:.86rem">80 GB physical GCS ($1.60) + $0.00 scale-to-zero Cloud Run</div>
+          <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:.6rem 0">
+          <span class="sub" style="margin:0;font-size:.86rem">Typical always-on Nextcloud VM + DB + Redis: <strong id="nc-cost">~$58/mo</strong></span>
+          <span class="sub" style="margin:0;font-size:.86rem">Typical per-seat cloud drive ($15/user/mo): <strong id="saas-cost">$150/mo</strong></span>
+        </div>
       </div>
     </section>
 
     <section id="comparison">
       <h2>Heads-up comparison: ZTHR Files vs. Stock Nextcloud 32</h2>
-      <p class="sub">Measured live on every commit via <code>node tools/superiority.ts</code> alongside CI <code>litmus</code>, <code>nextcloudcmd</code> sync, and 25,000-file load benchmarks.</p>
+      <p class="sub">ZTHR Files speaks the same desktop/mobile sync protocol as Nextcloud 32, while replacing the heavy PHP/MySQL/Redis stack with a faster, safer, zero-dependency core.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Dimension</th><th>Stock Nextcloud 32</th><th>ZTHR Files</th><th>Verdict</th></tr>
+            <tr><th>Capability</th><th>Stock Nextcloud 32</th><th>ZTHR Files</th><th>Result</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Runtime &amp; Stack</strong></td><td>PHP-FPM + Apache/Nginx + MySQL/Postgres + Redis + Cron</td><td>Single Node.js ≥22.18 process, <strong>0 runtime npm deps</strong></td><td class="pass">Simpler, faster cold start</td></tr>
-            <tr><td><strong>Delta-Sync (<code>server#417</code>)</strong></td><td>Full file re-upload (2,097,152 bytes on 2 MiB edit)</td><td>Byte-range <code>PATCH</code> splices 4,096 bytes (<strong>99.80% saved</strong>)</td><td class="pass">ZTHR Files wins</td></tr>
-            <tr><td><strong>Integrity Checksums (<code>server#11138</code>)</strong></td><td>Opt-in / client-supplied only</td><td>Always computed &amp; verified (<code>SHA-256</code> + <code>MD5</code> via <code>OC-Checksum</code>)</td><td class="pass">ZTHR Files wins</td></tr>
-            <tr><td><strong>Timestamps (<code>server#15192</code>, <code>#22278</code>)</strong></td><td><code>mtime</code> lost on some ops; no <code>upload_time</code> sort</td><td>Preserved on <code>COPY</code>/restore + independent <code>nc:upload_time</code></td><td class="pass">ZTHR Files wins</td></tr>
-            <tr><td><strong>Full-Text &amp; Metadata Search</strong></td><td>Requires Elasticsearch + <code>fulltextsearch</code> PHP setup</td><td>Built-in zero-config filename, tag, MIME &amp; content search</td><td class="pass">ZTHR Files wins</td></tr>
-            <tr><td><strong>Storage Deduplication</strong></td><td>Stores duplicate blobs per file &amp; copy</td><td>Content-addressed <code>SHA-256</code> &amp; copy-on-write deduplication</td><td class="pass">ZTHR Files wins</td></tr>
-            <tr><td><strong>WebDAV CORS &amp; Tags (<code>#3131</code>, <code>#1291</code>)</strong></td><td>No native WebDAV CORS; limited tag sync</td><td>Origin-scoped <code>FILES_CORS_ORIGINS</code> + <code>PROPPATCH oc:tags</code></td><td class="pass">ZTHR Files wins</td></tr>
-            <tr><td><strong>File Drop &amp; View-Only Links</strong></td><td>Basic link shares; limited view-only enforcement</td><td>Write-only File Drop + <code>hideDownload</code> (<code>403</code> download, <code>200</code> preview)</td><td class="pass">ZTHR Files wins</td></tr>
-            <tr><td><strong>Crash Durability</strong></td><td>DB + filesystem can drift and orphan blobs</td><td><code>fsync</code> WAL before ACK + reference-safe zero-orphan cleanup</td><td class="pass">ZTHR Files wins</td></tr>
-            <tr><td><strong>Non-File Suite (CalDAV/Talk/Weather)</strong></td><td>Full Nextcloud Hub groupware suite</td><td>Intentionally omitted (focused file &amp; sync server)</td><td class="warn">Nextcloud if you need Hub</td></tr>
+            <tr><td><strong>Setup &amp; Stack</strong></td><td>PHP-FPM + Apache/Nginx + MySQL/Postgres + Redis + Cron</td><td>Single Node.js ≥22.18 process, <strong>0 runtime deps</strong></td><td class="pass">60-second setup</td></tr>
+            <tr><td><strong>Large File Edits (<code>server#417</code>)</strong></td><td>Re-uploads the whole 2 MiB file</td><td><code>PATCH</code> delta-sync sends only 4 KiB (<strong>99.80% saved</strong>)</td><td class="pass">500× less bandwidth</td></tr>
+            <tr><td><strong>File Integrity (<code>server#11138</code>)</strong></td><td>Opt-in / client-supplied only</td><td>Always computes &amp; verifies <code>SHA-256</code> + <code>MD5</code></td><td class="pass">Zero silent corruption</td></tr>
+            <tr><td><strong>Search Inside Files</strong></td><td>Needs separate Elasticsearch + plugin setup</td><td>Instant built-in filename, tag &amp; content search</td><td class="pass">Works out of the box</td></tr>
+            <tr><td><strong>Duplicate Files</strong></td><td>Stores duplicate copies on disk</td><td>Automatic SHA-256 &amp; copy-on-write deduplication</td><td class="pass">Lower storage bills</td></tr>
+            <tr><td><strong>Client File Drop &amp; View-Only</strong></td><td>Basic shares; limited view-only controls</td><td>Write-only File Drop + <code>hideDownload</code> preview links</td><td class="pass">Safer client sharing</td></tr>
+            <tr><td><strong>Crash Safety</strong></td><td>DB and disk files can drift</td><td>Write-ahead log <code>fsync</code>ed before every ACK</td><td class="pass">Zero orphaned blobs</td></tr>
+            <tr><td><strong>Calendar / Contacts / Talk</strong></td><td>Full groupware suite included</td><td>Intentionally omitted (focused file &amp; sync drive)</td><td class="warn">Lean by design</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="opex">
-      <h2>Operating expense (OpEx) expectations</h2>
-      <p class="sub">Because ZTHR Files has no database, no Redis, and scales to zero on Cloud Run, idle compute costs <strong>$0.00/mo</strong>. You pay only for Cloud Storage bytes (or a single tiny $4–$6/mo VPS).</p>
-      <div class="calc">
-        <div>
-          <label for="opex-gb">Logical Data Stored: <span id="opex-gb-val">100 GB</span></label>
-          <input id="opex-gb" type="range" min="10" max="2000" step="10" value="100">
-          <label for="opex-users" style="margin-top:1rem">Active Users: <span id="opex-users-val">10 users</span></label>
-          <input id="opex-users" type="range" min="1" max="100" step="1" value="10">
-          <label for="opex-dedup" style="margin-top:1rem">Expected Deduplication Savings: <span id="opex-dedup-val">20%</span></label>
-          <input id="opex-dedup" type="range" min="0" max="60" step="5" value="20">
-        </div>
-        <div class="calc-out">
-          <span class="sub" style="margin:0">Estimated ZTHR Files (Cloud Run + GCS)</span>
-          <div class="big" id="zthr-cost">$1.60/mo</div>
-          <div id="zthr-detail" class="sub" style="margin:0;font-size:.86rem">80 GB physical GCS ($1.60) + $0.00 scale-to-zero Cloud Run</div>
-          <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:.6rem 0">
-          <span class="sub" style="margin:0;font-size:.86rem">Typical always-on Nextcloud VM + Managed DB + Redis: <strong id="nc-cost">~$58/mo</strong></span>
-        </div>
-      </div>
-    </section>
-
     <section id="features">
-      <h2>All 25 features, verified on every commit</h2>
-      <p class="sub">Filter by area below, or inspect the live catalog inside any running server at <code>/apps/files/about</code>.</p>
+      <h2>All 25 features included</h2>
+      <p class="sub">Filter by category below, or open <code>/apps/files/about</code> inside any running server.</p>
       <div class="filter-bar">
-        <button class="pill active" type="button" data-filter="all">All (25)</button>
+        <button class="pill active" type="button" data-filter="all">All Features</button>
         <button class="pill" type="button" data-filter="sync">Sync &amp; Storage</button>
         <button class="pill" type="button" data-filter="sharing">Sharing &amp; File Drop</button>
-        <button class="pill" type="button" data-filter="ux">Productivity &amp; Search</button>
+        <button class="pill" type="button" data-filter="ux">Search &amp; Productivity</button>
         <button class="pill" type="button" data-filter="security">Security &amp; Admin</button>
       </div>
       <div class="grid">
-        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>WebDAV &amp; Chunked Upload v2</h3><p>Unchanged Nextcloud Desktop, Android, iOS, and WebDAV apps sync with resumable out-of-order chunks.</p></div>
-        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>Binary Delta-Sync Patching</h3><p>Byte-range <code>PATCH</code> splices edits into large files while keeping prior versions intact.</p></div>
-        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>End-to-End SHA-256 Checksums</h3><p>Computes and verifies <code>SHA256</code>, <code>SHA1</code>, <code>MD5</code>, and <code>ADLER32</code> via <code>OC-Checksum</code>.</p></div>
-        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>Content-Addressed Deduplication</h3><p>Deduplicates identical <code>SHA-256</code> uploads and copy-on-write copies with reference-safe cleanup.</p></div>
-        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>Labelled Versions &amp; Trash</h3><p>Overwrites keep labelled versions; deletes go to trash with same-ID restore and retention sweeps.</p></div>
-        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>Incremental Change-Feed Cursor</h3><p>Lightweight polling endpoint (<code>/apps/files/api/v1/changes?since=</code>) returning touched nodes only.</p></div>
-        <div class="card" data-cat="sharing"><span class="tag">Sharing</span><h3>Anonymous File Drop Links</h3><p>Write-only or read/write folder upload links (<code>/s/&lt;token&gt;/upload</code>) with zero account needed.</p></div>
-        <div class="card" data-cat="sharing"><span class="tag">Sharing</span><h3>View-Only Links (Hide Download)</h3><p><code>hideDownload=true</code> renders sandboxed inline previews while blocking raw downloads with <code>403</code>.</p></div>
-        <div class="card" data-cat="sharing"><span class="tag">Sharing</span><h3>Person, Group &amp; Link Shares</h3><p>OCS v1/v2 sharing where reshares never exceed giver rights; edit passwords and expiry in UI.</p></div>
-        <div class="card" data-cat="sharing"><span class="tag">Sharing</span><h3>Enforced Share Policy Guardrails</h3><p>Mandatory link passwords (<code>FILES_ENFORCE_LINK_PASSWORD</code>) and max link lifetimes.</p></div>
-        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>Instant Unified &amp; Content Search</h3><p>Zero-config search across filenames, tags, MIME types, and text/markdown/JSON content.</p></div>
-        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>Side-by-Side Version Diff</h3><p>Line-by-line diff viewer (<code>/apps/files/diff</code>) with one-click version restore.</p></div>
-        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>Multi-Select Bulk Operations</h3><p>Batch ZIP download, batch tagging, or batch delete via checkboxes (<code>POST /apps/files/bulk</code>).</p></div>
-        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>Upload Date &amp; Sorting</h3><p>Tracks <code>uploadedAt</code> separately from <code>mtime</code>; sort by Name, Size, Modified, or Uploaded.</p></div>
-        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>File Tags &amp; Starred Favorites</h3><p>WebDAV <code>oc:tags</code> &amp; <code>oc:favorite</code> sync, tag search, and <code>?fav=1</code> filtering.</p></div>
-        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>Folder-as-ZIP &amp; Safe Previews</h3><p>Streaming folder ZIPs (with admin toggle/cap) and sandboxed <code>nosniff</code> previews.</p></div>
-        <div class="card" data-cat="security"><span class="tag">Security &amp; Admin</span><h3>Real-Time Activity &amp; Audit Feed</h3><p>WAL-persisted timeline of creates, updates, shares, tags, and drops via OCS Activity v2.</p></div>
-        <div class="card" data-cat="security"><span class="tag">Security &amp; Admin</span><h3>Signed Flow Event Webhooks</h3><p><code>HMAC-SHA256</code> signed JSON webhooks (<code>X-ZTHR-Signature</code>) with delivery tracking.</p></div>
-        <div class="card" data-cat="security"><span class="tag">Security &amp; Admin</span><h3>Scoped App Passwords &amp; Wipe</h3><p>Issue read-only or folder-prefixed device tokens and remotely wipe lost devices.</p></div>
-        <div class="card" data-cat="security"><span class="tag">Security &amp; Admin</span><h3>Atomic Login-Name Rename</h3><p>Rename user logins cleanly without breaking file IDs, shares, versions, or tokens.</p></div>
-        <div class="card" data-cat="security"><span class="tag">Security &amp; Admin</span><h3>Delegated Group Admins</h3><p>Delegate group membership management to non-admin group leads.</p></div>
-        <div class="card" data-cat="security"><span class="tag">Security &amp; Admin</span><h3>WebDAV CORS &amp; Crash-Safe WAL</h3><p>Origin-scoped <code>FILES_CORS_ORIGINS</code>, <code>fsync</code> WAL, scrypt auth, and <code>__Host-</code> cookies.</p></div>
+        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>Desktop &amp; Mobile Sync</h3><p>Connect unchanged Windows, macOS, Linux, iOS, and Android sync apps with resumable chunked uploads.</p></div>
+        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>99.8% Smaller Edits (Delta-Sync)</h3><p>Only changed byte ranges transfer over the wire while preserving the previous version.</p></div>
+        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>Automatic SHA-256 Verification</h3><p>Every upload and download is checksummed automatically so nothing is ever corrupted in transit.</p></div>
+        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>Smart Deduplication</h3><p>Identical uploads and copies share one physical blob—saving disk and cloud storage automatically.</p></div>
+        <div class="card" data-cat="sync"><span class="tag">Sync &amp; Storage</span><h3>Version History &amp; Safe Trash</h3><p>Labelled versions and 30-day trash with same-ID restore and automatic retention cleanup.</p></div>
+        <div class="card" data-cat="sharing"><span class="tag">Sharing</span><h3>Anonymous File Drop Links</h3><p>Let clients or students drop files into a shared folder without creating an account.</p></div>
+        <div class="card" data-cat="sharing"><span class="tag">Sharing</span><h3>View-Only Links (Hide Download)</h3><p>Share documents for inline browser preview while blocking raw file downloads.</p></div>
+        <div class="card" data-cat="sharing"><span class="tag">Sharing</span><h3>Enforced Password &amp; Expiry Rules</h3><p>Admins can require passwords and maximum lifetimes on every external link.</p></div>
+        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>Instant Content &amp; Tag Search</h3><p>Search across filenames, tags, and text/markdown/JSON contents in milliseconds.</p></div>
+        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>Side-by-Side Version Diff</h3><p>Compare edits line-by-line in the browser and restore any prior version in one click.</p></div>
+        <div class="card" data-cat="ux"><span class="tag">Productivity</span><h3>Bulk ZIP, Tag &amp; Delete</h3><p>Select multiple files or folders to download a single ZIP, batch-tag, or clean up.</p></div>
+        <div class="card" data-cat="security"><span class="tag">Security &amp; Admin</span><h3>Activity Audit &amp; Signed Webhooks</h3><p>Real-time activity feed plus HMAC-SHA256 signed webhooks for automated workflows.</p></div>
       </div>
     </section>
   </main>
@@ -154,11 +222,11 @@ npm test &amp;&amp; node tools/docs-check.ts &amp;&amp; node tools/superiority.t
   <footer>
     <div class="wrap foot-grid">
       <div>
-        <strong>ZTHR Files</strong> (<code>FSL-1.1-ALv2</code>) · Clean-room Nextcloud-compatible cloud storage ·
+        <strong>ZTHR Files</strong> · Open source (<code>FSL-1.1-ALv2</code>) ·
         <a href="https://github.com/russlittle/zthr-files">GitHub</a> ·
         <a href="https://zthr.ai">Built with ZTHR (zthr.ai)</a>
       </div>
-      <div style="display:flex;gap:1rem">
+      <div style="display:flex;gap:1.1rem">
         <a href="docs.html">Tech Docs</a>
         <a href="security.html">Security</a>
         <a href="training.html">Training</a>

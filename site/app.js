@@ -53,6 +53,8 @@ if (gbInput && usersInput && dedupInput) {
     document.getElementById('zthr-cost').textContent = `$${zthrTotal.toFixed(2)}/mo`;
     document.getElementById('zthr-detail').textContent = `${physicalGb.toFixed(0)} GB physical GCS ($${gcsCost.toFixed(2)}) + $${runCompute.toFixed(2)} scale-to-zero Cloud Run`;
     document.getElementById('nc-cost').textContent = `~$${ncTotal.toFixed(0)}/mo`;
+    const saasEl = document.getElementById('saas-cost');
+    if (saasEl) saasEl.textContent = `$${(users * 15).toLocaleString()}/mo`;
   };
   gbInput.addEventListener('input', update);
   usersInput.addEventListener('input', update);
