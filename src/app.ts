@@ -77,6 +77,8 @@ export interface Options {
   /** Optional default Flow webhook URL and HMAC secret. */
   readonly webhookUrl?: string;
   readonly webhookSecret?: string;
+  /** Optional public demo credentials shown on /login when FILES_DEMO=1. */
+  readonly demoLogin?: { readonly user: string; readonly password: string };
 }
 
 /**
@@ -169,6 +171,10 @@ export class Files {
 
   get maxLinkExpiryDays(): number | null {
     return this.o.maxLinkExpiryDays ?? null;
+  }
+
+  get demoLogin(): { readonly user: string; readonly password: string } | undefined {
+    return this.o.demoLogin;
   }
 
   get instance(): string {

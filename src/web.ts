@@ -189,14 +189,15 @@ const page = (status: number, title: string, body: string, who?: { person: Perso
   body: shell(title, body, who),
 });
 
-const loginForm = (next: string, err = '', user = '', status = err ? 401 : 200, headers: Record<string, string> = {}) =>
+const loginForm = (next: string, err = '', user = '', status = err ? 401 : 200, headers: Record<string, string> = {}, demo?: { readonly user: string; readonly password: string }) =>
   page(status, 'Sign in', `<div class="auth-card"><h1>Sign in to ZTHR Files</h1>
 <p class="muted" style="margin-top:0">Fast, zero-bloat personal and team cloud storage. Sign in with the account created by your administrator (or <code>FILES_ADMIN</code> on first start).</p>
 ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}<form method="post" action="/login">
 <input type="hidden" name="next" value="${esc(next)}">
 <p><label for="user">Login name</label><input type="text" id="user" name="user" autocomplete="username" required value="${esc(user)}" style="width:100%"></p>
 <p><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required style="width:100%"></p>
-<p style="margin-bottom:0"><button class="primary" type="submit" style="width:100%">Sign in</button></p></form></div>
+<p style="margin-bottom:0"><button class="primary" type="submit" style="width:100%">Sign in</button></p></form>
+${demo ? `<div style="margin-top:1.1rem;padding:.85rem 1rem;border-radius:10px;background:var(--hover);border:1px solid var(--line)"><strong style="display:block;margin-bottom:.25rem">Try the Live Demo</strong><span class="muted">Login: <code>${esc(demo.user)}</code> · Password: <code>${esc(demo.password)}</code></span><p style="margin:.55rem 0 0"><button type="button" id="fill-demo" data-user="${esc(demo.user)}" data-pass="${esc(demo.password)}">Fill Demo Credentials</button></p></div>` : ''}</div>
 <div class="note" style="max-width:40rem;margin-top:1.5rem">
   <strong>New to ZTHR Files?</strong>
   <ul style="margin:.4rem 0 0;padding-left:1.2rem">
@@ -223,7 +224,7 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
   if (p === '/apps/theming/img/background/zthr-bg.svg' && r.method === 'GET') {
     return { status: 200, headers: { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }, body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f2f46"/><stop offset="100%" stop-color="#1f5f8b"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/></svg>' };
   }
-  if (p === '/login' && r.method === 'GET') return webSession(files, r) ? { status: 303, headers: { location: '/apps/files' } } : loginForm(safeNext(r.url.searchParams.get('next') ?? undefined));
+  if (p === '/login' && r.method === 'GET') return webSession(files, r) ? { status: 303, headers: { location: '/apps/files' } } : loginForm(safeNext(r.url.searchParams.get('next') ?? undefined), '', '', 200, {}, files.demoLogin);
   if (p === '/login' && r.method === 'POST') {
     const f = await fields(r);
     try {
@@ -726,6 +727,13 @@ const SCRIPT = `(() => {
     const next = cur === 'dark' ? 'light' : 'dark';
     localStorage.setItem('zthr-theme', next);
     apply(next);
+  });
+  const fill = document.getElementById('fill-demo');
+  if (fill) fill.addEventListener('click', () => {
+    const u = document.getElementById('user');
+    const p = document.getElementById('password');
+    if (u) u.value = fill.dataset.user || '';
+    if (p) p.value = fill.dataset.pass || '';
   });
   const form = document.getElementById('up');
   if (!form) return;

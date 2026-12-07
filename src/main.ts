@@ -49,8 +49,10 @@ async function main() {
   const maxLinkExpiryDays = env['FILES_MAX_LINK_EXPIRY_DAYS'] ? Math.max(1, Number(env['FILES_MAX_LINK_EXPIRY_DAYS']) || 0) || null : null;
   const webhookUrl = env['FILES_WEBHOOK_URL']?.trim() || undefined;
   const webhookSecret = env['FILES_WEBHOOK_SECRET']?.trim() || undefined;
+  const demoOn = env['FILES_DEMO'] ? ['1', 'true', 'yes'].includes(env['FILES_DEMO'].toLowerCase()) : false;
+  const demoLogin = demoOn ? { user: env['FILES_DEMO_USER']?.trim() || 'demo', password: env['FILES_DEMO_PASSWORD']?.trim() || 'ZthrDemoPass123!' } : undefined;
   const corsOrigins = env['FILES_CORS_ORIGINS'] ? env['FILES_CORS_ORIGINS'].split(',').map((s) => s.trim()).filter(Boolean) : [];
-  const files = new Files(state, objects, { defaultQuota: env['FILES_QUOTA'] ? quotaBytes(env['FILES_QUOTA']) : null, zipDownloads, enforceLinkPassword, maxLinkExpiryDays, ...(webhookUrl ? { webhookUrl } : {}), ...(webhookSecret ? { webhookSecret } : {}), ...(maxChunk ? { maxChunk } : {}) });
+  const files = new Files(state, objects, { defaultQuota: env['FILES_QUOTA'] ? quotaBytes(env['FILES_QUOTA']) : null, zipDownloads, enforceLinkPassword, maxLinkExpiryDays, ...(webhookUrl ? { webhookUrl } : {}), ...(webhookSecret ? { webhookSecret } : {}), ...(demoLogin ? { demoLogin } : {}), ...(maxChunk ? { maxChunk } : {}) });
   if (!files.people().length) {
     const id = env['FILES_ADMIN'];
     const pw = env['FILES_ADMIN_PASSWORD'];
@@ -58,6 +60,22 @@ async function main() {
     await files.addPerson(id, pw, { admin: true });
     await state.flush();
     log({ severity: 'NOTICE', message: `created the first admin, ${id}` });
+  }
+  if (demoLogin && !files.person(demoLogin.user)) {
+    await files.addPerson(demoLogin.user, demoLogin.password, { display: 'Demo User', quota: 100 * 1024 * 1024 });
+    const putTxt = async (path: string, body: string) => {
+      const b = await objects.put((async function* () { yield Buffer.from(body, 'utf8'); })());
+      return files.commitFile(demoLogin.user, path, b, { mime: 'text/markdown' });
+    };
+    await putTxt('/Welcome.md', '# Welcome to ZTHR Files\n\nTry searching for **quantum-safe**, starring favorites, tagging files, creating File Drop or View-Only links, or inspecting version diffs!\n');
+    await putTxt('/Q4-Launch-Plan.md', '# Q4 Launch Plan\n\n- Milestone 1: Core sync\n- Milestone 2: Delta-sync PATCH\n');
+    const { node: plan } = await putTxt('/Q4-Launch-Plan.md', '# Q4 Launch Plan\n\n- Milestone 1: Core sync\n- Milestone 2: Quantum-safe SHA-256 & delta-sync PATCH\n- Milestone 3: Zero-PHP Cloud Run scale-to-zero\n');
+    await files.setTags(demoLogin.user, '/Q4-Launch-Plan.md', ['launch', 'demo']);
+    files.setFavorite(demoLogin.user, plan, true);
+    await files.mkdir(demoLogin.user, '/Client-DropBox');
+    await putTxt('/Client-DropBox/README.txt', 'Share this folder with File Drop enabled so clients can upload without signing in.\n');
+    await state.flush();
+    log({ severity: 'NOTICE', message: `seeded demo account ${demoLogin.user}` });
   }
   const port = Number(env['PORT'] ?? 8080);
   const server = await serve(files, port, { ...(env['FILES_ORIGIN'] ? { origin: env['FILES_ORIGIN'] } : {}), ...(corsOrigins.length ? { corsOrigins } : {}), proxyHops: Number(env['FILES_PROXY_HOPS'] ?? 0) || 0, log });
