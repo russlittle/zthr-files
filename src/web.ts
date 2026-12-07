@@ -155,26 +155,28 @@ export function cookieAuth(files: Files, r: Req, origin: string): boolean {
 const shell = (title: string, body: string, who?: { person: Person; csrf: string }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ZTHR Files</title>
 <style>
-:root{color-scheme:light dark;--fg:#0f172a;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--accent:#2563eb;--accent2:#4f46e5;--muted:#475569;--hover:#f1f5f9}
-@media (prefers-color-scheme:dark){:root{--fg:#f8fafc;--bg:#070b14;--card:#0f172a;--line:#1e293b;--accent:#60a5fa;--accent2:#818cf8;--muted:#94a3b8;--hover:#1e293b}}
-*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.5rem;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
-header strong{font-size:1.1rem;letter-spacing:-.01em}header nav{display:flex;gap:.85rem;flex-wrap:wrap;font-size:.92rem;font-weight:600}header nav a{color:var(--muted);text-decoration:none}header nav a:hover{color:var(--accent)}header form{margin:0}main{max-width:68rem;margin:0 auto;padding:1.75rem 1.25rem}
-h1{font-size:1.6rem;margin:0 0 .35rem;letter-spacing:-.02em}nav ol{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;padding:0;margin:0 0 1.1rem}nav li+li::before{content:"/";margin-right:.25rem;color:var(--muted)}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 16px -4px rgba(15,23,42,.06)}
-th,td{text-align:left;padding:.65rem .85rem;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--hover)}
+:root{color-scheme:light dark;--fg:#0f172a;--bg:#f4f7fb;--card:#fff;--line:#dbe3ee;--accent:#4f46e5;--accent2:#06b6d4;--muted:#475569;--hover:#eef2ff}
+@media (prefers-color-scheme:dark){:root{--fg:#f8fafc;--bg:#090d1a;--card:#11192e;--line:rgba(148,163,184,.2);--accent:#6366f1;--accent2:#06b6d4;--muted:#94a3b8;--hover:#1e293b}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(800px 320px at 15% 0%,rgba(99,102,241,.10),transparent 65%),radial-gradient(700px 300px at 85% 0%,rgba(6,182,212,.09),transparent 65%),var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;min-height:100vh}
+header{background:rgba(9,13,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(148,163,184,.2);position:sticky;top:0;z-index:20;color:#f8fafc}
+.hwrap{max-width:74rem;margin:0 auto;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header strong{font-size:1.12rem;letter-spacing:-.01em}header nav{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem;font-weight:600}header nav a{color:#cbd5e1;text-decoration:none}header nav a:hover{color:#fff}header form{margin:0}main{max-width:74rem;margin:0 auto;padding:2rem}
+h1{font-size:1.75rem;margin:0 0 .4rem;letter-spacing:-.025em}nav ol{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;padding:0;margin:0 0 1.1rem}nav li+li::before{content:"/";margin-right:.25rem;color:var(--muted)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -10px rgba(15,23,42,.08)}
+th,td{text-align:left;padding:.72rem .95rem;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:.76rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--hover)}
 tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--hover)}td.num{text-align:right;white-space:nowrap;color:var(--muted)}th.num{text-align:right}
 .actions{display:flex;gap:.4rem;justify-content:flex-end;flex-wrap:wrap}.actions form{margin:0}
-button,.btn{font:inherit;font-size:.88rem;font-weight:600;padding:.45rem .85rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
-button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 4px 12px -2px rgba(37,99,235,.35)}
-.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin:0 0 1.1rem;padding:.9rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px}.bar form{display:flex;gap:.4rem;align-items:end;margin:0}
-label{display:block;font-size:.82rem;font-weight:600;margin-bottom:.25rem;color:var(--muted)}input[type=text],input[type=password],select{font:inherit;padding:.48rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
-.muted{color:var(--muted);font-size:.9rem}.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:1rem 1.15rem;border-radius:10px;margin:0 0 1.1rem;box-shadow:0 2px 8px rgba(15,23,42,.04)}
-.err{color:#b42318;font-weight:600}@media (prefers-color-scheme:dark){.err{color:#ff9b8f}}
+button,.btn{font:inherit;font-size:.88rem;font-weight:600;padding:.48rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 6px 16px -4px rgba(79,70,229,.4)}
+.bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin:0 0 1.2rem;padding:1rem 1.15rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px -4px rgba(15,23,42,.05)}.bar form{display:flex;gap:.45rem;align-items:end;margin:0}
+label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.25rem;color:var(--muted)}input[type=text],input[type=password],select{font:inherit;padding:.52rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.muted{color:var(--muted);font-size:.92rem}.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:1.1rem 1.25rem;border-radius:12px;margin:0 0 1.2rem;box-shadow:0 6px 18px -6px rgba(15,23,42,.06)}
+.auth-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.75rem;max-width:28rem;box-shadow:0 18px 40px -12px rgba(15,23,42,.12);margin:1rem 0 1.5rem}
+.err{color:#e11d48;font-weight:700}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:40rem){td.hide,th.hide{display:none}}
+@media (max-width:40rem){td.hide,th.hide{display:none}.hwrap,main{padding-left:1.25rem;padding-right:1.25rem}}
 </style></head><body>
-<header><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><strong><a href="/apps/files" style="text-decoration:none;color:inherit">ZTHR Files</a></strong>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a> · <a href="/apps/files?fav=1">Favorites</a> · <a href="/apps/files/activity">Activity &amp; Dedup</a> · <a href="/apps/files/devices">Devices</a> · <a href="/apps/files/groups">Groups</a> · <a href="/apps/files/help">Training &amp; Help</a> · <a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a> · <a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span class="muted">${esc(who.person.display)}</span> <button type="submit">Sign out</button></form>` : ''}</header>
+<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff;font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a><a href="/apps/files/groups">Groups</a><a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:#cbd5e1;font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></header>
 <main>${body}</main>${who ? `<script src="/apps/files/files.js" defer></script>` : ''}</body></html>`;
 
 /** What the web interface's pages load: their own script, its WebDAV uploads, their inline styles and images. */
@@ -187,13 +189,13 @@ const page = (status: number, title: string, body: string, who?: { person: Perso
 });
 
 const loginForm = (next: string, err = '', user = '', status = err ? 401 : 200, headers: Record<string, string> = {}) =>
-  page(status, 'Sign in', `<h1>Sign in to ZTHR Files</h1>
-<p class="muted">Fast, zero-bloat personal and team cloud storage. Sign in with the account created by your server administrator (or the initial <code>FILES_ADMIN</code> account on first start).</p>
-${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}<form method="post" action="/login" style="max-width:22rem">
+  page(status, 'Sign in', `<div class="auth-card"><h1>Sign in to ZTHR Files</h1>
+<p class="muted" style="margin-top:0">Fast, zero-bloat personal and team cloud storage. Sign in with the account created by your administrator (or <code>FILES_ADMIN</code> on first start).</p>
+${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}<form method="post" action="/login">
 <input type="hidden" name="next" value="${esc(next)}">
 <p><label for="user">Login name</label><input type="text" id="user" name="user" autocomplete="username" required value="${esc(user)}" style="width:100%"></p>
 <p><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required style="width:100%"></p>
-<p><button class="primary" type="submit">Sign in</button></p></form>
+<p style="margin-bottom:0"><button class="primary" type="submit" style="width:100%">Sign in</button></p></form></div>
 <div class="note" style="max-width:40rem;margin-top:1.5rem">
   <strong>New to ZTHR Files?</strong>
   <ul style="margin:.4rem 0 0;padding-left:1.2rem">
