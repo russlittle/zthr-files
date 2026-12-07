@@ -192,7 +192,7 @@ const loginForm = (next: string, err = '', user = '', status = err ? 401 : 200, 
 <p><label for="user">Login name</label><input type="text" id="user" name="user" autocomplete="username" required value="${esc(user)}" style="width:100%"></p>
 <p><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required style="width:100%"></p>
 <p><button class="primary" type="submit">Sign in</button></p></form>
-<p class="muted">On a computer or phone, add this server's address in the Nextcloud app instead: it signs in through this browser once and keeps its own password.</p>`, undefined, headers);
+<p class="muted">On a computer or phone, connect any compatible desktop, mobile, or WebDAV sync client to this server's address: it signs in through this browser once and keeps its own device password.</p>`, undefined, headers);
 
 const safeNext = (n: string | undefined) => (n && n.startsWith('/apps/files') ? n : '/apps/files');
 
@@ -668,9 +668,9 @@ function helpPage(who: Who): Reply {
     'Training & Help',
     `<h1>ZTHR Files Training &amp; Help Guide</h1>
 <p class="muted">Step-by-step guide for everyday users, team collaborators, and administrators.</p>
-<h2>1. Connecting Nextcloud Desktop, Mobile &amp; WebDAV Apps</h2>
+<h2>1. Connecting Desktop, Mobile &amp; WebDAV Apps</h2>
 <ul>
-  <li>Open your Nextcloud Desktop, Android, iOS, or WebDAV client and enter this server's URL.</li>
+  <li>Open your desktop, Android, iOS, or WebDAV sync client (Nextcloud-compatible) and enter this server's URL.</li>
   <li>Sign in through the browser approval flow (Login Flow v2) — each device receives its own app password.</li>
   <li>To create a read-only or folder-scoped app password, request <code>/ocs/v2.php/core/getapppassword?scope=read&amp;prefix=/docs</code>.</li>
   <li>If a device is lost, open <a href="/apps/files/devices">Devices and apps</a> and click <strong>Sign out</strong> or <strong>Wipe</strong>.</li>

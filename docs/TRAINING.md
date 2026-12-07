@@ -10,7 +10,7 @@ Hands-on walkthroughs for onboarding new users, team collaborators, and administ
 5. **Version & trash recovery:** Overwrite a file, inspect its version history, delete to trash, and restore it with its file ID intact.
 
 ## Module 2: Connecting Desktop & Mobile Sync (10 minutes)
-1. Point the Nextcloud Desktop or mobile app to the server URL and approve via **Login Flow v2**.
+1. Point your desktop, mobile, or WebDAV sync client (Nextcloud-compatible) to the server URL and approve via **Login Flow v2**.
 2. Issue a **scoped app password** (`/ocs/v2.php/core/getapppassword?scope=read&prefix=/docs`) for a read-only integration.
 3. Verify checksums (`OC-Checksum`), test incremental polling (`/ocs/v2.php/apps/files/api/v1/changes?since=0`), and practice revoking/wiping a device in `/apps/files/devices`.
 

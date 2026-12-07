@@ -255,4 +255,4 @@ async function fileReply(files: Files, r: Req, node: Node): Promise<Reply> {
 const size = (n: number) => (n < 1024 ? `${n} bytes` : n < 1024 ** 2 ? `${(n / 1024).toFixed(1)} KB` : n < 1024 ** 3 ? `${(n / 1024 ** 2).toFixed(1)} MB` : `${(n / 1024 ** 3).toFixed(2)} GB`);
 
 export const home = (): Reply =>
-  html(200, page('Files', '<h1>Files</h1><p>This server keeps files for the people who use it. Connect with the Nextcloud app on your computer or phone, using this address as the server.</p><p class="muted">Built by the ZTHR factory from its standard blocks. Apache 2.0.</p>'));
+  html(200, page('ZTHR Files', '<h1>ZTHR Files</h1><p>This server keeps files for the people who use it. Connect with any compatible desktop, mobile, or WebDAV sync client using this address.</p><p class="muted">Built with ZTHR (zthr.ai). FSL-1.1-ALv2.</p>'));

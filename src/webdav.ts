@@ -303,7 +303,7 @@ async function filesArea(files: Files, r: Req, path: string, user: string, base:
     case 'HEAD': {
       const { node } = await files.resolve(user, path);
       if (!node) throw new NotFound(path);
-      if (node.kind === 'folder') return { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' }, body: 'This is a folder. Open it with a Nextcloud app or a WebDAV client.\n' };
+      if (node.kind === 'folder') return { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' }, body: 'This is a folder. Open it in the web interface or with a WebDAV sync client.\n' };
       const range = parseRange(header(r, 'range'), node.size);
       const ocSum = node.checksums?.find((c) => c.startsWith('SHA256:')) ?? node.checksums?.[0];
       const common = { etag: `"${node.etag}"`, 'oc-etag': `"${node.etag}"`, 'last-modified': httpDate(node.mtime), 'accept-ranges': 'bytes', 'content-type': node.mime ?? mimeOf(node.name), 'content-disposition': `attachment; filename*=UTF-8''${encodeURIComponent(node.name)}`, ...(ocSum ? { 'oc-checksum': ocSum } : {}) };

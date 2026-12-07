@@ -2,7 +2,7 @@
 
 ## Signing in & Connecting Apps
 - **Web interface:** Open `/apps/files` and sign in with your login name and password.
-- **Desktop, Android & iOS Nextcloud apps:** Enter the server URL in your client and complete the browser approval flow (**Login Flow v2**). Each device gets its own app password.
+- **Desktop, Android, iOS & WebDAV sync apps:** Enter the server URL in your sync client (compatible with Nextcloud Desktop/mobile and standard WebDAV clients) and complete the browser approval flow (**Login Flow v2**). Each device gets its own app password.
 - **Scoped app passwords:** Request `/ocs/v2.php/core/getapppassword?scope=read&prefix=/docs` for read-only or folder-scoped tokens.
 - **Lost devices:** Open **Devices** (`/apps/files/devices`) to **Sign out** or **Wipe** a device (confirmed with your account password).
 
