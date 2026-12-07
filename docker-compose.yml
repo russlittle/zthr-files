@@ -1,0 +1,19 @@
+services:
+  zthr-files:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      FILES_STORE: disk
+      FILES_DIR: /data
+      FILES_ADMIN: admin
+      FILES_ADMIN_PASSWORD: ${FILES_ADMIN_PASSWORD:-changeme-strong-password-123}
+      FILES_CORS_ORIGINS: ${FILES_CORS_ORIGINS:-}
+      FILES_ENFORCE_LINK_PASSWORD: ${FILES_ENFORCE_LINK_PASSWORD:-false}
+    volumes:
+      - zthr_files_data:/data
+    restart: unless-stopped
+
+volumes:
+  zthr_files_data:

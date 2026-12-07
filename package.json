@@ -1,0 +1,25 @@
+{
+  "name": "zthr-files",
+  "version": "1.0.0",
+  "private": false,
+  "license": "FSL-1.1-ALv2",
+  "description": "A zero-PHP, Nextcloud-compatible cloud file server for Cloud Run, Cloud Storage, or Docker — built with ZTHR (https://zthr.ai).",
+  "homepage": "https://russlittle.github.io/zthr-files/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/russlittle/zthr-files.git"
+  },
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "docs:check": "node tools/docs-check.ts",
+    "superiority": "node tools/superiority.ts",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

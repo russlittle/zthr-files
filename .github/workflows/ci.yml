@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify ZTHR Files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Typecheck (devDependencies only; 0 runtime dependencies)
+        run: npm install --no-audit --no-fund && npx tsc --noEmit -p .
+      - name: Documentation freshness hook
+        run: node tools/docs-check.ts
+      - name: Full test suite (107 tests)
+        run: node --test "test/**/*.test.ts"
+      - name: Measured superiority scorecard vs. stock Nextcloud
+        run: node tools/superiority.ts | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Small-files load test (25,000 files)
+        run: node tools/load.ts 25000 disk | tee -a "$GITHUB_STEP_SUMMARY"
