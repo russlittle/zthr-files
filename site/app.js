@@ -1,3 +1,22 @@
+// Light / Dark theme toggle
+const themeBtn = document.getElementById('theme-toggle');
+const applyTheme = (t) => {
+  if (t) document.documentElement.setAttribute('data-theme', t);
+  if (themeBtn) {
+    const isDark = (t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    themeBtn.textContent = isDark ? '☀ Light' : '🌙 Dark';
+  }
+};
+applyTheme(localStorage.getItem('zthr-theme'));
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('zthr-theme', next);
+    applyTheme(next);
+  });
+}
+
 // Copy buttons for code blocks
 document.querySelectorAll('.copy-btn').forEach((btn) => {
   btn.addEventListener('click', async () => {

@@ -156,7 +156,8 @@ const shell = (title: string, body: string, who?: { person: Person; csrf: string
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ZTHR Files</title>
 <style>
 :root{color-scheme:light dark;--fg:#0f172a;--bg:#f4f7fb;--card:#fff;--line:#dbe3ee;--accent:#4f46e5;--accent2:#06b6d4;--muted:#475569;--hover:#eef2ff}
-@media (prefers-color-scheme:dark){:root{--fg:#f8fafc;--bg:#090d1a;--card:#11192e;--line:rgba(148,163,184,.2);--accent:#6366f1;--accent2:#06b6d4;--muted:#94a3b8;--hover:#1e293b}}
+:root[data-theme="dark"]{--fg:#f8fafc;--bg:#090d1a;--card:#11192e;--line:rgba(148,163,184,.2);--accent:#6366f1;--accent2:#06b6d4;--muted:#94a3b8;--hover:#1e293b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#f8fafc;--bg:#090d1a;--card:#11192e;--line:rgba(148,163,184,.2);--accent:#6366f1;--accent2:#06b6d4;--muted:#94a3b8;--hover:#1e293b}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(800px 320px at 15% 0%,rgba(99,102,241,.10),transparent 65%),radial-gradient(700px 300px at 85% 0%,rgba(6,182,212,.09),transparent 65%),var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;min-height:100vh}
 header{background:rgba(9,13,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(148,163,184,.2);position:sticky;top:0;z-index:20;color:#f8fafc}
 .hwrap{max-width:74rem;margin:0 auto;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
@@ -176,8 +177,8 @@ label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.25rem;color:
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:40rem){td.hide,th.hide{display:none}.hwrap,main{padding-left:1.25rem;padding-right:1.25rem}}
 </style></head><body>
-<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff;font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a><a href="/apps/files/groups">Groups</a><a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:#cbd5e1;font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></header>
-<main>${body}</main>${who ? `<script src="/apps/files/files.js" defer></script>` : ''}</body></html>`;
+<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff;font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a><a href="/apps/files/groups">Groups</a><a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem"><button id="theme-toggle" type="button" aria-label="Toggle color theme" style="background:rgba(255,255,255,.08);color:#e2e8f0;border-color:rgba(148,163,184,.3);padding:.36rem .72rem;font-size:.82rem">🌙 Dark</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:#cbd5e1;font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
+<main>${body}</main><script src="/apps/files/files.js" defer></script></body></html>`;
 
 /** What the web interface's pages load: their own script, its WebDAV uploads, their inline styles and images. */
 const POLICY = security({ only: true, allow: { 'script-src': ["'self'"], 'style-src': ["'unsafe-inline'"], 'img-src': ["'self'", 'data:'], 'connect-src': ["'self'"] }, referrer: 'no-referrer' });
@@ -711,6 +712,21 @@ function helpPage(who: Who): Reply {
 
 /** Uploads each chosen file straight to WebDAV with the session's request token, then reloads the folder. */
 const SCRIPT = `(() => {
+  const tbtn = document.getElementById('theme-toggle');
+  const apply = (t) => {
+    if (t) document.documentElement.setAttribute('data-theme', t);
+    if (tbtn) {
+      const dark = (t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+      tbtn.textContent = dark ? '☀ Light' : '🌙 Dark';
+    }
+  };
+  apply(localStorage.getItem('zthr-theme'));
+  if (tbtn) tbtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('zthr-theme', next);
+    apply(next);
+  });
   const form = document.getElementById('up');
   if (!form) return;
   const out = document.getElementById('progress');
