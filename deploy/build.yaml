@@ -6,9 +6,7 @@ steps:
     args: ['-c', 'node --test "test/**/*.test.ts"']
   - id: image
     name: gcr.io/cloud-builders/docker
-    args: ['build', '-f', 'Dockerfile', '-t', '${_IMAGE}', '.']
-images: ['${_IMAGE}']
-substitutions:
-  _IMAGE: us-central1-docker.pkg.dev/${PROJECT_ID}/zthr/files:latest
+    args: ['build', '-f', 'Dockerfile', '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/zthr/files:latest', '.']
+images: ['us-central1-docker.pkg.dev/$PROJECT_ID/zthr/files:latest']
 options:
   machineType: E2_MEDIUM
