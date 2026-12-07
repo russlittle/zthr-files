@@ -28,6 +28,21 @@
     </section>
 
     <section>
+      <h2>First-Time Setup &amp; Provisioning</h2>
+      <p class="sub">When starting a fresh server, set <code>FILES_ADMIN</code> and <code>FILES_ADMIN_PASSWORD</code> (at least 10 characters) to create the initial admin user. Add team members via OCS Provisioning:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code># Create a user with a 10 GB quota (requires admin Basic Auth + OCS-APIRequest header)
+curl -u "admin:$FILES_ADMIN_PASSWORD" -H "OCS-APIRequest: true" \
+  -d "userid=alice&amp;password=strong-user-pass-123&amp;quota=10GB" \
+  "http://localhost:8080/ocs/v2.php/cloud/users?format=json"
+
+# WebDAV mount URL for Finder, Explorer, Obsidian, Zotero, or Nextcloud-compatible sync clients:
+# https://&lt;your-host&gt;/remote.php/dav/files/alice/</code></pre>
+      </div>
+    </section>
+
+    <section>
       <h2>System Architecture</h2>
       <p class="sub">Zero runtime npm dependencies. 23 self-contained TypeScript blocks under a clean WebDAV, OCS, and Web UI protocol router.</p>
       <div class="arch">

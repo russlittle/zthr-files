@@ -28,6 +28,20 @@
     </section>
 
     <section>
+      <h2>Module 0 — First-Time Sign-In &amp; Account Setup</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Signing In for the First Time</h3>
+          <p>ZTHR Files does not allow open public sign-ups. On first boot, the server creates the initial admin account from <code>FILES_ADMIN</code> and <code>FILES_ADMIN_PASSWORD</code>. Visit <code>/login</code> and sign in with those credentials (or the account your admin created for you).</p>
+        </div>
+        <div class="card">
+          <h3>Adding Users (Admin)</h3>
+          <p>Admins create additional accounts via the OCS Provisioning API: <code>POST /ocs/v2.php/cloud/users</code> (with <code>OCS-APIRequest: true</code>, <code>userid</code>, <code>password</code> min 10 chars, and optional <code>quota</code> like <code>10 GB</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Module 1 — Connecting Desktop, Mobile &amp; Browser WebDAV Clients</h2>
       <div class="grid">
         <div class="card">

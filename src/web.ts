@@ -174,7 +174,7 @@ label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.2rem}input[t
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:40rem){td.hide,th.hide{display:none}}
 </style></head><body>
-<header><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><strong><a href="/apps/files" style="text-decoration:none;color:inherit">ZTHR Files</a></strong>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a> · <a href="/apps/files/devices">Devices</a> · <a href="/apps/files/groups">Groups</a> · <a href="/apps/files/help">Training &amp; Help</a> · <a href="/apps/files/about">About</a></nav>` : ''}</div>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span class="muted">${esc(who.person.display)}</span> <button type="submit">Sign out</button></form>` : ''}</header>
+<header><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><strong><a href="/apps/files" style="text-decoration:none;color:inherit">ZTHR Files</a></strong>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a> · <a href="/apps/files?fav=1">Favorites</a> · <a href="/apps/files/activity">Activity &amp; Dedup</a> · <a href="/apps/files/devices">Devices</a> · <a href="/apps/files/groups">Groups</a> · <a href="/apps/files/help">Training &amp; Help</a> · <a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a> · <a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span class="muted">${esc(who.person.display)}</span> <button type="submit">Sign out</button></form>` : ''}</header>
 <main>${body}</main>${who ? `<script src="/apps/files/files.js" defer></script>` : ''}</body></html>`;
 
 /** What the web interface's pages load: their own script, its WebDAV uploads, their inline styles and images. */
@@ -187,12 +187,21 @@ const page = (status: number, title: string, body: string, who?: { person: Perso
 });
 
 const loginForm = (next: string, err = '', user = '', status = err ? 401 : 200, headers: Record<string, string> = {}) =>
-  page(status, 'Sign in', `<h1>Sign in</h1>${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}<form method="post" action="/login" style="max-width:22rem">
+  page(status, 'Sign in', `<h1>Sign in to ZTHR Files</h1>
+<p class="muted">Fast, zero-bloat personal and team cloud storage. Sign in with the account created by your server administrator (or the initial <code>FILES_ADMIN</code> account on first start).</p>
+${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}<form method="post" action="/login" style="max-width:22rem">
 <input type="hidden" name="next" value="${esc(next)}">
 <p><label for="user">Login name</label><input type="text" id="user" name="user" autocomplete="username" required value="${esc(user)}" style="width:100%"></p>
 <p><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required style="width:100%"></p>
 <p><button class="primary" type="submit">Sign in</button></p></form>
-<p class="muted">On a computer or phone, connect any compatible desktop, mobile, or WebDAV sync client to this server's address: it signs in through this browser once and keeps its own device password.</p>`, undefined, headers);
+<div class="note" style="max-width:40rem;margin-top:1.5rem">
+  <strong>New to ZTHR Files?</strong>
+  <ul style="margin:.4rem 0 0;padding-left:1.2rem">
+    <li><strong>Web workspace:</strong> Upload files, search across names, tags, and text content, star favorites, diff versions, download folder ZIPs, and share password-protected or File Drop links.</li>
+    <li><strong>Desktop &amp; mobile sync:</strong> Point any Nextcloud-compatible sync app or standard WebDAV client to this server's URL (WebDAV root: <code>/remote.php/dav/files/&lt;login&gt;/</code>). Browser sign-in issues a scoped device password automatically.</li>
+    <li><strong>Learn more:</strong> <a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs &amp; API</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training Guide</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a> · <a href="https://github.com/russlittle/zthr-files">GitHub</a> · <a href="https://zthr.ai">Built with ZTHR</a></li>
+  </ul>
+</div>`, undefined, headers);
 
 const safeNext = (n: string | undefined) => (n && n.startsWith('/apps/files') ? n : '/apps/files');
 
