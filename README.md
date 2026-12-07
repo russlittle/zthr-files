@@ -1,6 +1,6 @@
 # ZTHR Files
 
-**Website:** [russlittle.github.io/zthr-files](https://russlittle.github.io/zthr-files/) · **Built with ZTHR:** [zthr.ai](https://zthr.ai) · **License:** FSL-1.1-ALv2
+**Website:** [zthr-files-site (Cloud Run)](https://zthr-files-site-567326777025.us-central1.run.app/) · **Built with ZTHR:** [zthr.ai](https://zthr.ai) · **License:** Fair Source (`FSL-1.1-ALv2`, converts to Apache 2.0 after 2 years; see [CONTRIBUTING.md](CONTRIBUTING.md) for CLA)
 
 A zero-PHP, zero-runtime-dependency file server that the Nextcloud apps you already have connect to and sync with, unchanged. It runs on Docker, local disk, or serverless Cloud Run and Cloud Storage, scales to zero, and ships 25 community-requested features out of the box.
 

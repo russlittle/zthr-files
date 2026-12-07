@@ -23,7 +23,7 @@
           <path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <span>ZTHR Files</span>
-        <span class="brand-badge">Open Source</span>
+        <span class="brand-badge">Fair Source</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="active" href="index.html">Overview</a>
@@ -54,7 +54,7 @@
           <a class="btn" href="https://github.com/russlittle/zthr-files">View Source</a>
         </div>
         <p class="trust-note">
-          Free &amp; open source (<code>FSL-1.1-ALv2</code>) · Works with existing Desktop, iOS &amp; Android sync apps · <a href="https://zthr.ai">Built with ZTHR →</a>
+          Fair Source (<code>FSL-1.1-ALv2</code>) · Free to self-host &amp; modify (Apache 2.0 in 2 years) · Works with existing Desktop, iOS &amp; Android sync apps · <a href="https://zthr.ai">Built with ZTHR →</a>
         </p>
       </div>
 
@@ -176,7 +176,7 @@
         </thead>
         <tbody>
           <tr><td><strong>Setup &amp; Stack</strong></td><td>PHP-FPM + Apache/Nginx + MySQL/Postgres + Redis + Cron</td><td class="col-win">Single Node.js ≥22.18 process, <strong>0 runtime deps</strong></td><td class="pass">✓ 60-second setup</td></tr>
-          <tr><td><strong>Large File Edits (<code>server#417</code>)</strong></td><td>Re-uploads the whole 2 MiB file</td><td class="col-win"><code>PATCH</code> delta-sync sends only 4 KiB (<strong>99.80% saved</strong>)</td><td class="pass">✓ 500× less bandwidth</td></tr>
+          <tr><td><strong>Large File Edits (<code>server#417</code>)</strong></td><td>Re-uploads the whole 2 MiB file</td><td class="col-win"><code>PATCH</code> delta-sync API sends only 4 KiB (<strong>99.80% saved</strong>; unchanged clients use Chunked v2)</td><td class="pass">✓ 500× less bandwidth</td></tr>
           <tr><td><strong>File Integrity (<code>server#11138</code>)</strong></td><td>Opt-in / client-supplied only</td><td class="col-win">Always computes &amp; verifies <code>SHA-256</code> + <code>MD5</code></td><td class="pass">✓ Zero silent corruption</td></tr>
           <tr><td><strong>Search Inside Files</strong></td><td>Needs separate Elasticsearch + plugin setup</td><td class="col-win">Instant built-in filename, tag &amp; content search</td><td class="pass">✓ Works out of the box</td></tr>
           <tr><td><strong>Duplicate Files</strong></td><td>Stores duplicate copies on disk</td><td class="col-win">Automatic SHA-256 &amp; copy-on-write deduplication</td><td class="pass">✓ Lower storage bills</td></tr>
@@ -237,7 +237,7 @@ FILES_ADMIN_PASSWORD='change-this-long-password' docker compose up --build</code
   <footer>
     <div class="wrap foot-grid">
       <div>
-        <strong style="color:#fff">ZTHR Files</strong> · Open source (<code>FSL-1.1-ALv2</code>) ·
+        <strong style="color:#fff">ZTHR Files</strong> · Fair Source (<code>FSL-1.1-ALv2</code>) · ZTHR™ is a protected brand ·
         <a href="https://github.com/russlittle/zthr-files">GitHub</a> ·
         <a href="https://zthr.ai">Built with ZTHR (zthr.ai)</a>
       </div>
