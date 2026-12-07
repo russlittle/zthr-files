@@ -224,7 +224,7 @@ header {
 .hero-band {
   background: var(--hero-bg);
   color: var(--hero-ink);
-  padding: 4.5rem 0 4.75rem;
+  padding: 2.25rem 0 2.75rem;
   border-bottom: 1px solid var(--line);
 }
 .hero {
@@ -377,7 +377,7 @@ header {
 .band-dark h2, .band-dark h3 { color: var(--dark-ink); }
 .band-dark .sub { color: var(--dark-muted); }
 
-section { padding-top: 4.25rem; padding-bottom: 4.25rem; }
+section { padding-top: 3rem; padding-bottom: 3rem; }
 h2 { font-size: clamp(1.65rem, 2.8vw, 2.15rem); margin: 0 0 .55rem; letter-spacing: -.025em; line-height: 1.18; }
 h3 { font-size: 1.12rem; margin: 0 0 .4rem; letter-spacing: -.01em; }
 .sub { color: var(--muted); margin: 0 0 2rem; max-width: 48rem; font-size: 1.05rem; }
