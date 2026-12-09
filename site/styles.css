@@ -161,8 +161,8 @@ body {
 }
 a { color: var(--indigo); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 2.25rem; }
-@media (max-width: 640px) { .wrap { padding: 0 1.25rem; } }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 2.25rem; }
+@media (max-width: 640px) { .wrap { padding-inline: 1.25rem; } }
 
 /* Header with generous breathing room */
 header {
@@ -377,7 +377,8 @@ header {
 .band-dark h2, .band-dark h3 { color: var(--dark-ink); }
 .band-dark .sub { color: var(--dark-muted); }
 
-section { padding-top: 3rem; padding-bottom: 3rem; }
+section, section.wrap { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+@media (max-width: 640px) { section, section.wrap { padding-top: 2.5rem; padding-bottom: 2.5rem; } }
 h2 { font-size: clamp(1.65rem, 2.8vw, 2.15rem); margin: 0 0 .55rem; letter-spacing: -.025em; line-height: 1.18; }
 h3 { font-size: 1.12rem; margin: 0 0 .4rem; letter-spacing: -.01em; }
 .sub { color: var(--muted); margin: 0 0 2rem; max-width: 48rem; font-size: 1.05rem; }
