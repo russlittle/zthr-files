@@ -225,7 +225,7 @@ ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}<form method="post" a
 <p><label for="user">Login name</label><input type="text" id="user" name="user" autocomplete="username" required value="${esc(user)}" style="width:100%"></p>
 <p><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required style="width:100%"></p>
 <p style="margin-bottom:0"><button class="primary" type="submit" style="width:100%">Sign in</button></p></form>
-${demo ? `<div style="margin-top:1.1rem;padding:.85rem 1rem;border-radius:10px;background:var(--hover);border:1px solid var(--line)"><strong style="display:block;margin-bottom:.25rem">Try the Live Demo</strong><span class="muted">Login: <code>${esc(demo.user)}</code> · Password: <code>${esc(demo.password)}</code></span><p style="margin:.55rem 0 0"><button type="button" id="fill-demo" data-user="${esc(demo.user)}" data-pass="${esc(demo.password)}">Fill Demo Credentials</button></p></div>` : ''}</div>
+${demo ? `<div style="margin-top:1.1rem;padding:.85rem 1rem;border-radius:10px;background:var(--hover);border:1px solid var(--line)"><strong style="display:block;margin-bottom:.25rem">Try the Live Demo</strong><span class="muted">Login: <code>${esc(demo.user)}</code> · Password: <code aria-label="hidden">••••••••••••</code></span><p style="margin:.55rem 0 0"><button type="button" id="fill-demo" data-user="${esc(demo.user)}" data-pass="${esc(demo.password)}">Fill Demo Credentials</button></p></div>` : ''}</div>
 <div class="note" style="max-width:40rem;margin-top:1.5rem">
   <strong>New to ZTHR Files?</strong>
   <ul style="margin:.4rem 0 0;padding-left:1.2rem">
