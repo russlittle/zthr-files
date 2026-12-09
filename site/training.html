@@ -64,43 +64,43 @@
     </section>
 
     <section>
-      <h2>Module 2 — Organizing, Searching, Diffing &amp; Bulk Actions</h2>
+      <h2>Module 2 — Organizing, Drag-and-Drop Upload, Search &amp; Version Diff</h2>
       <div class="grid">
         <div class="card">
-          <h3>Instant Search, Tags &amp; Favorites</h3>
-          <p>Use the top search bar (<code>/apps/files?q=...</code>) to match filenames, tags, or file text. Star priority files with <code>☆</code>/<code>★</code> and filter via <strong>Favorites ★</strong> (<code>?fav=1</code>), or click column headers to sort by <em>Name</em>, <em>Size</em>, <em>Modified</em>, or <em>Uploaded</em>.</p>
+          <h3>Bulk Upload, Instant Search &amp; Favorites</h3>
+          <p><strong>Lab:</strong> Drag and drop 3+ files onto <code>/apps/files</code>, tag one <code>finance, tax</code>, then search inside file text via <code>/apps/files?q=...</code>. Star key files with <code>☆</code>/<code>★</code> (<code>?fav=1</code>) and sort by <em>Name</em>, <em>Size</em>, <em>Modified</em>, or <em>Uploaded</em>.<br><strong>Checkpoint:</strong> Highlighted content snippet appears in search results.</p>
         </div>
         <div class="card">
-          <h3>Bulk Operations &amp; Version Diff</h3>
-          <p>Select multiple checkboxes to download a <strong>Bulk ZIP</strong>, batch-tag, or batch-delete. On any versioned file, click <strong>Diff</strong> (<code>/apps/files/diff</code>) to inspect line-by-line edits and restore with one click.</p>
+          <h3>Bulk Actions, Version Diff &amp; Trash Restore</h3>
+          <p><strong>Lab:</strong> Overwrite a <code>.txt</code> file, click <strong>Diff</strong> (<code>/apps/files/diff</code>) to compare line-by-line and restore the prior copy, then select multiple rows for <strong>Bulk ZIP</strong> or <strong>Bulk Tag</strong>.<br><strong>Checkpoint:</strong> Restored version preserves the previous copy in history without data loss.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Module 3 — Sharing, File Drop &amp; View-Only Links</h2>
+      <h2>Module 3 — Sharing, <code>/apps/files/shares</code>, File Drop &amp; View-Only Links</h2>
       <div class="grid">
         <div class="card">
-          <h3>Anonymous File Drop</h3>
-          <p>Click <strong>Share link</strong> on a folder and check <strong>File Drop (allow upload)</strong>. External recipients can drop files at <code>/s/&lt;token&gt;</code> without an account; write-only drops (<code>permissions=4</code>) hide existing files.</p>
+          <h3>Manage Passwords, Expiry &amp; Revocation</h3>
+          <p><strong>Lab:</strong> Click <strong>Share link</strong> on any file, then open <strong>Shares &amp; Links</strong> (<code>/apps/files/shares</code>) to set a password, UTC expiry (<code>YYYY-MM-DD</code>), or <strong>Revoke</strong>.<br><strong>Checkpoint:</strong> Changing a password invalidates old link cookies in every browser.</p>
         </div>
         <div class="card">
-          <h3>View-Only Links (Hide Download)</h3>
-          <p>Check <strong>View-only (hide download)</strong> on a share link to render sandboxed inline previews while blocking raw file downloads with <code>403 Forbidden</code>.</p>
+          <h3>Anonymous File Drop &amp; View-Only Links</h3>
+          <p><strong>Lab:</strong> Enable <strong>File Drop (allow upload)</strong> on a folder so external senders upload at <code>/s/&lt;token&gt;/upload</code> without seeing existing files, or check <strong>View-only (hide download)</strong> to allow previews while returning <code>403</code> on raw downloads.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Module 4 — Administration, Deduplication &amp; Automation</h2>
+      <h2>Module 4 — Administration, Deduplication, Webhooks &amp; Verification</h2>
       <div class="grid">
         <div class="card">
-          <h3>Delegated Group Admins &amp; Login Rename</h3>
-          <p>Delegate group management via <code>POST /ocs/v2.php/cloud/users/&lt;id&gt;/groupadmin</code> (managed in <code>/apps/files/groups</code>), or rename a user's login atomically via <code>POST /ocs/v2.php/cloud/users/&lt;id&gt;/rename</code> without breaking file IDs or shares.</p>
+          <h3>Provisioning, Group Admins &amp; Login Rename</h3>
+          <p><strong>Lab:</strong> Provision a user with <code>POST /ocs/v2.php/cloud/users</code>, delegate group management via <code>/groupadmin</code> (<code>/apps/files/groups</code>), and rename a login atomically via <code>/rename</code>.<br><strong>Checkpoint:</strong> Existing file IDs, versions, and shares remain intact after rename.</p>
         </div>
         <div class="card">
-          <h3>Activity, Storage Dedup &amp; Flow Webhooks</h3>
-          <p>Monitor events and physical byte savings at <code>/apps/files/activity</code>, enforce link passwords/expiry via env vars, and trigger signed downstream automations with <code>FILES_WEBHOOK_URL</code>.</p>
+          <h3>Activity, Dedup, Webhooks &amp; CI Checks</h3>
+          <p><strong>Lab:</strong> Upload the same file twice and verify physical byte savings at <code>/apps/files/activity</code>, configure <code>FILES_WEBHOOK_URL</code> (<code>X-ZTHR-Signature: sha256=...</code>), and run <code>node tools/superiority.ts</code> + <code>node tools/docs-check.ts</code>.</p>
         </div>
       </div>
     </section>

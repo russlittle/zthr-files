@@ -1,54 +1,114 @@
-# Files User Guide
+# ZTHR Files User Guide
 
-## Signing in & Connecting Apps
-- **Web interface:** Open `/apps/files` and sign in with your login name and password.
-- **Desktop, Android, iOS & WebDAV sync apps:** Enter the server URL in your sync client (compatible with Nextcloud Desktop/mobile and standard WebDAV clients) and complete the browser approval flow (**Login Flow v2**). Each device gets its own app password.
-- **Scoped app passwords:** Request `/ocs/v2.php/core/getapppassword?scope=read&prefix=/docs` for read-only or folder-scoped tokens.
-- **Lost devices:** Open **Devices** (`/apps/files/devices`) to **Sign out** or **Wipe** a device (confirmed with your account password).
+This guide covers everyday file management, connecting desktop/mobile/WebDAV sync apps, sharing securely, recovering versions, and using power-user workflows.
 
-## Managing Files & Folders
-- **Upload & chunked sync:** Upload files in the browser or via WebDAV (`/remote.php/dav/files/<user>`). Large uploads use resumable **Chunked Upload v2** (`/remote.php/dav/uploads/<user>`) with up-front quota checks.
-- **Delta-sync patching:** Clients can patch changed byte ranges in-place with `PATCH /remote.php/dav/files/<user>/<path>` while keeping the previous copy as a version.
-- **Checksums:** `OC-Checksum` and `<oc:checksums>` verify `SHA256`, `SHA1`, `MD5`, and `ADLER32` end-to-end.
-- **Upload Date & Sorting:** The web UI tracks both **Modified (UTC)** and **Uploaded (UTC)** (`<nc:upload_time>`). Click any column header (`Name`, `Size`, `Modified`, `Uploaded`) to sort.
-- **Tags:** Add comma-separated tags in the web UI, via WebDAV (`PROPPATCH oc:tags`), or via OCS (`/ocs/v2.php/apps/files/api/v1/tags`), and filter with `?tag=<name>`.
-- **Folder-as-ZIP Download:** Click **Download folder ZIP** or **ZIP** on any folder (`/apps/files/zip?dir=...`).
-- **Previews:** Open `/apps/files/preview?path=...` or `/index.php/core/preview?fileId=...` for sandboxed text SVG and image previews.
-- **Versions & Trash:** Overwrites keep labelled versions (`/remote.php/dav/versions/<user>`); deletes go to trash (`/remote.php/dav/trashbin/<user>`) with same-ID restore.
+---
 
-## Sharing & Collaboration
-- **Share Links:** Click **Share link** on any item, then set an optional password and UTC expiry date directly in the banner (`/apps/files/share/update`).
-- **Person & Group Shares:** Share via OCS (`/ocs/v2.php/apps/files_sharing/api/v1/shares`). Reshares never exceed what you hold, and revoking/leaving a share automatically stops downstream public links.
+## 1. Signing In & Navigating the Web Workspace
 
-## In-App Help & Feature Catalog
-- Open **About** (`/apps/files/about`) for the live feature catalog and version.
-- Open **Training & Help** (`/apps/files/help`) for quick reference inside the app.
+ZTHR Files does not allow open public sign-ups. Your administrator provisions your account (or sets `FILES_ADMIN` / `FILES_ADMIN_PASSWORD` on first boot).
 
-## Complete Feature Catalog
-- **WebDAV & Chunked Upload v2** (`/remote.php/dav/files/<user>`, `/remote.php/dav/uploads/<user>`)
-- **Binary Delta-Sync Patching** (`PATCH /remote.php/dav/files/<user>/<path>`)
-- **End-to-End File Checksums** (`OC-Checksum` header & `<oc:checksums>`)
-- **Upload Date Tracking & Sorting** (`/apps/files?sort=uploaded`, `<nc:upload_time>`)
-- **File & Folder Tags** (`/apps/files?tag=...`, `/ocs/v2.php/apps/files/api/v1/tags`)
-- **Folder-as-ZIP Download** (`/apps/files/zip?dir=...`)
-- **Safe Image & Text Previews** (`/apps/files/preview`, `/index.php/core/preview`)
+1. Open `/login` and enter your username and password (minimum 10 characters).
+2. After sign-in, you land on `/apps/files` (`Your files`):
+   - **Files:** Browse folders, sort by **Name**, **Size**, **Modified (UTC)**, or **Uploaded (UTC)**, upload in bulk, or create folders.
+   - **Favorites (`/apps/files?fav=1`):** Filtered view of items you starred (`★`).
+   - **Shares & Links (`/apps/files/shares`):** View, edit passwords/expiry/permissions, or revoke every active share and public link you created.
+   - **Activity & Dedup (`/apps/files/activity`):** Real-time audit feed of uploads, edits, tags, shares, and File Drops plus SHA-256 deduplication savings.
+   - **Devices (`/apps/files/devices`):** Manage connected desktop/mobile sync clients, issue app passwords, or remotely wipe a lost device.
+   - **Training & Help (`/apps/files/help`)** and **About (`/apps/files/about`):** Built-in quickstart and live feature catalog.
+
+---
+
+## 2. Uploading, Organizing & Searching Files
+
+### Drag-and-Drop Multi-File Upload & Web Upload
+- Select multiple files with **Upload files** or **drag and drop one or many files** anywhere onto the folder view (`/apps/files`).
+- Each file streams straight to `/remote.php/dav/files/<user>/<path>` with your session `requesttoken` and original `x-oc-mtime` timestamp.
+- Server-enforced filename safety (`uploadsafe`) rejects temporary/unsafe names such as `.part`, `.filepart`, `.htaccess`, or Windows-reserved names (`CON`, `PRN`, `NUL`) before storing bytes.
+
+### Tags, Instant Unified & Content Search
+- **Add or edit tags:** Enter comma-separated tags (e.g. `finance, tax`) in any row's tag box and click **Tag**, or select multiple rows and use **Bulk Tag**.
+- **Filter by tag:** Click any `#tag` badge or enter a tag in **Filter by tag** (`/apps/files?tag=tax`).
+- **Instant Unified & Content Search:** Search filenames, tags, MIME types, and text/markdown/JSON file content from the **Search** bar (`/apps/files?q=invoice`) or via `GET /ocs/v2.php/search/providers/files/search?term=invoice`. Matching text files display a highlighted snippet directly in the list.
+
+### Starred Favorites & Multi-Select Bulk Actions
+- Click `☆` / `★` on any file or folder (`POST /apps/files/favorite`) or set WebDAV `oc:favorite`.
+- Check multiple rows and use the **Bulk Action** bar (`POST /apps/files/bulk`):
+  - **Bulk ZIP (`op=zip`):** Downloads all selected files and subfolders as a single `zthr-files-bulk.zip` archive.
+  - **Bulk Tag (`op=tag`):** Applies comma-separated tags across all selected items.
+  - **Bulk Delete (`op=delete`):** Moves all selected items to the 30-day trash.
+
+### Inline Previews & Folder-as-ZIP Downloads
+- Click **Preview** (`/apps/files/preview?path=...`) on supported images (`png`, `jpg`, `webp`, `gif`) or text/code files (`txt`, `md`, `json`, `csv`, `ts`, `js`, `log`, `yaml`).
+- Click **Download folder ZIP** (`/apps/files/zip?dir=...`) on any folder to download its full tree as a standard store-mode ZIP (unless disabled by `FILES_DISABLE_ZIP=true`).
+
+---
+
+## 3. Versions, Side-by-Side Diffs & Trash Recovery
+
+- **Automatic Versioning:** Every overwrite preserves the previous copy under `/remote.php/dav/versions/<user>/fileid/<id>`.
+- **Side-by-Side Version & Conflict Diff:** Click **Diff** on any versioned file (`/apps/files/diff?path=...`) to compare line-by-line against prior versions or conflict copies, then restore any prior version in one click (`POST /apps/files/diff/restore`). Restoring a version keeps the replaced current copy as a new version so nothing is lost.
+- **30-Day Trash:** Deleting a file or folder moves it to `/remote.php/dav/trashbin/<user>`. Restoring from trash preserves the item's original file ID and version history; expired trash is purged automatically after 30 days.
+
+---
+
+## 4. Sharing & External Collaboration
+
+### Public Link Shares & `/apps/files/shares` Management
+1. Click **Share link** on any file or folder (`POST /apps/files/share`).
+2. Right in the confirmation banner—or anytime later at **Shares & Links (`/apps/files/shares`)**—you can:
+   - Set or change the **Link password** (`POST /apps/files/share/update`). Changing a link password immediately invalidates existing share cookies in all browsers.
+   - Set or update the **UTC Expiry (`YYYY-MM-DD`)**.
+   - Toggle **View-only (hide download)** (`hideDownload=true`): renders inline sandboxed previews while blocking raw downloads (`403`).
+   - Toggle **File Drop (allow upload)** (`publicUpload=true` / `permissions=4`): lets external recipients upload deliverables at `/s/<token>/upload` without creating an account or seeing existing files in the folder.
+   - Click **Revoke** (`POST /apps/files/share/delete`) to terminate a link immediately.
+
+### Person & Group Shares (Permission Attenuation)
+- Share with specific users or groups via `POST /ocs/v2.php/apps/files_sharing/api/v1/shares`.
+- **Reshare Safety:** A recipient can never reshare more permissions than they hold, and if an upstream share is revoked or left, any downstream public links created from that share stop working automatically.
+
+---
+
+## 5. Connecting Desktop, Mobile & WebDAV Clients
+
+### Nextcloud Desktop, Android & iOS Apps
+1. Install the official Nextcloud client on Windows, macOS, Linux, Android, or iOS.
+2. Enter your ZTHR Files server URL (e.g., `https://files.example.org`).
+3. Sign in via **Login Flow v2** in your browser—the approval screen names the requesting app and issues a dedicated per-device app password automatically.
+4. View connected devices, revoke a single app password, or trigger a **Remote Wipe** (confirmed with your account password) at `/apps/files/devices`.
+
+### Direct WebDAV Mounts & CLI Sync (`Finder`, `Explorer`, `Obsidian`, `Zotero`, `rclone`)
+- **WebDAV Root:** `https://<host>/remote.php/dav/files/<login>/`
+- **Scoped App Passwords:** Issue read-only or folder-scoped credentials via `GET /ocs/v2.php/core/getapppassword?scope=read&prefix=/docs` so third-party integrations cannot touch the rest of your drive.
+- **Delta-Sync `PATCH` & Checksums (`OC-Checksum`):** Clients can apply byte-range `PATCH` deltas directly to existing files and verify integrity with `OC-Checksum` (`SHA256:...`).
+- **Incremental Polling:** Clients can query `/ocs/v2.php/apps/files/api/v1/changes?since=<seq>` or check the root folder `ETag` instead of walking the full tree.
+
+---
+
+## 6. Complete Feature Reference (All 25 Capabilities)
+
+- **WebDAV & Chunked Upload v2** (`/remote.php/dav/files/<user>/`, `/remote.php/dav/uploads/<user>/`)
+- **Binary Delta-Sync Patching** (`PATCH` byte-range delta writes)
+- **End-to-End File Checksums** (`OC-Checksum` `SHA256:...` verification)
+- **Upload Date Tracking & Sorting** (sort by Name, Size, Modified UTC, Uploaded UTC)
+- **File & Folder Tags** (`#tag` filtering and `PROPPATCH oc:tags`)
+- **Folder-as-ZIP Downloads** (`/apps/files/zip`)
+- **Safe Image & Text Previews** (`/apps/files/preview`)
 - **Configurable WebDAV & OCS CORS** (`FILES_CORS_ORIGINS`)
 - **Incremental Change-Feed Cursor** (`/ocs/v2.php/apps/files/api/v1/changes?since=<seq>`)
 - **Labelled Versions & Trash Retention** (`/remote.php/dav/versions/<user>`, `/remote.php/dav/trashbin/<user>`)
-- **Person, Group & Public Link Shares** (`/ocs/v2.php/apps/files_sharing/api/v1/shares`, `/apps/files/shares`, `/apps/files/share/update`, `/apps/files/share/delete`)
-- **Drag-and-Drop Multi-File Web Upload** (select multiple files or drag and drop directly onto `/apps/files`)
+- **Person, Group & Public Link Shares** (`/ocs/v2.php/apps/files_sharing/api/v1/shares`, `/apps/files/shares`)
 - **Scoped App Passwords & Remote Wipe** (`/ocs/v2.php/core/getapppassword`, `/apps/files/devices`)
 - **Atomic Login-Name Rename** (`POST /ocs/v2.php/cloud/users/<id>/rename`)
-- **Delegated Group-Admin Management** (`/apps/files/groups`, `/ocs/v2.php/cloud/users/<id>/groupadmin`)
+- **Delegated Group-Admin Management** (`/apps/files/groups`)
 - **Crash-Safe WAL & Zero Orphaned Blobs** (`disk` / Cloud Storage `gcs`)
-
-
-## Additional User Features
-
-- **Instant Unified & Content Search:** Search filenames, tags, MIME types, and text/markdown/JSON content via `/apps/files?q=...` or `GET /ocs/v2.php/search/providers/files/search?term=...`.
-- **Anonymous File Drop Upload Links:** Share a folder with `File Drop` (`publicUpload=true` or `permissions=4`) so external recipients can drop files via `/s/<token>/upload` without an account.
-- **View-Only Share Links (Hide Download):** Enable `hideDownload=true` (or check *View-only (hide download)* in the web UI) to render inline sandboxed previews while blocking raw downloads (`403`).
-- **Real-Time Activity & Audit Feed:** Inspect uploads, edits, tags, shares, and file drops in `/apps/files/activity` or `GET /ocs/v2.php/apps/activity/api/v2/activity`.
-- **Starred Favorites & Filter:** Click `☆` / `★` in any row (`POST /apps/files/favorite`), use WebDAV `oc:favorite`, and filter with `/apps/files?fav=1`.
-- **Multi-Select Bulk ZIP, Tag & Delete:** Select multiple checkboxes and use `POST /apps/files/bulk` (`op=zip`, `op=tag`, `op=delete`) to act on batches at once.
-- **Side-by-Side Version & Conflict Diff:** Click `Diff` on any versioned file (`/apps/files/diff?path=...`) to compare line-by-line against prior versions or conflict copies and restore with one click.
+- **Instant Unified & Content Search** (`/apps/files?q=...`)
+- **Anonymous File Drop Upload Links** (`/s/<token>/upload`)
+- **View-Only Share Links (Hide Download)** (`hideDownload=true`)
+- **Content-Addressed Blob Deduplication** (`GET /ocs/v2.php/apps/files/api/v1/storage`)
+- **Real-Time Activity & Audit Feed** (`/apps/files/activity`)
+- **Starred Favorites & Filter** (`/apps/files?fav=1`)
+- **Multi-Select Bulk ZIP, Tag & Delete** (`POST /apps/files/bulk`)
+- **Side-by-Side Version & Conflict Diff** (`/apps/files/diff`)
+- **Enforced Share Password & Expiry Policy** (`FILES_ENFORCE_LINK_PASSWORD`, `FILES_MAX_LINK_EXPIRY_DAYS`)
+- **Signed Flow Event Webhooks** (`FILES_WEBHOOK_URL`, `X-ZTHR-Signature`)

@@ -52,7 +52,7 @@ curl -u "admin:$FILES_ADMIN_PASSWORD" -H "OCS-APIRequest: true" \
 
     <section>
       <h2>System Architecture</h2>
-      <p class="sub">Zero runtime npm dependencies. 23 self-contained TypeScript blocks under a clean WebDAV, OCS, and Web UI protocol router.</p>
+      <p class="sub">Zero runtime npm dependencies. Clean TypeScript core security, storage, and protocol modules under a WebDAV, OCS, and Web UI router.</p>
       <div class="arch">
         <svg viewBox="0 0 860 220" width="100%" style="max-width:860px;display:block;margin:0 auto" role="img" aria-label="ZTHR Files Architecture">
           <rect x="10" y="25" width="175" height="170" rx="10" fill="none" stroke="currentColor" stroke-opacity=".3"/>
@@ -72,7 +72,7 @@ curl -u "admin:$FILES_ADMIN_PASSWORD" -H "OCS-APIRequest: true" \
 
           <line x1="445" y1="110" x2="495" y2="110" stroke="currentColor" stroke-width="2"/>
           <rect x="495" y="25" width="165" height="170" rx="10" fill="none" stroke="currentColor" stroke-opacity=".3"/>
-          <text x="577" y="52" text-anchor="middle" fill="currentColor" font-weight="700" font-size="13">23 Blocks (blocks/)</text>
+          <text x="577" y="52" text-anchor="middle" fill="currentColor" font-weight="700" font-size="13">Core Modules</text>
           <text x="577" y="82" text-anchor="middle" fill="currentColor" font-size="12">tree · grants · leases</text>
           <text x="577" y="106" text-anchor="middle" fill="currentColor" font-size="12">uploads · objects · dav</text>
           <text x="577" y="130" text-anchor="middle" fill="currentColor" font-size="12">sessions · devices</text>
@@ -125,9 +125,62 @@ curl -u "admin:$FILES_ADMIN_PASSWORD" -H "OCS-APIRequest: true" \
             <tr><td>Storage Dedup</td><td><code>GET /ocs/v2.php/apps/files/api/v1/storage</code></td><td>Logical bytes, unique physical blob bytes, and dedup ratio</td></tr>
             <tr><td>Webhooks</td><td><code>/ocs/v2.php/apps/files/api/v1/webhooks</code></td><td>Admin registration and delivery logs for signed Flow webhooks</td></tr>
             <tr><td>File Drop</td><td><code>PUT|POST /s/&lt;token&gt;/upload/&lt;name&gt;</code></td><td>Anonymous public upload into shared File Drop folders</td></tr>
-            <tr><td>Web UI</td><td><code>/apps/files</code>, <code>/apps/files/diff</code>, <code>/apps/files/activity</code>, <code>/apps/files/about</code></td><td>Browser file manager, version diff &amp; restore, activity dashboard, feature catalog</td></tr>
+            <tr><td>Web UI</td><td><code>/apps/files</code>, <code>/apps/files/shares</code>, <code>/apps/files/diff</code>, <code>/apps/files/activity</code>, <code>/apps/files/about</code></td><td>Browser file manager, share password/expiry editor, version diff &amp; restore, activity dashboard</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Deployment Playbooks (Docker, Disk &amp; Cloud Run)</h2>
+      <p class="sub">Run locally in one command, via Docker Compose, or serverless on Google Cloud Run + Cloud Storage.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code># 1. Local Disk
+FILES_STORE=disk FILES_DIR=./data FILES_ADMIN=admin FILES_ADMIN_PASSWORD='change-this-long-password' node src/main.ts
+
+# 2. Docker Compose (persistent ./data volume on port 8080)
+FILES_ADMIN=admin FILES_ADMIN_PASSWORD='change-this-long-password' docker compose up -d --build
+
+# 3. Cloud Run + Cloud Storage (scale to zero, single-writer WAL)
+gcloud run deploy files --source . --region us-central1 --min-instances 0 --max-instances 1 \
+  --set-env-vars "FILES_STORE=gcs,FILES_BUCKET=your-bucket,FILES_PROXY_HOPS=1,FILES_ADMIN=admin" \
+  --set-secrets "FILES_ADMIN_PASSWORD=files-admin-password:latest"</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Verification, Parity Oracle &amp; Benchmarks</h2>
+      <p class="sub">Every claim is backed by runnable verification tools in <code>tools/</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>What It Verifies</th></tr></thead>
+          <tbody>
+            <tr><td><code>node --test "test/**/*.test.ts"</code></td><td>Full automated suite (107+ tests covering WebDAV, OCS, auth, sessions, sharing, dedup, webhooks).</td></tr>
+            <tr><td><code>node tools/oracle.ts</code></td><td>Replays step sequences side-by-side against a live Nextcloud 32.0.15 Docker container.</td></tr>
+            <tr><td><code>node tools/superiority.ts</code></td><td>9-point measured scorecard (bandwidth, integrity, search, deduplication, runtime).</td></tr>
+            <tr><td><code>node tools/load.ts 25000 disk</code></td><td>Benchmarks 25,000 small-file uploads (1,779/sec; p95 7.3 ms) and 0.7 ms root ETag checks.</td></tr>
+            <tr><td><code>node tools/docs-check.ts</code></td><td>Enforces that all 25 features are documented across <code>README.md</code> and <code>docs/</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Troubleshooting</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><code>403</code> on Browser WebDAV / OCS</h3>
+          <p>Set <code>FILES_CORS_ORIGINS</code> to include your app origin (e.g. <code>https://app.obsidian.md</code>) and ensure <code>OCS-APIRequest: true</code> is sent on OCS calls.</p>
+        </div>
+        <div class="card">
+          <h3><code>429</code> Behind Reverse Proxy</h3>
+          <p>Set <code>FILES_PROXY_HOPS=1</code> on Cloud Run or behind nginx/Caddy so adaptive rate limiting keys on the real client IP rather than the proxy IP.</p>
+        </div>
+        <div class="card">
+          <h3><code>401</code> on Cookie WebDAV Reads</h3>
+          <p>Browser-cookie WebDAV reads require both <code>requesttoken</code> and a matching <code>Origin</code> header. Sync clients should use Login Flow v2 app passwords via Basic Auth.</p>
+        </div>
       </div>
     </section>
   </main>
