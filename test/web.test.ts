@@ -274,3 +274,34 @@ test('web /apps/files/shares lists, updates password/expiry, and revokes share l
     await s.close();
   }
 });
+
+test('browser: role-based Groups nav and interactive member management', async () => {
+  const s = await start();
+  try {
+    const { as: benAs } = await signIn(s, 'ben');
+    const benFiles = await (await benAs('/apps/files')).text();
+    assert.doesNotMatch(benFiles, /href="\/apps\/files\/groups"/);
+    const benGroups = await benAs('/apps/files/groups');
+    assert.equal(benGroups.status, 403);
+
+    const { as: anaAs, token: anaToken } = await signIn(s, 'ana');
+    const anaFiles = await (await anaAs('/apps/files')).text();
+    assert.match(anaFiles, /href="\/apps\/files\/groups"/);
+
+    const fAdd = form({ requesttoken: anaToken, op: 'add', group: 'engineering', member: 'ben' });
+    const addRes = await anaAs('/apps/files/groups/member', { ...fAdd, headers: { ...fAdd.headers, origin: s.base } });
+    assert.equal(addRes.status, 303);
+    assert.match(addRes.headers.get('location') ?? '', /\/apps\/files\/groups\?note=/);
+
+    const groupsAfterAdd = await (await anaAs('/apps/files/groups')).text();
+    assert.match(groupsAfterAdd, /engineering/);
+    assert.match(groupsAfterAdd, /value="ben"/);
+
+    const fRem = form({ requesttoken: anaToken, op: 'remove', group: 'engineering', member: 'ben' });
+    const remRes = await anaAs('/apps/files/groups/member', { ...fRem, headers: { ...fRem.headers, origin: s.base } });
+    assert.equal(remRes.status, 303);
+    assert.equal(s.files.person('ben')?.groups.includes('engineering'), false);
+  } finally {
+    await s.close();
+  }
+});

@@ -192,7 +192,7 @@ label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.25rem;color:
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:40rem){td.hide,th.hide{display:none}.hwrap,main{padding-left:1.25rem;padding-right:1.25rem}}
 </style></head><body>
-<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--hfg);font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/shares">Shares &amp; Links</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a><a href="/apps/files/groups">Groups</a><a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem"><button id="theme-toggle" type="button" aria-label="Toggle color theme" style="background:var(--card);color:var(--hfg);border-color:var(--line);padding:.36rem .72rem;font-size:.82rem">🌙 Dark</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:var(--hmute);font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
+<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--hfg);font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/shares">Shares &amp; Links</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a>${who.person.admin || (who.person.groupAdmins?.length ?? 0) > 0 ? '<a href="/apps/files/groups">Groups</a>' : ''}<a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem"><button id="theme-toggle" type="button" aria-label="Toggle color theme" style="background:var(--card);color:var(--hfg);border-color:var(--line);padding:.36rem .72rem;font-size:.82rem">🌙 Dark</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:var(--hmute);font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
 <main>${body}</main><script src="/apps/files/files.js" defer></script></body></html>`;
 
 const emptyState = (badge: string, title: string, desc: string, svg: string, cta = '') =>
@@ -410,6 +410,27 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
         if (!g || g.by !== user) return { status: 303, headers: { location: `/apps/files/shares?note=${encodeURIComponent('No such share link.')}` } };
         await files.grants.revoke(id, user);
         return { status: 303, headers: { location: `/apps/files/shares?note=${encodeURIComponent('Revoked share link.')}` } };
+      }
+      if (p === '/apps/files/groups/member') {
+        const managed = who.person.admin ? null : (who.person.groupAdmins ?? []);
+        if (!who.person.admin && !managed?.length) return page(403, 'Not allowed', '<h1>Only admins or group admins manage groups</h1>', who);
+        const op = (f['op'] ?? '').trim();
+        const group = (f['group'] ?? '').trim();
+        const member = (f['member'] ?? '').trim();
+        const groupBack = (note: string) => ({ status: 303, headers: { location: `/apps/files/groups?note=${encodeURIComponent(note)}` } });
+        if (!/^[a-zA-Z0-9_.-]{1,64}$/.test(group)) return groupBack('Group name must be 1 to 64 letters, digits, dots, dashes, or underscores.');
+        if (!who.person.admin && !managed!.includes(group)) return page(403, 'Not allowed', '<h1>You cannot manage that group</h1>', who);
+        const target = files.person(member);
+        if (!target) return groupBack('User not found.');
+        if (op === 'add') {
+          if (!target.groups.includes(group)) files.updatePerson(member, { groups: [...target.groups, group] });
+          return groupBack(`Added ${member} to ${group}.`);
+        }
+        if (op === 'remove') {
+          if (target.groups.includes(group)) files.updatePerson(member, { groups: target.groups.filter((g) => g !== group) });
+          return groupBack(`Removed ${member} from ${group}.`);
+        }
+        return groupBack('Unsupported group action.');
       }
       if (p === '/apps/files/tags') {
         const raw = (f['tags'] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -645,14 +666,37 @@ async function sharesPage(files: Files, r: Req, who: Who): Promise<Reply> {
   );
 }
 
-async function groupsPage(files: Files, _r: Req, who: Who): Promise<Reply> {
+async function groupsPage(files: Files, r: Req, who: Who): Promise<Reply> {
   const managed = who.person.admin ? [...new Set(files.people().flatMap((p) => p.groups))].sort() : (who.person.groupAdmins ?? []);
   if (!who.person.admin && !managed.length) return page(403, 'Not allowed', '<h1>Only admins or group admins manage groups</h1>', who);
+  const note = r.url.searchParams.get('note') ?? '';
+  const csrf = `<input type="hidden" name="requesttoken" value="${esc(who.csrf)}">`;
+  const allPeople = files.people().sort((a, b) => a.id.localeCompare(b.id));
   const rows = managed.map((g) => {
-    const members = files.people().filter((p) => p.groups.includes(g)).map((p) => esc(p.id)).join(', ') || 'none';
-    return `<tr><td><strong>${esc(g)}</strong></td><td>${members}</td></tr>`;
+    const members = allPeople.filter((p) => p.groups.includes(g));
+    const nonMembers = allPeople.filter((p) => !p.groups.includes(g));
+    const memberHtml = members.length
+      ? `<div style="display:flex;flex-wrap:wrap;gap:.45rem">${members
+          .map(
+            (m) =>
+              `<form method="post" action="/apps/files/groups/member" class="inline" style="display:inline-flex;align-items:center;gap:.35rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.2rem .35rem .2rem .65rem">${csrf}<input type="hidden" name="op" value="remove"><input type="hidden" name="group" value="${esc(g)}"><input type="hidden" name="member" value="${esc(m.id)}"><span>${esc(m.id)}</span><button type="submit" class="btn-sm" aria-label="Remove ${esc(m.id)} from ${esc(g)}" title="Remove ${esc(m.id)}" style="border-radius:999px;padding:.1rem .45rem">&times;</button></form>`,
+          )
+          .join('')}</div>`
+      : '<span class="muted">No members</span>';
+    const addHtml = nonMembers.length
+      ? `<form method="post" action="/apps/files/groups/member" class="inline" style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">${csrf}<input type="hidden" name="op" value="add"><input type="hidden" name="group" value="${esc(g)}"><select name="member" aria-label="Select user to add to ${esc(g)}">${nonMembers.map((u) => `<option value="${esc(u.id)}">${esc(u.id)} (${esc(u.display)})</option>`).join('')}</select><button type="submit" class="btn-sm">Add</button></form>`
+      : '<span class="muted">All users are members</span>';
+    return `<tr><td><strong>${esc(g)}</strong></td><td>${memberHtml}</td><td>${addHtml}</td></tr>`;
   });
-  return page(200, 'Groups', `<h1>Managed groups</h1><nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Groups</li></ol></nav>${rows.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Group</th><th scope="col">Members</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : emptyState('Preview · Delegated Groups', 'No groups assigned yet', 'Administrators can delegate group management via OCS Provisioning so team leads view and manage member rosters here.', EMPTY_GROUPS_SVG, '<a class="btn" href="/apps/files/help">View Admin Guide &rarr;</a>')}`, who);
+  const createForm = who.person.admin && allPeople.length
+    ? `<form method="post" action="/apps/files/groups/member" class="bar">${csrf}<input type="hidden" name="op" value="add"><div><label for="new-group">Group name</label><input id="new-group" name="group" type="text" required placeholder="e.g. engineering"></div><div><label for="new-member">Initial member</label><select id="new-member" name="member">${allPeople.map((u) => `<option value="${esc(u.id)}">${esc(u.id)} (${esc(u.display)})</option>`).join('')}</select></div><button type="submit" class="primary">Add to group</button></form>`
+    : '';
+  return page(
+    200,
+    'Groups',
+    `<h1>Managed groups</h1><nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Groups</li></ol></nav>${note ? `<div class="note" role="status">${esc(note)}</div>` : ''}${createForm}${rows.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Group</th><th scope="col">Members</th><th scope="col">Add Member</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : emptyState('Preview · Delegated Groups', 'No groups assigned yet', 'Add an initial member above or delegate group management via OCS Provisioning so team leads view and manage member rosters here.', EMPTY_GROUPS_SVG, '<a class="btn" href="/apps/files/help">View Admin Guide &rarr;</a>')}`,
+    who,
+  );
 }
 
 function activityPage(files: Files, who: Who): Reply {
