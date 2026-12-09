@@ -89,11 +89,11 @@ erDiagram
 | Included & Verified | Out of Scope / Not Included |
 | --- | --- |
 | Login Flow v2, scoped app passwords, revoke, remote wipe (web UI & provisioning API) | Nextcloud's PHP web UI (Files ships its own lightweight web workspace) |
-| Web workspace: browse, upload, preview, search, tags, favorites, version diff, bulk ZIP/delete/tag | Editing existing share passwords & expiry directly in the web UI (supported via OCS API/clients) |
+| Web workspace: browse, drag-and-drop multi-file upload, preview, search, tags, favorites, version diff, bulk ZIP/delete/tag, and edit/revoke share links (`/apps/files/shares`) | Nextcloud's PHP web UI (Files ships its own lightweight web workspace) |
 | Full WebDAV: `PROPFIND`, `PROPPATCH`, `GET` (ranges), `PUT`, `MKCOL`, `COPY`, `MOVE`, `DELETE`, `LOCK`/`UNLOCK` | Legacy chunking v1 |
-| Chunked upload v2, resumable, upfront quota check, `If-Match` / `If-None-Match` / `If` lock headers | Legacy chunking v1 |
-| Versions (keep on overwrite, restore, label, delete) & Trash (list, restore, purge, nightly sweep) | CalDAV / CardDAV (calendars & contacts) |
-| User, group & link shares, permissions, passwords, expiry, File Drop, View-Only (`hideDownload`), leave share | Push notifications (clients poll via root ETag) |
+| Chunked upload v2, resumable, upfront quota check, `If-Match` / `If-None-Match` / `If` lock headers | CalDAV / CardDAV (calendars & contacts) |
+| Versions (keep on overwrite, restore, label, delete) & Trash (list, restore, purge, nightly sweep) | Push notifications (clients poll via root ETag) |
+| User, group & link shares, permissions, passwords, expiry, File Drop, View-Only (`hideDownload`), leave & revoke shares | Federation, end-to-end encryption, group folders, PHP app store |
 | Content-addressed SHA-256 deduplication, unified/content search, signed flow webhooks, activity/audit feed | Federation, end-to-end encryption, group folders, PHP app store |
 | Cloud Storage + Cloud Run scale-to-zero deployment | Multi-instance document database for active-active horizontal writes |
 

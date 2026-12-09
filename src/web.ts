@@ -594,7 +594,7 @@ async function sharesPage(files: Files, r: Req, who: Who): Promise<Reply> {
   const csrf = `<input type="hidden" name="requesttoken" value="${esc(who.csrf)}">`;
   const rows = await Promise.all(list.map(async (g) => {
     const node = await files.tree.get(g.resource);
-    const label = node ? node.name : g.resource;
+    const label = node ? node.name : String(g.resource);
     const exp = g.expires ? new Date(g.expires).toISOString().slice(0, 10) : '';
     const linkCell = g.token ? `<input type="text" readonly value="/s/${esc(g.token)}" data-copy style="width:11rem">` : `<span>${esc(g.kind)}: ${esc(g.to ?? '')}</span>`;
     return `<tr><td><strong>${esc(label)}</strong></td><td>${linkCell}</td><td><form method="post" action="/apps/files/share/update" class="bar">${csrf}<input type="hidden" name="grant" value="${g.id}"><input type="hidden" name="redirect" value="shares"><input type="password" name="password" placeholder="New password" aria-label="New password for ${esc(label)}" style="width:8.5rem"><input type="text" name="expires" value="${esc(exp)}" placeholder="YYYY-MM-DD" aria-label="Expiry UTC for ${esc(label)}" style="width:7.5rem"><label><input type="checkbox" name="hide_download" value="1"${files.isHideDownload(g.id) ? ' checked' : ''}> View-only</label><label><input type="checkbox" name="file_drop" value="1"${(g.permissions & CREATE) !== 0 ? ' checked' : ''}> File Drop</label><button type="submit">Save</button></form></td><td><form method="post" action="/apps/files/share/delete">${csrf}<input type="hidden" name="grant" value="${g.id}"><button type="submit">Revoke</button></form></td></tr>`;
