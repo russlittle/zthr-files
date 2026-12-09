@@ -262,7 +262,14 @@ test('web /apps/files/shares lists, updates password/expiry, and revokes share l
     const fDel = form({ requesttoken: token, grant: String(sh.id) });
     const del = await as('/apps/files/share/delete', { ...fDel, headers: { ...fDel.headers, origin: s.base } });
     assert.equal(del.status, 303);
-    assert.doesNotMatch(await (await as('/apps/files/shares')).text(), /share-doc\.txt/);
+    const afterDelHtml = await (await as('/apps/files/shares')).text();
+    assert.doesNotMatch(afterDelHtml, /share-doc\.txt/);
+    assert.match(afterDelHtml, /class="empty-state"/);
+    assert.match(afterDelHtml, /<svg viewBox=/);
+
+    const aboutHtml = await (await as('/apps/files/about')).text();
+    assert.match(aboutHtml, /id="about-q"/);
+    assert.match(aboutHtml, /class="pill cat-pill/);
   } finally {
     await s.close();
   }

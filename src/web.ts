@@ -161,15 +161,30 @@ const shell = (title: string, body: string, who?: { person: Person; csrf: string
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(800px 320px at 15% 0%,rgba(99,102,241,.10),transparent 65%),radial-gradient(700px 300px at 85% 0%,rgba(6,182,212,.09),transparent 65%),var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;min-height:100vh}
 header{background:var(--hbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;color:var(--hfg)}
 .hwrap{max-width:74rem;margin:0 auto;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-header strong{font-size:1.12rem;letter-spacing:-.01em}header nav{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem;font-weight:600}header nav a{color:var(--hmute);text-decoration:none}header nav a:hover{color:var(--hfg)}header form{margin:0}main{max-width:74rem;margin:0 auto;padding:2rem}
-h1{font-size:1.75rem;margin:0 0 .4rem;letter-spacing:-.025em}nav ol{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;padding:0;margin:0 0 1.1rem}nav li+li::before{content:"/";margin-right:.25rem;color:var(--muted)}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -10px rgba(15,23,42,.08)}
+header strong{font-size:1.12rem;letter-spacing:-.01em}header nav{display:flex;gap:.45rem;flex-wrap:wrap;font-size:.88rem;font-weight:600;align-items:center}header nav a{color:var(--hmute);text-decoration:none;padding:.28rem .58rem;border-radius:7px;transition:background .12s,color .12s}header nav a:hover,header nav a[aria-current="page"]{color:var(--hfg);background:var(--hover)}header form{margin:0}main{max-width:74rem;margin:0 auto;padding:2rem}
+h1{font-size:1.75rem;margin:0 0 .35rem;line-height:1.2;letter-spacing:-.025em}nav ol{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;padding:0;margin:0 0 1.1rem;font-size:.86rem;color:var(--muted)}nav li+li::before{content:"/";margin-right:.25rem;color:var(--muted)}nav li[aria-current="page"]{color:var(--fg);font-weight:600}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.table-wrap{overflow-x:auto;border-radius:14px}table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -10px rgba(15,23,42,.08)}
 th,td{text-align:left;padding:.72rem .95rem;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:.76rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--hover)}
-tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--hover)}td.num{text-align:right;white-space:nowrap;color:var(--muted)}th.num{text-align:right}
-.actions{display:flex;gap:.4rem;justify-content:flex-end;flex-wrap:wrap}.actions form{margin:0}
-button,.btn{font:inherit;font-size:.88rem;font-weight:600;padding:.48rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+tr:last-child td{border-bottom:0}tbody tr{transition:background .12s}tbody tr:hover{background:var(--hover)}td.num,th.num{text-align:right;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.88rem}
+.actions{display:flex;gap:.35rem;justify-content:flex-end;flex-wrap:wrap;align-items:center}.actions form{margin:0;display:inline-flex;gap:.3rem;align-items:center}
+button,.btn{font:inherit;font-size:.86rem;font-weight:600;padding:.45rem .85rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap;transition:background .15s,border-color .15s,transform .08s}
+button:hover,.btn:hover{border-color:var(--accent);text-decoration:none}button:active,.btn:active{transform:translateY(1px)}
+.btn-sm{padding:.3rem .6rem;font-size:.8rem;border-radius:7px}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}.btn-ghost:hover{background:var(--hover);color:var(--fg);border-color:transparent}
+.btn-danger{color:#e11d48;border-color:rgba(225,29,72,.3);background:rgba(225,29,72,.06)}.btn-danger:hover{background:#e11d48;color:#fff;border-color:#e11d48}
 button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 6px 16px -4px rgba(79,70,229,.4)}
-.bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin:0 0 1.2rem;padding:1rem 1.15rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px -4px rgba(15,23,42,.05)}.bar form{display:flex;gap:.45rem;align-items:end;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin:0 0 1rem;padding:1rem 1.15rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px -4px rgba(15,23,42,.05)}.bar form{display:flex;gap:.45rem;align-items:end;margin:0}
+#bulk-form.bar{padding:.6rem 1rem;background:var(--hover);box-shadow:none;align-items:center}
+td .bar{background:transparent;border:0;box-shadow:none;padding:0;margin:0;align-items:center;gap:.45rem}
+.pill{display:inline-flex;align-items:center;padding:.14rem .52rem;border-radius:999px;font-size:.76rem;font-weight:600;background:var(--hover);border:1px solid var(--line);color:var(--muted);text-decoration:none}
+.cat-pill{cursor:pointer}.cat-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.surface-code{font-size:.78rem;padding:.18rem .46rem;border-radius:6px;background:var(--hover);border:1px solid var(--line)}
+.empty-state{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:2.2rem 1.5rem;text-align:center;max-width:46rem;margin:1.25rem auto;box-shadow:0 8px 24px -10px rgba(15,23,42,.06)}
+.empty-badge{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.2rem .6rem;border-radius:999px;background:var(--hover);color:var(--accent);border:1px solid var(--line);margin-bottom:.85rem}
+.empty-illustration{max-width:440px;margin:0 auto 1.1rem;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.empty-illustration svg{display:block;width:100%;height:auto}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem;margin:1rem 0 1.4rem}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}.stat-card strong{display:block;font-size:1.25rem;letter-spacing:-.02em}.stat-card span{font-size:.8rem;color:var(--muted)}
 label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.25rem;color:var(--muted)}input[type=text],input[type=password],select{font:inherit;padding:.52rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
 .muted{color:var(--muted);font-size:.92rem}.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:1.1rem 1.25rem;border-radius:12px;margin:0 0 1.2rem;box-shadow:0 6px 18px -6px rgba(15,23,42,.06)}
 .auth-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.75rem;max-width:28rem;box-shadow:0 18px 40px -12px rgba(15,23,42,.12);margin:1rem 0 1.5rem}
@@ -177,8 +192,21 @@ label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.25rem;color:
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:40rem){td.hide,th.hide{display:none}.hwrap,main{padding-left:1.25rem;padding-right:1.25rem}}
 </style></head><body>
-<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--hfg);font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a><a href="/apps/files/groups">Groups</a><a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem"><button id="theme-toggle" type="button" aria-label="Toggle color theme" style="background:var(--card);color:var(--hfg);border-color:var(--line);padding:.36rem .72rem;font-size:.82rem">🌙 Dark</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:var(--hmute);font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
+<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--hfg);font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/shares">Shares &amp; Links</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a><a href="/apps/files/groups">Groups</a><a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem"><button id="theme-toggle" type="button" aria-label="Toggle color theme" style="background:var(--card);color:var(--hfg);border-color:var(--line);padding:.36rem .72rem;font-size:.82rem">🌙 Dark</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:var(--hmute);font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
 <main>${body}</main><script src="/apps/files/files.js" defer></script></body></html>`;
+
+const emptyState = (badge: string, title: string, desc: string, svg: string, cta = '') =>
+  `<section class="empty-state" aria-label="${esc(title)}"><span class="empty-badge">${esc(badge)}</span><div class="empty-illustration" aria-hidden="true">${svg}</div><h2 style="margin:0 0 .35rem;font-size:1.2rem">${esc(title)}</h2><p class="muted" style="max-width:34rem;margin:0 auto .9rem">${desc}</p>${cta ? `<div>${cta}</div>` : ''}</section>`;
+
+const EMPTY_FOLDER_SVG = `<svg viewBox="0 0 420 138" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="138" fill="var(--card)"/><rect x="16" y="14" width="388" height="24" rx="6" fill="var(--hover)"/><rect x="26" y="22" width="90" height="8" rx="4" fill="var(--muted)" fill-opacity=".35"/><rect x="330" y="22" width="60" height="8" rx="4" fill="var(--muted)" fill-opacity=".25"/><rect x="26" y="50" width="16" height="14" rx="3" fill="var(--accent)" fill-opacity=".3"/><rect x="50" y="53" width="140" height="8" rx="4" fill="var(--fg)" fill-opacity=".2"/><rect x="310" y="51" width="44" height="12" rx="6" fill="var(--hover)" stroke="var(--line)"/><rect x="362" y="51" width="36" height="12" rx="6" fill="var(--hover)" stroke="var(--line)"/><rect x="26" y="76" width="16" height="14" rx="3" fill="var(--accent2)" fill-opacity=".35"/><rect x="50" y="79" width="175" height="8" rx="4" fill="var(--fg)" fill-opacity=".2"/><rect x="310" y="77" width="44" height="12" rx="6" fill="var(--hover)" stroke="var(--line)"/><rect x="362" y="77" width="36" height="12" rx="6" fill="var(--hover)" stroke="var(--line)"/><rect x="16" y="102" width="388" height="24" rx="6" fill="none" stroke="var(--accent)" stroke-opacity=".45" stroke-dasharray="5 4"/><text x="210" y="118" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Drop files anywhere to upload · or create a folder above</text></svg>`;
+
+const EMPTY_SHARES_SVG = `<svg viewBox="0 0 420 132" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="132" fill="var(--card)"/><rect x="16" y="16" width="388" height="24" rx="6" fill="var(--hover)"/><text x="28" y="32" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--muted)">ITEM · LINK · PASSWORD / EXPIRY · STATUS</text><rect x="24" y="52" width="110" height="10" rx="4" fill="var(--fg)" fill-opacity=".24"/><rect x="148" y="48" width="96" height="18" rx="5" fill="var(--bg)" stroke="var(--line)"/><text x="156" y="60" font-family="monospace" font-size="9.5" fill="var(--accent)">/s/k8x9m2...</text><rect x="256" y="48" width="68" height="18" rx="9" fill="var(--hover)" stroke="var(--line)"/><text x="290" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="var(--muted)">View-only</text><rect x="332" y="48" width="64" height="18" rx="9" fill="var(--hover)" stroke="var(--line)"/><text x="364" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="var(--muted)">2027-12-31</text><rect x="24" y="84" width="124" height="10" rx="4" fill="var(--fg)" fill-opacity=".18"/><rect x="148" y="80" width="96" height="18" rx="5" fill="var(--bg)" stroke="var(--line)"/><text x="156" y="92" font-family="monospace" font-size="9.5" fill="var(--accent2)">/s/drop4p...</text><rect x="256" y="80" width="68" height="18" rx="9" fill="var(--hover)" stroke="var(--line)"/><text x="290" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="var(--muted)">File Drop</text></svg>`;
+
+const EMPTY_DEVICES_SVG = `<svg viewBox="0 0 420 128" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="128" fill="var(--card)"/><rect x="20" y="20" width="182" height="88" rx="10" fill="var(--hover)" stroke="var(--line)"/><circle cx="38" cy="40" r="5" fill="#10b981"/><text x="50" y="44" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--fg)">Nextcloud Desktop</text><text x="34" y="66" font-family="monospace" font-size="9.5" fill="var(--muted)">Login Flow v2 · App PW</text><rect x="34" y="80" width="64" height="16" rx="5" fill="var(--card)" stroke="var(--line)"/><text x="66" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="var(--muted)">Sign out</text><rect x="106" y="80" width="52" height="16" rx="5" fill="rgba(225,29,72,.08)" stroke="rgba(225,29,72,.3)"/><text x="132" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#e11d48">Wipe</text><rect x="218" y="20" width="182" height="88" rx="10" fill="var(--hover)" stroke="var(--line)"/><circle cx="236" cy="40" r="5" fill="#10b981"/><text x="248" y="44" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--fg)">iOS / Android Sync</text><text x="232" y="66" font-family="monospace" font-size="9.5" fill="var(--muted)">Scoped WebDAV Token</text><rect x="232" y="80" width="76" height="16" rx="5" fill="var(--card)" stroke="var(--line)"/><text x="270" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="var(--muted)">Auto-upload</text></svg>`;
+
+const EMPTY_ACTIVITY_SVG = `<svg viewBox="0 0 420 128" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="128" fill="var(--card)"/><rect x="20" y="16" width="380" height="22" rx="6" fill="var(--hover)"/><text x="32" y="31" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--accent)">SHA-256 Deduplication · Logical vs Physical Bytes Saved</text><circle cx="34" cy="58" r="5" fill="var(--accent)"/><rect x="48" y="52" width="56" height="14" rx="7" fill="var(--hover)" stroke="var(--line)"/><text x="76" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="var(--muted)">upload</text><rect x="114" y="54" width="190" height="8" rx="4" fill="var(--fg)" fill-opacity=".2"/><circle cx="34" cy="84" r="5" fill="var(--accent2)"/><rect x="48" y="78" width="56" height="14" rx="7" fill="var(--hover)" stroke="var(--line)"/><text x="76" y="88" text-anchor="middle" font-family="monospace" font-size="9" fill="var(--muted)">share</text><rect x="114" y="80" width="150" height="8" rx="4" fill="var(--fg)" fill-opacity=".18"/><circle cx="34" cy="110" r="5" fill="#10b981"/><rect x="48" y="104" width="56" height="14" rx="7" fill="var(--hover)" stroke="var(--line)"/><text x="76" y="114" text-anchor="middle" font-family="monospace" font-size="9" fill="var(--muted)">version</text><rect x="114" y="106" width="210" height="8" rx="4" fill="var(--fg)" fill-opacity=".16"/></svg>`;
+
+const EMPTY_GROUPS_SVG = `<svg viewBox="0 0 420 110" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="110" fill="var(--card)"/><rect x="24" y="20" width="176" height="70" rx="10" fill="var(--hover)" stroke="var(--line)"/><text x="40" y="45" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--fg)">engineering</text><text x="40" y="65" font-family="system-ui,sans-serif" font-size="10" fill="var(--muted)">alice · bob · carol</text><rect x="220" y="20" width="176" height="70" rx="10" fill="var(--hover)" stroke="var(--line)"/><text x="236" y="45" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--fg)">finance-ops</text><text x="236" y="65" font-family="system-ui,sans-serif" font-size="10" fill="var(--muted)">dana · erin</text></svg>`;
 
 /** What the web interface's pages load: their own script, its WebDAV uploads, their inline styles and images. */
 const POLICY = security({ only: true, allow: { 'script-src': ["'self'"], 'style-src': ["'unsafe-inline'"], 'img-src': ["'self'", 'data:'], 'connect-src': ["'self'"] }, referrer: 'no-referrer' });
@@ -499,14 +527,14 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
       const open = k.node.kind === 'folder' ? `<a href="/apps/files?dir=${encodeURIComponent(path)}">${esc(k.name)}/</a>` : `<a href="/apps/files/download?path=${encodeURIComponent(path)}">${esc(k.name)}</a>`;
       const shared = 'via' in k.w && k.w.via ? ` <span class="muted">shared by ${esc(files.person(k.node.owner)?.display ?? k.node.owner)}</span>` : '';
       const nodeTags = files.tagsOf(k.node.id);
-      const tagBadges = nodeTags.map((t) => ` <a class="muted" href="/apps/files?tag=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('');
+      const tagBadges = nodeTags.map((t) => ` <a class="pill" href="/apps/files?tag=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('');
       const snip = k.snippet ? `<div class="muted" style="font-size:.8rem">…${esc(k.snippet)}…</div>` : '';
       const upTs = files.uploadedAt(k.node.id);
       const isFav = files.isFavorite(user, k.node);
       const hasVers = k.node.kind === 'file' && files.versionsOf(k.node.id).length > 0;
-      const diffAction = hasVers ? `<a class="btn" href="/apps/files/diff?path=${encodeURIComponent(path)}">Diff</a>` : '';
-      const zipAction = k.node.kind === 'folder' && files.zipEnabled ? `<a class="btn" href="/apps/files/zip?dir=${encodeURIComponent(path)}">ZIP<span class="sr"> ${esc(k.name)}</span></a>` : '';
-      return `<tr><td><input type="checkbox" form="bulk-form" name="paths" value="${esc(path)}" aria-label="Select ${esc(k.name)}"> ${open}${shared}${tagBadges}${snip}</td><td class="num">${k.node.kind === 'file' ? size(k.node.size) : ''}</td><td class="num hide">${when(k.node.mtime)}</td><td class="num hide">${upTs ? when(upTs) : ''}</td><td><div class="actions"><form method="post" action="/apps/files/favorite">${csrf}<input type="hidden" name="path" value="${esc(path)}"><input type="hidden" name="on" value="${isFav ? '0' : '1'}"><button type="submit" title="Toggle favorite">${isFav ? '★' : '☆'}</button></form>${diffAction}${zipAction}<form method="post" action="/apps/files/tags">${csrf}<input type="hidden" name="path" value="${esc(path)}"><input type="text" name="tags" value="${esc(nodeTags.join(', '))}" aria-label="Tags for ${esc(k.name)}" placeholder="tags" style="width:7rem"><button type="submit">Tag</button></form><form method="post" action="/apps/files/share">${csrf}<input type="hidden" name="path" value="${esc(path)}"><button type="submit">Share link<span class="sr"> for ${esc(k.name)}</span></button></form><form method="post" action="/apps/files/delete">${csrf}<input type="hidden" name="path" value="${esc(path)}"><button type="submit">Delete<span class="sr"> ${esc(k.name)}</span></button></form></div></td></tr>`;
+      const diffAction = hasVers ? `<a class="btn btn-sm btn-ghost" href="/apps/files/diff?path=${encodeURIComponent(path)}">Diff</a>` : '';
+      const zipAction = k.node.kind === 'folder' && files.zipEnabled ? `<a class="btn btn-sm btn-ghost" href="/apps/files/zip?dir=${encodeURIComponent(path)}">ZIP<span class="sr"> ${esc(k.name)}</span></a>` : '';
+      return `<tr><td><input type="checkbox" form="bulk-form" name="paths" value="${esc(path)}" aria-label="Select ${esc(k.name)}"> ${open}${shared}${tagBadges}${snip}</td><td class="num">${k.node.kind === 'file' ? size(k.node.size) : ''}</td><td class="num hide">${when(k.node.mtime)}</td><td class="num hide">${upTs ? when(upTs) : ''}</td><td><div class="actions"><form method="post" action="/apps/files/favorite">${csrf}<input type="hidden" name="path" value="${esc(path)}"><input type="hidden" name="on" value="${isFav ? '0' : '1'}"><button type="submit" class="btn-sm btn-ghost" title="Toggle favorite">${isFav ? '★' : '☆'}</button></form>${diffAction}${zipAction}<form method="post" action="/apps/files/tags">${csrf}<input type="hidden" name="path" value="${esc(path)}"><input type="text" name="tags" value="${esc(nodeTags.join(', '))}" aria-label="Tags for ${esc(k.name)}" placeholder="tags" style="width:6.5rem;padding:.3rem .5rem;font-size:.82rem"><button type="submit" class="btn-sm">Tag</button></form><form method="post" action="/apps/files/share">${csrf}<input type="hidden" name="path" value="${esc(path)}"><button type="submit" class="btn-sm">Share link<span class="sr"> for ${esc(k.name)}</span></button></form><form method="post" action="/apps/files/delete">${csrf}<input type="hidden" name="path" value="${esc(path)}"><button type="submit" class="btn-sm btn-danger">Delete<span class="sr"> ${esc(k.name)}</span></button></form></div></td></tr>`;
     });
     const heading = qFilter ? `Search: ${qFilter}` : favOnly ? 'Favorites' : tagFilter ? `Tagged #${tagFilter}` : (steps.at(-1) ?? 'Your files');
     return page(
@@ -519,7 +547,7 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
 <form method="get" action="/apps/files"><div><label for="tagq">Filter by tag</label><input type="text" id="tagq" name="tag" value="${esc(tagFilter)}" placeholder="e.g. tax"></div><button type="submit">Filter</button></form><a class="btn" href="/apps/files?fav=${favOnly ? '0' : '1'}">${favOnly ? 'All files' : 'Favorites ★'}</a>${files.zipEnabled && !tagFilter && !qFilter ? `<a class="btn" href="/apps/files/zip?dir=${encodeURIComponent(dir)}">Download folder ZIP</a>` : ''}</div>
 <form id="bulk-form" method="post" action="/apps/files/bulk" class="bar">${csrf}<select name="op" aria-label="Bulk action"><option value="zip">Bulk ZIP</option><option value="tag">Bulk Tag</option><option value="delete">Bulk Delete</option></select><input type="text" name="tags" placeholder="tags (for Bulk Tag)" style="width:9rem"><button type="submit">Apply to selected</button></form>
 <p id="progress" class="muted" role="status" aria-live="polite"></p>
-${kids.length ? `<table><caption class="sr">Files and folders in ${esc(steps.at(-1) ?? 'your files')}</caption><thead><tr><th scope="col">${sortLink('name', 'Name')}</th><th scope="col" class="num">${sortLink('size', 'Size')}</th><th scope="col" class="num hide">${sortLink('mtime', 'Modified (UTC)')}</th><th scope="col" class="num hide">${sortLink('uploaded', 'Uploaded (UTC)')}</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${rows.join('')}</tbody></table>` : '<p>This folder is empty. Upload files, or make a folder.</p>'}
+${kids.length ? `<div class="table-wrap"><table><caption class="sr">Files and folders in ${esc(steps.at(-1) ?? 'your files')}</caption><thead><tr><th scope="col">${sortLink('name', 'Name')}</th><th scope="col" class="num">${sortLink('size', 'Size')}</th><th scope="col" class="num hide">${sortLink('mtime', 'Modified (UTC)')}</th><th scope="col" class="num hide">${sortLink('uploaded', 'Uploaded (UTC)')}</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : emptyState('Preview · Empty Folder', 'This folder is empty', 'Upload files, or make a folder. Drag and drop one or more files anywhere on this page, or use the upload bar above.', EMPTY_FOLDER_SVG)}
 <p class="muted">${size(used)} used${free !== undefined ? `, ${size(free)} free` : ''}. <a href="/apps/files/shares">Shares &amp; Links</a> · <a href="/apps/files/activity">Activity &amp; Dedup</a> · <a href="/apps/files/devices">Devices and apps</a></p>`,
       who,
     );
@@ -551,7 +579,7 @@ async function devicesPage(files: Files, r: Req, who: Who): Promise<Reply> {
     title,
     `<h1>${esc(title)}</h1><nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Devices</li></ol></nav>${note ? `<div class="note" role="status">${esc(note)}</div>` : ''}
 <p class="muted">Wiping a device signs it out and tells it to erase this account’s files from itself the next time it connects. To wipe one, confirm with your own account password.</p>
-${list.length ? `<table><caption class="sr">${esc(title)}</caption><thead><tr><th scope="col">App</th><th scope="col" class="num hide">Last used (UTC)</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${rows.join('')}</tbody></table>` : '<p>No apps are signed in.</p>'}`,
+${list.length ? `<div class="table-wrap"><table><caption class="sr">${esc(title)}</caption><thead><tr><th scope="col">App</th><th scope="col" class="num hide">Last used (UTC)</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : emptyState('Preview · Connected Sync Apps', 'No apps are signed in yet', 'Pair Nextcloud Desktop, iOS, Android, or WebDAV clients via Login Flow v2. Once connected, each device appears here with Sign out and Remote Wipe controls.', EMPTY_DEVICES_SVG, '<a class="btn" href="/apps/files/help">View Client Setup Guide &rarr;</a>')}`,
     who,
   );
 }
@@ -612,7 +640,7 @@ async function sharesPage(files: Files, r: Req, who: Who): Promise<Reply> {
   return page(
     200,
     'Shares & Links',
-    `<h1>Shares &amp; Public Links</h1><nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Shares &amp; Links</li></ol></nav>${note ? `<div class="note" role="status">${esc(note)}</div>` : ''}${rows.length ? `<table><thead><tr><th scope="col">Item</th><th scope="col">Target / Link</th><th scope="col">Edit Password, Expiry &amp; Options</th><th scope="col">Revoke</th></tr></thead><tbody>${rows.join('')}</tbody></table>` : '<p>No active shares or public links yet. Click <strong>Share link</strong> on any file or folder to create one.</p>'}`,
+    `<h1>Shares &amp; Public Links</h1><nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Shares &amp; Links</li></ol></nav>${note ? `<div class="note" role="status">${esc(note)}</div>` : ''}${rows.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Target / Link</th><th scope="col">Edit Password, Expiry &amp; Options</th><th scope="col">Revoke</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : emptyState('Preview · Link Management', 'No active shares or public links yet', 'Click <strong>Share link</strong> on any file or folder in Your files to generate a link. This screen automatically switches to live controls for passwords, UTC expiry, View-only, and File Drop.', EMPTY_SHARES_SVG, '<a class="btn" href="/apps/files">Go to Your files &rarr;</a>')}`,
     who,
   );
 }
@@ -624,20 +652,20 @@ async function groupsPage(files: Files, _r: Req, who: Who): Promise<Reply> {
     const members = files.people().filter((p) => p.groups.includes(g)).map((p) => esc(p.id)).join(', ') || 'none';
     return `<tr><td><strong>${esc(g)}</strong></td><td>${members}</td></tr>`;
   });
-  return page(200, 'Groups', `<h1>Managed groups</h1><nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Groups</li></ol></nav>${rows.length ? `<table><thead><tr><th scope="col">Group</th><th scope="col">Members</th></tr></thead><tbody>${rows.join('')}</tbody></table>` : '<p>No groups assigned yet.</p>'}`, who);
+  return page(200, 'Groups', `<h1>Managed groups</h1><nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Groups</li></ol></nav>${rows.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Group</th><th scope="col">Members</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : emptyState('Preview · Delegated Groups', 'No groups assigned yet', 'Administrators can delegate group management via OCS Provisioning so team leads view and manage member rosters here.', EMPTY_GROUPS_SVG, '<a class="btn" href="/apps/files/help">View Admin Guide &rarr;</a>')}`, who);
 }
 
 function activityPage(files: Files, who: Who): Reply {
   const stats = files.storageStats(who.person.id);
   const events = files.activitiesOf(who.person.id, 100);
-  const rows = events.map((e) => `<tr><td>${when(Math.floor(e.at / 1000))}</td><td><code>${esc(e.type)}</code></td><td>${esc(e.path)}</td><td>${esc(e.actor)}</td></tr>`).join('');
+  const rows = events.map((e) => `<tr><td class="num">${when(Math.floor(e.at / 1000))}</td><td><span class="pill">${esc(e.type)}</span></td><td>${esc(e.path)}</td><td>${esc(e.actor)}</td></tr>`).join('');
   return page(
     200,
     'Activity & Storage Deduplication',
     `<h1>Activity &amp; Storage Deduplication</h1>
-<p class="muted">Logical bytes: <strong>${size(stats.logicalBytes)}</strong> · Physical blobs: <strong>${size(stats.physicalBytes)}</strong> · Saved by deduplication: <strong>${size(stats.savedBytes)}</strong> (${stats.dedupRatio}x)</p>
-<p><a href="/apps/files">Back to your files</a></p>
-${events.length ? `<table><thead><tr><th scope="col">Time (UTC)</th><th scope="col">Event</th><th scope="col">Path</th><th scope="col">Actor</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>No recorded activity yet.</p>'}`,
+<nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Activity &amp; Dedup</li></ol></nav>
+<div class="stat-grid"><div class="stat-card"><strong>${size(stats.logicalBytes)}</strong><span>Logical Bytes</span></div><div class="stat-card"><strong>${size(stats.physicalBytes)}</strong><span>Physical Blobs</span></div><div class="stat-card"><strong>${size(stats.savedBytes)}</strong><span>Saved by Dedup (${stats.dedupRatio}x)</span></div></div>
+${events.length ? `<div class="table-wrap"><table><thead><tr><th scope="col" class="num">Time (UTC)</th><th scope="col">Event</th><th scope="col">Path</th><th scope="col">Actor</th></tr></thead><tbody>${rows}</tbody></table></div>` : emptyState('Preview · Audit & Deduplication', 'No recorded activity yet', 'Every upload, edit, tag, version restore, share, and File Drop is logged here along with real-time SHA-256 physical storage savings.', EMPTY_ACTIVITY_SVG, '<a class="btn" href="/apps/files">Upload First File &rarr;</a>')}`,
     who,
   );
 }
@@ -700,14 +728,35 @@ async function diffPage(files: Files, r: Req, who: Who): Promise<Reply> {
 
 function aboutPage(who: Who): Reply {
   const cats = ['Core Sync & Storage', 'Community Features', 'Sharing & Collaboration', 'Security & Admin'] as const;
+  const pills = ['All', ...cats].map((c, i) => `<button type="button" class="pill cat-pill${i === 0 ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
   const sections = cats.map((cat) => {
     const items = FEATURES.filter((f) => f.category === cat);
-    return `<h2>${esc(cat)}</h2><table><thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">Surface</th></tr></thead><tbody>${items.map((f) => `<tr><td><strong>${esc(f.title)}</strong></td><td>${esc(f.summary)}</td><td><code>${esc(f.surface)}</code></td></tr>`).join('')}</tbody></table>`;
+    const rows = items.map((f) => {
+      const searchText = `${f.title} ${f.summary} ${f.surface} ${cat}`.toLowerCase();
+      return `<tr data-search="${esc(searchText)}"><td><strong>${esc(f.title)}</strong></td><td>${esc(f.summary)}</td><td><code class="surface-code">${esc(f.surface)}</code></td></tr>`;
+    }).join('');
+    return `<section class="about-cat" data-cat="${esc(cat)}"><h2>${esc(cat)}</h2><div class="table-wrap"><table><thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">Surface</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   });
   return page(
     200,
     'About ZTHR Files',
-    `<h1>About ZTHR Files</h1><p class="muted">Clean-room, Nextcloud ${esc(VERSION.string)}-compatible file server for Cloud Run and Cloud Storage (FSL-1.1-ALv2).</p><p><a href="/apps/files/help">Open Training &amp; Help Guide</a> · <a href="/apps/files">Back to your files</a></p>${sections.join('')}`,
+    `<h1>About ZTHR Files</h1>
+<nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">About</li></ol></nav>
+<p class="muted">Clean-room, zero-PHP, Nextcloud ${esc(VERSION.string)}-compatible file server built for local disk, Docker, and serverless Cloud Run + Cloud Storage (<code>FSL-1.1-ALv2</code>).</p>
+<div class="stat-grid">
+  <div class="stat-card"><strong>${FEATURES.length}</strong><span>Built-In Features</span></div>
+  <div class="stat-card"><strong>Nextcloud ${esc(VERSION.string)}</strong><span>Protocol Parity</span></div>
+  <div class="stat-card"><strong>0 Runtime Deps</strong><span>Node + WebDAV / OCS</span></div>
+  <div class="stat-card"><strong>FSL-1.1-ALv2</strong><span>Apache 2.0 in 2 Years</span></div>
+</div>
+<div class="bar" role="search" aria-label="Filter features and endpoints">
+  <div style="flex:1;min-width:220px"><label for="about-q">Search features, endpoints, or env vars</label><input type="text" id="about-q" placeholder="e.g. WebDAV, File Drop, webhook, sha256, zip..." style="width:100%"></div>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">${pills}</div>
+  <span id="about-count" class="muted" role="status" aria-live="polite">${FEATURES.length} of ${FEATURES.length} features</span>
+</div>
+<p><a href="/apps/files/help">Training &amp; Help Guide</a> · <a href="/apps/files/shares">Shares &amp; Links</a> · <a href="/apps/files/activity">Activity &amp; Dedup</a> · <a href="/apps/files/devices">Devices</a></p>
+<div id="about-empty" class="note" hidden>No matching features or endpoints found. Clear your search or select <strong>All</strong>.</div>
+${sections.join('')}`,
     who,
   );
 }
@@ -773,6 +822,45 @@ const SCRIPT = `(() => {
     if (u) u.value = fill.dataset.user || '';
     if (p) p.value = fill.dataset.pass || '';
   });
+  const curNav = location.pathname + (location.search === '?fav=1' ? '?fav=1' : '');
+  for (const a of document.querySelectorAll('header nav a')) {
+    const href = a.getAttribute('href') || '';
+    if (href === curNav || (href === '/apps/files' && location.pathname === '/apps/files/' && !location.search)) {
+      a.setAttribute('aria-current', 'page');
+    }
+  }
+  const aboutQ = document.getElementById('about-q');
+  if (aboutQ) {
+    let activeCat = 'All';
+    const cats = [...document.querySelectorAll('.about-cat')];
+    const countEl = document.getElementById('about-count');
+    const emptyEl = document.getElementById('about-empty');
+    const totalRows = document.querySelectorAll('.about-cat tbody tr').length;
+    const applyAboutFilter = () => {
+      const term = (aboutQ.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const sec of cats) {
+        const catMatch = activeCat === 'All' || sec.dataset.cat === activeCat;
+        let secShown = 0;
+        for (const tr of sec.querySelectorAll('tbody tr')) {
+          const hit = catMatch && (!term || (tr.dataset.search || '').includes(term));
+          tr.hidden = !hit;
+          if (hit) { secShown++; shown++; }
+        }
+        sec.hidden = secShown === 0;
+      }
+      if (countEl) countEl.textContent = shown + ' of ' + totalRows + ' features';
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    };
+    aboutQ.addEventListener('input', applyAboutFilter);
+    for (const pill of document.querySelectorAll('.cat-pill')) {
+      pill.addEventListener('click', () => {
+        activeCat = pill.dataset.cat || 'All';
+        for (const p of document.querySelectorAll('.cat-pill')) p.classList.toggle('active', p === pill);
+        applyAboutFilter();
+      });
+    }
+  }
   const form = document.getElementById('up');
   if (!form) return;
   const out = document.getElementById('progress');
