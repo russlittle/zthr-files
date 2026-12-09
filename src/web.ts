@@ -354,22 +354,32 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
       if (p === '/apps/files/share/update') {
         const id = Number(f['grant']);
         const g = await files.grants.get(id);
-        if (!g || g.by !== user) return back('No such share link.');
+        const shareBack = (note: string) => f['redirect'] === 'shares'
+          ? { status: 303, headers: { location: `/apps/files/shares?note=${encodeURIComponent(note)}` } }
+          : back(note);
+        if (!g || g.by !== user) return shareBack('No such share link.');
         const password = (f['password'] ?? '').trim();
         const expiresRaw = (f['expires'] ?? '').trim();
-        let expires = expiresRaw ? Date.parse(`${expiresRaw}T23:59:59Z`) : null;
+        let expires: number | null = null;
+        if (expiresRaw) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(expiresRaw)) return shareBack('Invalid expiry date. Use YYYY-MM-DD.');
+          const parsed = Date.parse(`${expiresRaw}T23:59:59Z`);
+          if (!Number.isFinite(parsed)) return shareBack('Invalid expiry date. Use YYYY-MM-DD.');
+          expires = parsed;
+        }
         if (files.maxLinkExpiryDays !== null) {
           const cap = files.now() + files.maxLinkExpiryDays * 86_400_000;
           if (!expires || expires > cap) expires = cap;
         }
         const perms = f['file_drop'] === '1' ? (g.permissions | CREATE) : f['file_drop'] === '0' ? (g.permissions & ~CREATE) : g.permissions;
-        await files.grants.update(id, user, perms, { ...(password ? { password } : {}), ...(expires ? { expires: Number.isFinite(expires) ? expires : null } : { expires: null }) });
+        await files.grants.update(id, user, perms, { ...(password ? { password } : {}), ...(expires ? { expires } : { expires: null }) });
         if (f['hide_download'] === '1' || f['hide_download'] === '0') files.setHideDownload(id, f['hide_download'] === '1');
-        if (f['redirect'] === 'shares') return { status: 303, headers: { location: `/apps/files/shares?note=${encodeURIComponent('Updated share link settings.')}` } };
-        return back('Updated the share link settings.');
+        return shareBack('Updated share link settings.');
       }
       if (p === '/apps/files/share/delete') {
         const id = Number(f['grant']);
+        const g = await files.grants.get(id);
+        if (!g || g.by !== user) return { status: 303, headers: { location: `/apps/files/shares?note=${encodeURIComponent('No such share link.')}` } };
         await files.grants.revoke(id, user);
         return { status: 303, headers: { location: `/apps/files/shares?note=${encodeURIComponent('Revoked share link.')}` } };
       }

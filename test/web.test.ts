@@ -240,6 +240,13 @@ test('web /apps/files/shares lists, updates password/expiry, and revokes share l
     assert.match(listHtml, /share-doc\.txt/);
     assert.match(listHtml, /\/apps\/files\/share\/update/);
 
+    const badExp = await as('/apps/files/share/update', {
+      ...form({ requesttoken: token, grant: String(sh.id), redirect: 'shares', expires: 'not-a-date' }),
+      headers: { 'content-type': 'application/x-www-form-urlencoded', origin: s.base },
+    });
+    assert.equal(badExp.status, 303);
+    assert.match(badExp.headers.get('location') ?? '', /Invalid%20expiry%20date/);
+
     const fUpd = form({
       requesttoken: token,
       grant: String(sh.id),
