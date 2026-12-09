@@ -90,7 +90,7 @@ erDiagram
 | --- | --- |
 | Login Flow v2, scoped app passwords, revoke, remote wipe (web UI & provisioning API) | Nextcloud's PHP web UI (Files ships its own lightweight web workspace) |
 | Web workspace: browse, upload, preview, search, tags, favorites, version diff, bulk ZIP/delete/tag | Editing existing share passwords & expiry directly in the web UI (supported via OCS API/clients) |
-| Full WebDAV: `PROPFIND`, `PROPPATCH`, `GET` (ranges), `PUT`, `MKCOL`, `COPY`, `MOVE`, `DELETE`, `LOCK`/`UNLOCK` | Multi-file drag-and-drop bulk upload in the web UI (supported via WebDAV/sync clients) |
+| Full WebDAV: `PROPFIND`, `PROPPATCH`, `GET` (ranges), `PUT`, `MKCOL`, `COPY`, `MOVE`, `DELETE`, `LOCK`/`UNLOCK` | Legacy chunking v1 |
 | Chunked upload v2, resumable, upfront quota check, `If-Match` / `If-None-Match` / `If` lock headers | Legacy chunking v1 |
 | Versions (keep on overwrite, restore, label, delete) & Trash (list, restore, purge, nightly sweep) | CalDAV / CardDAV (calendars & contacts) |
 | User, group & link shares, permissions, passwords, expiry, File Drop, View-Only (`hideDownload`), leave share | Push notifications (clients poll via root ETag) |

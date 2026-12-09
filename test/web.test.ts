@@ -222,3 +222,41 @@ test('a new password on a public link closes it in every browser that had opened
     await s.close();
   }
 });
+
+test('web /apps/files/shares lists, updates password/expiry, and revokes share links', async () => {
+  const s = await start();
+  try {
+    const { as, token } = await signIn(s);
+    await s.as('ana', PASS)('/remote.php/dav/files/ana/share-doc.txt', { method: 'PUT', body: 'hello share' });
+    const sh = (await (await s.as('ana', PASS)('/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', 'ocs-apirequest': 'true' },
+      body: 'path=/share-doc.txt&shareType=3',
+    })).json()).ocs.data;
+
+    const listRes = await as('/apps/files/shares');
+    assert.equal(listRes.status, 200);
+    const listHtml = await listRes.text();
+    assert.match(listHtml, /share-doc\.txt/);
+    assert.match(listHtml, /\/apps\/files\/share\/update/);
+
+    const fUpd = form({
+      requesttoken: token,
+      grant: String(sh.id),
+      redirect: 'shares',
+      password: 'updated-pw-123',
+      expires: '2027-12-31',
+      hide_download: '1',
+    });
+    const upd = await as('/apps/files/share/update', { ...fUpd, headers: { ...fUpd.headers, origin: s.base } });
+    assert.equal(upd.status, 303);
+    assert.match(upd.headers.get('location') ?? '', /\/apps\/files\/shares\?note=/);
+
+    const fDel = form({ requesttoken: token, grant: String(sh.id) });
+    const del = await as('/apps/files/share/delete', { ...fDel, headers: { ...fDel.headers, origin: s.base } });
+    assert.equal(del.status, 303);
+    assert.doesNotMatch(await (await as('/apps/files/shares')).text(), /share-doc\.txt/);
+  } finally {
+    await s.close();
+  }
+});

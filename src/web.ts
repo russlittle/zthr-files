@@ -365,7 +365,13 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
         const perms = f['file_drop'] === '1' ? (g.permissions | CREATE) : f['file_drop'] === '0' ? (g.permissions & ~CREATE) : g.permissions;
         await files.grants.update(id, user, perms, { ...(password ? { password } : {}), ...(expires ? { expires: Number.isFinite(expires) ? expires : null } : { expires: null }) });
         if (f['hide_download'] === '1' || f['hide_download'] === '0') files.setHideDownload(id, f['hide_download'] === '1');
+        if (f['redirect'] === 'shares') return { status: 303, headers: { location: `/apps/files/shares?note=${encodeURIComponent('Updated share link settings.')}` } };
         return back('Updated the share link settings.');
+      }
+      if (p === '/apps/files/share/delete') {
+        const id = Number(f['grant']);
+        await files.grants.revoke(id, user);
+        return { status: 303, headers: { location: `/apps/files/shares?note=${encodeURIComponent('Revoked share link.')}` } };
       }
       if (p === '/apps/files/tags') {
         const raw = (f['tags'] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -382,6 +388,7 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
   if (p === '/apps/files/preview' || p === '/index.php/core/preview') return previewPage(files, r, who);
   if (p === '/apps/files/groups') return groupsPage(files, r, who);
   if (p === '/apps/files/activity') return activityPage(files, who);
+  if (p === '/apps/files/shares') return sharesPage(files, r, who);
   if (p === '/apps/files/diff') return diffPage(files, r, who);
   if (p === '/apps/files/about') return aboutPage(who);
   if (p === '/apps/files/help') return helpPage(who);
@@ -503,7 +510,7 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
 <form id="bulk-form" method="post" action="/apps/files/bulk" class="bar">${csrf}<select name="op" aria-label="Bulk action"><option value="zip">Bulk ZIP</option><option value="tag">Bulk Tag</option><option value="delete">Bulk Delete</option></select><input type="text" name="tags" placeholder="tags (for Bulk Tag)" style="width:9rem"><button type="submit">Apply to selected</button></form>
 <p id="progress" class="muted" role="status" aria-live="polite"></p>
 ${kids.length ? `<table><caption class="sr">Files and folders in ${esc(steps.at(-1) ?? 'your files')}</caption><thead><tr><th scope="col">${sortLink('name', 'Name')}</th><th scope="col" class="num">${sortLink('size', 'Size')}</th><th scope="col" class="num hide">${sortLink('mtime', 'Modified (UTC)')}</th><th scope="col" class="num hide">${sortLink('uploaded', 'Uploaded (UTC)')}</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${rows.join('')}</tbody></table>` : '<p>This folder is empty. Upload files, or make a folder.</p>'}
-<p class="muted">${size(used)} used${free !== undefined ? `, ${size(free)} free` : ''}. <a href="/apps/files/activity">Activity &amp; Dedup</a> · <a href="/apps/files/devices">Devices and apps</a></p>`,
+<p class="muted">${size(used)} used${free !== undefined ? `, ${size(free)} free` : ''}. <a href="/apps/files/shares">Shares &amp; Links</a> · <a href="/apps/files/activity">Activity &amp; Dedup</a> · <a href="/apps/files/devices">Devices and apps</a></p>`,
       who,
     );
   }
@@ -578,6 +585,26 @@ async function previewPage(files: Files, r: Req, who: Who): Promise<Reply> {
     return { status: 200, headers: { 'content-type': 'image/svg+xml; charset=utf-8', 'content-security-policy': "default-src 'none'", 'x-content-type-options': 'nosniff', 'cache-control': 'private, max-age=300' }, body: svg };
   }
   return { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' }, body: 'Preview not supported for this file type' };
+}
+
+async function sharesPage(files: Files, r: Req, who: Who): Promise<Reply> {
+  const user = who.person.id;
+  const note = r.url.searchParams.get('note') ?? '';
+  const list = await files.sharesBy(user);
+  const csrf = `<input type="hidden" name="requesttoken" value="${esc(who.csrf)}">`;
+  const rows = await Promise.all(list.map(async (g) => {
+    const node = await files.tree.get(g.resource);
+    const label = node ? node.name : g.resource;
+    const exp = g.expires ? new Date(g.expires).toISOString().slice(0, 10) : '';
+    const linkCell = g.token ? `<input type="text" readonly value="/s/${esc(g.token)}" data-copy style="width:11rem">` : `<span>${esc(g.kind)}: ${esc(g.to ?? '')}</span>`;
+    return `<tr><td><strong>${esc(label)}</strong></td><td>${linkCell}</td><td><form method="post" action="/apps/files/share/update" class="bar">${csrf}<input type="hidden" name="grant" value="${g.id}"><input type="hidden" name="redirect" value="shares"><input type="password" name="password" placeholder="New password" aria-label="New password for ${esc(label)}" style="width:8.5rem"><input type="text" name="expires" value="${esc(exp)}" placeholder="YYYY-MM-DD" aria-label="Expiry UTC for ${esc(label)}" style="width:7.5rem"><label><input type="checkbox" name="hide_download" value="1"${files.isHideDownload(g.id) ? ' checked' : ''}> View-only</label><label><input type="checkbox" name="file_drop" value="1"${(g.permissions & CREATE) !== 0 ? ' checked' : ''}> File Drop</label><button type="submit">Save</button></form></td><td><form method="post" action="/apps/files/share/delete">${csrf}<input type="hidden" name="grant" value="${g.id}"><button type="submit">Revoke</button></form></td></tr>`;
+  }));
+  return page(
+    200,
+    'Shares & Links',
+    `<h1>Shares &amp; Public Links</h1><nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Shares &amp; Links</li></ol></nav>${note ? `<div class="note" role="status">${esc(note)}</div>` : ''}${rows.length ? `<table><thead><tr><th scope="col">Item</th><th scope="col">Target / Link</th><th scope="col">Edit Password, Expiry &amp; Options</th><th scope="col">Revoke</th></tr></thead><tbody>${rows.join('')}</tbody></table>` : '<p>No active shares or public links yet. Click <strong>Share link</strong> on any file or folder to create one.</p>'}`,
+    who,
+  );
 }
 
 async function groupsPage(files: Files, _r: Req, who: Who): Promise<Reply> {
@@ -697,7 +724,8 @@ function helpPage(who: Who): Reply {
 </ul>
 <h2>3. Sharing &amp; Collaboration</h2>
 <ul>
-  <li>Click <strong>Share link</strong> on any file or folder, then optionally set a link password and UTC expiry date right in the banner.</li>
+  <li>Click <strong>Share link</strong> on any file or folder, or open <a href="/apps/files/shares">Shares &amp; Links</a> to edit passwords, UTC expiry dates, View-only, File Drop, or revoke active links.</li>
+  <li>Drag and drop one or many files anywhere onto the folder view to upload in bulk.</li>
   <li>Reshares never exceed what the giver holds; if a share is revoked or left, downstream public links stop automatically.</li>
 </ul>
 <h2>4. Administrator &amp; Group-Admin Tasks</h2>
@@ -738,10 +766,9 @@ const SCRIPT = `(() => {
   const form = document.getElementById('up');
   if (!form) return;
   const out = document.getElementById('progress');
-  form.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const files = [...document.getElementById('files').files];
-    if (!files.length) { out.textContent = 'Choose one or more files first.'; return; }
+  const uploadFiles = async (fileList) => {
+    const files = [...(fileList || [])];
+    if (!files.length) { out.textContent = 'Choose or drop one or more files first.'; return; }
     let done = 0;
     for (const f of files) {
       out.textContent = 'Uploading ' + f.name + ' (' + (done + 1) + ' of ' + files.length + ')';
@@ -750,7 +777,21 @@ const SCRIPT = `(() => {
       done++;
     }
     location.reload();
+  };
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    uploadFiles(document.getElementById('files').files);
   });
+  const main = document.querySelector('main');
+  if (main) {
+    main.addEventListener('dragover', (ev) => { ev.preventDefault(); });
+    main.addEventListener('drop', (ev) => {
+      if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        ev.preventDefault();
+        uploadFiles(ev.dataTransfer.files);
+      }
+    });
+  }
   for (const i of document.querySelectorAll('[data-copy]')) i.addEventListener('focus', () => i.select());
 })();
 `;
