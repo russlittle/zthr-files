@@ -15,7 +15,7 @@
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfg)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg>
         <span>ZTHR Files</span><span class="brand-badge">Training</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="index.html">Overview</a>
         <a href="docs.html">Tech Docs &amp; API</a>
         <a href="security.html">Security</a>
@@ -30,9 +30,9 @@
 
   <div class="hero-band" style="padding:3rem 0">
     <div class="wrap">
-      <div class="eyebrow">Onboarding &amp; Playbooks</div>
-      <h1>User &amp; Administrator Training Guide</h1>
-      <p class="lead">Role-based hands-on modules for everyday users, external collaborators, and administrators. Also built into every running server at <code>/apps/files/help</code>.</p>
+      <div class="eyebrow">Hands-On Curriculum</div>
+      <h1>User &amp; Administrator Training</h1>
+      <p class="lead">Five guided lessons with annotated screen walkthroughs, practice labs against the live demo, and verification checkpoints. Built-in quick reference is also available inside any running server at <code>/apps/files/help</code>.</p>
     </div>
   </div>
 
@@ -42,8 +42,8 @@
       <div class="card" style="display:flex;flex-direction:column;gap:1rem">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
           <div>
-            <strong id="training-progress-label" style="font-size:1rem">0 of 5 modules completed (0%)</strong>
-            <p class="muted" style="margin:.15rem 0 0;font-size:.88rem">Filter by role and check off labs as you complete them in the live demo.</p>
+            <strong id="training-progress-label" style="font-size:1rem">0 of 5 lessons completed (0%)</strong>
+            <p class="muted" style="margin:.15rem 0 0;font-size:.88rem">Filter by your role, walk through each screen preview, and mark lessons complete as you practice in the live demo.</p>
           </div>
           <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
             <button id="training-reset" class="pill" type="button">Reset progress</button>
@@ -53,8 +53,8 @@
         <div style="height:10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);overflow:hidden">
           <div id="training-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--indigo),var(--cyan));transition:width .2s ease"></div>
         </div>
-        <div class="filter-bar" style="margin-bottom:0" role="group" aria-label="Filter training modules by role">
-          <button class="pill active" type="button" data-role-filter="all">All Roles</button>
+        <div class="filter-bar" style="margin-bottom:0" role="group" aria-label="Filter training lessons by role">
+          <button class="pill active" type="button" data-role-filter="all">All Roles (5 Lessons)</button>
           <button class="pill" type="button" data-role-filter="user">Everyday Users</button>
           <button class="pill" type="button" data-role-filter="collaborator">External Collaborators</button>
           <button class="pill" type="button" data-role-filter="admin">Administrators</button>
@@ -63,96 +63,212 @@
     </section>
 
     <section data-module data-roles="user admin">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem">
-        <h2 style="margin:0">Module 0 — First-Time Sign-In &amp; Account Setup</h2>
-        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m0"> Mark Module 0 complete</label>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Everyday Users</span>
-          <h3>Signing In for the First Time</h3>
-          <p>ZTHR Files does not allow open public sign-ups. On first boot, the server creates the initial admin account from <code>FILES_ADMIN</code> and <code>FILES_ADMIN_PASSWORD</code>. Visit <code>/login</code> and sign in with those credentials (or use <strong>Fill Demo Credentials</strong> on the public demo).</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem">
+        <div>
+          <span class="tag" style="margin-bottom:.25rem">Lesson 0 · 5 min · Everyday Users &amp; Admins</span>
+          <h2 style="margin:0">First-Time Sign-In, Masked Demo Access &amp; Account Provisioning</h2>
         </div>
+        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m0"> Completed</label>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         <div class="card">
-          <span class="tag">Administrators</span>
-          <h3>Adding Users (Admin)</h3>
-          <p>Admins create additional accounts via the OCS Provisioning API: <code>POST /ocs/v2.php/cloud/users</code> (with <code>OCS-APIRequest: true</code>, <code>userid</code>, <code>password</code> min 10 chars, and optional <code>quota</code> like <code>10 GB</code>).</p>
+          <h3>What You Will Learn</h3>
+          <ol style="margin:.5rem 0 .85rem;padding-left:1.25rem;color:var(--ink-2)">
+            <li>Open <code>/login</code> — public self-registration is disabled by design so only provisioned accounts can sign in.</li>
+            <li>On the live demo, click <strong>Fill Demo Credentials</strong> to populate <code>demo</code> and the masked password into the form without exposing credentials in plain text.</li>
+            <li>If your administrator has enabled the <strong>User Agreement Gate</strong>, review the document digest and check <strong>Accept &amp; Continue</strong> to enter your drive.</li>
+            <li><strong>Admins:</strong> Provision new team members with <code>POST /ocs/v2.php/cloud/users</code> (min 10-char password + optional quota like <code>10 GB</code>).</li>
+          </ol>
+          <a class="btn" href="https://files-567326777025.us-central1.run.app/login" style="padding:.48rem .95rem;font-size:.86rem">Practice Lesson 0 in Live Demo →</a>
+        </div>
+        <div class="card" style="padding:1rem">
+          <div class="muted" style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem">Annotated Screen · Sign-In &amp; Demo Card</div>
+          <svg viewBox="0 0 440 230" width="100%" role="img" aria-label="Annotated sign-in screen showing login form and masked demo credentials" style="border-radius:10px;border:1px solid var(--line);background:#0f172a;display:block">
+            <rect x="20" y="16" width="240" height="198" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="34" y="40" fill="#f8fafc" font-size="13" font-weight="700">Sign in to ZTHR Files</text>
+            <rect x="34" y="54" width="212" height="24" rx="5" fill="#090d1a" stroke="#475569"/>
+            <text x="42" y="70" fill="#cbd5e1" font-size="11">demo</text>
+            <rect x="34" y="86" width="212" height="24" rx="5" fill="#090d1a" stroke="#475569"/>
+            <text x="42" y="102" fill="#cbd5e1" font-size="11">••••••••••••</text>
+            <rect x="34" y="118" width="212" height="26" rx="6" fill="#4f46e5"/>
+            <text x="140" y="135" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Sign in</text>
+            <rect x="34" y="154" width="212" height="48" rx="6" fill="#0f172a" stroke="#6366f1" stroke-dasharray="3 2"/>
+            <text x="42" y="170" fill="#a5b4fc" font-size="10" font-weight="700">Try the Live Demo · ••••••••••••</text>
+            <rect x="42" y="177" width="128" height="19" rx="4" fill="#1e293b" stroke="#475569"/>
+            <text x="106" y="190" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Fill Demo Credentials</text>
+            <text x="276" y="68" fill="#67e8f9" font-size="10.5" font-weight="700">① __Host- cookie</text>
+            <text x="276" y="83" fill="#94a3b8" font-size="9.5">HttpOnly, Secure, SameSite</text>
+            <text x="276" y="128" fill="#6ee7b7" font-size="10.5" font-weight="700">② Optional Agreement</text>
+            <text x="276" y="143" fill="#94a3b8" font-size="9.5">Logs SHA-256 acceptance</text>
+            <text x="276" y="182" fill="#fcd34d" font-size="10.5" font-weight="700">③ One-click populate</text>
+            <text x="276" y="197" fill="#94a3b8" font-size="9.5">Password stays masked</text>
+          </svg>
         </div>
       </div>
     </section>
 
     <section data-module data-roles="user admin">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem">
-        <h2 style="margin:0">Module 1 — Connecting Desktop, Mobile &amp; Browser WebDAV Clients</h2>
-        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m1"> Mark Module 1 complete</label>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Everyday Users</span>
-          <h3>Nextcloud Desktop, Android &amp; iOS</h3>
-          <p>1. Open the Nextcloud client and enter your ZTHR Files server URL.<br>2. Approve the browser sign-in (Login Flow v2) — each device receives its own app password.<br>3. Manage or remotely wipe lost devices anytime under <strong>Devices and apps</strong> (<code>/apps/files/devices</code>).</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem">
+        <div>
+          <span class="tag" style="margin-bottom:.25rem">Lesson 1 · 5 min · Everyday Users &amp; Admins</span>
+          <h2 style="margin:0">Connecting Desktop, Mobile &amp; Browser WebDAV Clients</h2>
         </div>
+        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m1"> Completed</label>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         <div class="card">
-          <span class="tag">Administrators</span>
-          <h3>Browser WebDAV Tools (Obsidian, Zotero)</h3>
-          <p>Admins can set <code>FILES_CORS_ORIGINS=https://app.obsidian.md</code> so browser-based WebDAV tools connect securely with origin-scoped CORS and <code>OC-Checksum</code> exposure.</p>
+          <h3>Step-by-Step Device Pairing</h3>
+          <ol style="margin:.5rem 0 .85rem;padding-left:1.25rem;color:var(--ink-2)">
+            <li>Open the Nextcloud Desktop, Android, or iOS client and enter your ZTHR Files server URL.</li>
+            <li>Approve the Login Flow v2 browser prompt — ZTHR Files mints a unique app password for that specific device.</li>
+            <li>For read-only or folder-locked clients (e.g. a backup runner), mint a scoped token at <code>/ocs/v2.php/core/getapppassword?scope=read&amp;prefix=/docs</code>.</li>
+            <li>Open <strong>Devices</strong> (<code>/apps/files/devices</code>) to sign out or trigger a <strong>Remote Wipe</strong> if a laptop or phone is lost.</li>
+          </ol>
+          <a class="btn" href="https://files-567326777025.us-central1.run.app/apps/files/devices" style="padding:.48rem .95rem;font-size:.86rem">Inspect Devices Screen →</a>
+        </div>
+        <div class="card" style="padding:1rem">
+          <div class="muted" style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem">Annotated Screen · Devices &amp; Remote Wipe</div>
+          <svg viewBox="0 0 440 230" width="100%" role="img" aria-label="Annotated devices screen showing Login Flow v2 tokens and remote wipe" style="border-radius:10px;border:1px solid var(--line);background:#0f172a;display:block">
+            <rect x="18" y="18" width="404" height="194" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="34" y="42" fill="#f8fafc" font-size="13" font-weight="700">Devices and apps</text>
+            <rect x="34" y="56" width="372" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+            <text x="48" y="75" fill="#e2e8f0" font-size="11" font-weight="700">MacBook Pro · Nextcloud Desktop</text>
+            <text x="48" y="90" fill="#94a3b8" font-size="9.5">Last used 2m ago · Token scoped to /</text>
+            <rect x="272" y="66" width="58" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+            <text x="301" y="81" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Sign out</text>
+            <rect x="336" y="66" width="58" height="22" rx="5" fill="#7f1d1d" stroke="#ef4444"/>
+            <text x="365" y="81" text-anchor="middle" fill="#fecaca" font-size="9.5">Wipe</text>
+            <rect x="34" y="110" width="372" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+            <text x="48" y="129" fill="#e2e8f0" font-size="11" font-weight="700">Obsidian Browser Sync (CORS)</text>
+            <text x="48" y="144" fill="#67e8f9" font-size="9.5">scope=read · prefix=/notes · origin=https://app.obsidian.md</text>
+            <rect x="34" y="166" width="372" height="32" rx="6" fill="#172554"/>
+            <text x="48" y="186" fill="#93c5fd" font-size="10">Password confirmation required before Remote Wipe executes</text>
+          </svg>
         </div>
       </div>
     </section>
 
     <section data-module data-roles="user">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem">
-        <h2 style="margin:0">Module 2 — Organizing, Drag-and-Drop Upload, Search &amp; Version Diff</h2>
-        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m2"> Mark Module 2 complete</label>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Everyday Users</span>
-          <h3>Bulk Upload, Instant Search &amp; Favorites</h3>
-          <p><strong>Lab:</strong> Drag and drop 3+ files onto <code>/apps/files</code>, tag one <code>finance, tax</code>, then search inside file text via <code>/apps/files?q=...</code>. Star key files with <code>☆</code>/<code>★</code> (<code>?fav=1</code>) and sort by <em>Name</em>, <em>Size</em>, <em>Modified</em>, or <em>Uploaded</em>.<br><strong>Checkpoint:</strong> Highlighted content snippet appears in search results.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem">
+        <div>
+          <span class="tag" style="margin-bottom:.25rem">Lesson 2 · 8 min · Everyday Users</span>
+          <h2 style="margin:0">Drag-and-Drop Upload, Instant Search, Bulk ZIP &amp; Version Diff</h2>
         </div>
+        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m2"> Completed</label>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         <div class="card">
-          <span class="tag">Everyday Users</span>
-          <h3>Bulk Actions, Version Diff &amp; Trash Restore</h3>
-          <p><strong>Lab:</strong> Overwrite a <code>.txt</code> file, click <strong>Diff</strong> (<code>/apps/files/diff</code>) to compare line-by-line and restore the prior copy, then select multiple rows for <strong>Bulk ZIP</strong> or <strong>Bulk Tag</strong>.<br><strong>Checkpoint:</strong> Restored version preserves the previous copy in history without data loss.</p>
+          <h3>Lab Exercise</h3>
+          <ol style="margin:.5rem 0 .85rem;padding-left:1.25rem;color:var(--ink-2)">
+            <li>Drag and drop 2+ files directly onto <code>/apps/files</code> — watch the live upload status bar stream each file over WebDAV with your session's CSRF token.</li>
+            <li>Click <strong>Search</strong> and type <code>quantum-safe</code> — notice results match inside <code>Q4-Launch-Plan.md</code> and display the highlighted text snippet.</li>
+            <li>Click <strong>Diff</strong> on <code>Q4-Launch-Plan.md</code> to compare revisions line-by-line (<code>+</code>/<code>-</code>) and optionally restore an earlier copy without losing history.</li>
+            <li>Check multiple rows and click <strong>Bulk ZIP</strong> to stream a single archive on the fly.</li>
+          </ol>
+          <a class="btn" href="https://files-567326777025.us-central1.run.app/apps/files" style="padding:.48rem .95rem;font-size:.86rem">Run Lab in Your Files →</a>
+        </div>
+        <div class="card" style="padding:1rem">
+          <div class="muted" style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem">Annotated Screen · Search &amp; Side-by-Side Diff</div>
+          <svg viewBox="0 0 440 230" width="100%" role="img" aria-label="Annotated version diff and search screen" style="border-radius:10px;border:1px solid var(--line);background:#0f172a;display:block">
+            <rect x="18" y="18" width="404" height="194" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="34" y="42" fill="#f8fafc" font-size="12.5" font-weight="700">Version Diff · Q4-Launch-Plan.md</text>
+            <rect x="34" y="54" width="372" height="106" rx="8" fill="#090d1a" stroke="#334155"/>
+            <text x="46" y="74" fill="#94a3b8" font-family="monospace" font-size="10.5">  # Q4 Launch Plan</text>
+            <text x="46" y="92" fill="#94a3b8" font-family="monospace" font-size="10.5">  - Milestone 1: Core sync</text>
+            <text x="46" y="110" fill="#fb7185" font-family="monospace" font-size="10.5">- - Milestone 2: Delta-sync PATCH</text>
+            <text x="46" y="128" fill="#34d399" font-family="monospace" font-size="10.5">+ - Milestone 2: Quantum-safe SHA-256 &amp; PATCH</text>
+            <text x="46" y="146" fill="#34d399" font-family="monospace" font-size="10.5">+ - Milestone 3: Zero-PHP Cloud Run</text>
+            <rect x="34" y="170" width="150" height="28" rx="6" fill="#4f46e5"/>
+            <text x="109" y="188" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Restore Prior Version</text>
+            <text x="198" y="188" fill="#cbd5e1" font-size="9.5">Keeps current copy as a new version</text>
+          </svg>
         </div>
       </div>
     </section>
 
     <section data-module data-roles="user collaborator">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem">
-        <h2 style="margin:0">Module 3 — Sharing, <code>/apps/files/shares</code>, File Drop &amp; View-Only Links</h2>
-        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m3"> Mark Module 3 complete</label>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Everyday Users</span>
-          <h3>Manage Passwords, Expiry &amp; Revocation</h3>
-          <p><strong>Lab:</strong> Click <strong>Share link</strong> on any file, then open <strong>Shares &amp; Links</strong> (<code>/apps/files/shares</code>) to set a password, UTC expiry (<code>YYYY-MM-DD</code>), or <strong>Revoke</strong>.<br><strong>Checkpoint:</strong> Changing a password invalidates old link cookies in every browser.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem">
+        <div>
+          <span class="tag" style="margin-bottom:.25rem">Lesson 3 · 6 min · Users &amp; External Collaborators</span>
+          <h2 style="margin:0">Sharing, <code>/apps/files/shares</code>, File Drop &amp; View-Only Links</h2>
         </div>
+        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m3"> Completed</label>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         <div class="card">
-          <span class="tag">External Collaborators</span>
-          <h3>Anonymous File Drop &amp; View-Only Links</h3>
-          <p><strong>Lab:</strong> Enable <strong>File Drop (allow upload)</strong> on a folder so external senders upload at <code>/s/&lt;token&gt;/upload</code> without seeing existing files, or check <strong>View-only (hide download)</strong> to allow previews while returning <code>403</code> on raw downloads.</p>
+          <h3>Lab Exercise</h3>
+          <ol style="margin:.5rem 0 .85rem;padding-left:1.25rem;color:var(--ink-2)">
+            <li>Click <strong>Share link</strong> on <code>Client-DropBox/</code>, then open <strong>Shares &amp; Links</strong> (<code>/apps/files/shares</code>).</li>
+            <li>Set a link password and UTC expiry (<code>YYYY-MM-DD</code>), check <strong>File Drop (allow upload)</strong>, and click <strong>Update</strong>.</li>
+            <li>Open the public link in an incognito window: external senders can upload files at <code>/s/&lt;token&gt;/upload</code> without seeing existing files.</li>
+            <li>Try <strong>View-only (hide download)</strong> on a document: browser preview works while raw downloads return <code>403</code>.</li>
+          </ol>
+          <a class="btn" href="https://files-567326777025.us-central1.run.app/apps/files/shares" style="padding:.48rem .95rem;font-size:.86rem">Open Shares &amp; Links →</a>
+        </div>
+        <div class="card" style="padding:1rem">
+          <div class="muted" style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem">Annotated Screen · Shares &amp; Links Manager</div>
+          <svg viewBox="0 0 440 230" width="100%" role="img" aria-label="Annotated share link management screen" style="border-radius:10px;border:1px solid var(--line);background:#0f172a;display:block">
+            <rect x="18" y="18" width="404" height="194" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="34" y="42" fill="#f8fafc" font-size="13" font-weight="700">Shares &amp; Public Links</text>
+            <rect x="34" y="56" width="372" height="86" rx="8" fill="#0f172a" stroke="#334155"/>
+            <text x="46" y="76" fill="#e2e8f0" font-size="11" font-weight="700">/Client-DropBox · Public Link</text>
+            <rect x="46" y="88" width="110" height="22" rx="4" fill="#1e293b" stroke="#475569"/>
+            <text x="54" y="103" fill="#94a3b8" font-size="9.5">New password</text>
+            <rect x="164" y="88" width="96" height="22" rx="4" fill="#1e293b" stroke="#475569"/>
+            <text x="172" y="103" fill="#94a3b8" font-size="9.5">2027-12-31</text>
+            <rect x="268" y="88" width="60" height="22" rx="4" fill="#4f46e5"/>
+            <text x="298" y="103" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Save</text>
+            <rect x="334" y="88" width="60" height="22" rx="4" fill="#7f1d1d"/>
+            <text x="364" y="103" text-anchor="middle" fill="#fecaca" font-size="9.5" font-weight="700">Revoke</text>
+            <text x="46" y="128" fill="#6ee7b7" font-size="9.5">☑ File Drop (write-only upload)   ☐ View-only (hide download)</text>
+            <rect x="34" y="154" width="372" height="44" rx="6" fill="#090d1a" stroke="#10b981" stroke-opacity=".5"/>
+            <text x="46" y="173" fill="#6ee7b7" font-size="10" font-weight="700">Checkpoint: Changing a link password invalidates old link</text>
+            <text x="46" y="188" fill="#cbd5e1" font-size="9.5">cookies across every browser immediately.</text>
+          </svg>
         </div>
       </div>
     </section>
 
     <section data-module data-roles="admin">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem">
-        <h2 style="margin:0">Module 4 — Administration, Deduplication, Webhooks &amp; Verification</h2>
-        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m4"> Mark Module 4 complete</label>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Administrators</span>
-          <h3>Provisioning, Group Admins &amp; Login Rename</h3>
-          <p><strong>Lab:</strong> Provision a user with <code>POST /ocs/v2.php/cloud/users</code>, delegate group management via <code>/groupadmin</code> (<code>/apps/files/groups</code>), and rename a login atomically via <code>/rename</code>.<br><strong>Checkpoint:</strong> Existing file IDs, versions, and shares remain intact after rename.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem">
+        <div>
+          <span class="tag" style="margin-bottom:.25rem">Lesson 4 · 10 min · Administrators</span>
+          <h2 style="margin:0">Compliance Console, Audit Ledger, Compartments &amp; Glass Box</h2>
         </div>
+        <label style="display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.9rem;cursor:pointer"><input type="checkbox" class="mod-done" data-mod-id="m4"> Completed</label>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         <div class="card">
-          <span class="tag">Administrators</span>
-          <h3>Activity, Dedup, Webhooks &amp; CI Checks</h3>
-          <p><strong>Lab:</strong> Upload the same file twice and verify physical byte savings at <code>/apps/files/activity</code>, configure <code>FILES_WEBHOOK_URL</code> (<code>X-ZTHR-Signature: sha256=...</code>), and run <code>node tools/superiority.ts</code> + <code>node tools/docs-check.ts</code>.</p>
+          <h3>Administrator Walkthrough</h3>
+          <ol style="margin:.5rem 0 .85rem;padding-left:1.25rem;color:var(--ink-2)">
+            <li>Open <strong>Compliance &amp; Audit</strong> (<code>/apps/files/compliance</code> — enabled for the <code>demo</code> user too!).</li>
+            <li>Inspect the <strong>Admin Glass Panel of Trust</strong>, <strong>SOC 2 Trust Services Posture</strong> (<code>CC6.1</code>–<code>A1.2</code>), and live <strong>GCP Cost Estimate</strong>.</li>
+            <li>Toggle the <strong>Write-Only Hash-Chained Audit Ledger</strong> or <strong>User Agreement Gate</strong> on/off and click <strong>Save Compliance Settings</strong>.</li>
+            <li>Add a <strong>Compartment Rule</strong> (e.g. <code>/Program-Alpha</code> with <strong>Mark No Access</strong> + <strong>Notify on access</strong>) and export the verified ledger as JSON or CSV.</li>
+          </ol>
+          <a class="btn" href="https://files-567326777025.us-central1.run.app/apps/files/compliance" style="padding:.48rem .95rem;font-size:.86rem">Open Compliance Console →</a>
+        </div>
+        <div class="card" style="padding:1rem">
+          <div class="muted" style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem">Annotated Screen · Admin Compliance &amp; Audit Ledger</div>
+          <svg viewBox="0 0 440 230" width="100%" role="img" aria-label="Annotated admin compliance console with audit chain, compartments, and GCP cost" style="border-radius:10px;border:1px solid var(--line);background:#0f172a;display:block">
+            <rect x="18" y="18" width="404" height="194" rx="10" fill="#1e293b" stroke="#334155"/>
+            <text x="34" y="40" fill="#f8fafc" font-size="12.5" font-weight="700">Compliance, SOC 2 &amp; Audit Trail</text>
+            <rect x="34" y="50" width="118" height="42" rx="6" fill="#0f172a" stroke="#10b981"/>
+            <text x="42" y="67" fill="#34d399" font-size="11" font-weight="700">Verified</text>
+            <text x="42" y="83" fill="#94a3b8" font-size="9">SHA-256 Chain</text>
+            <rect x="160" y="50" width="118" height="42" rx="6" fill="#0f172a" stroke="#334155"/>
+            <text x="168" y="67" fill="#67e8f9" font-size="11" font-weight="700">CC6.1–A1.2</text>
+            <text x="168" y="83" fill="#94a3b8" font-size="9">SOC 2 Posture</text>
+            <rect x="286" y="50" width="120" height="42" rx="6" fill="#0f172a" stroke="#334155"/>
+            <text x="294" y="67" fill="#fcd34d" font-size="11" font-weight="700">$0.0001/mo</text>
+            <text x="294" y="83" fill="#94a3b8" font-size="9">Live GCP Cost</text>
+            <rect x="34" y="102" width="372" height="52" rx="6" fill="#090d1a" stroke="#334155"/>
+            <text x="44" y="120" fill="#e2e8f0" font-size="10" font-weight="700">Compartment: /Program-Alpha [NO ACCESS] [Notify ON]</text>
+            <text x="44" y="138" fill="#fb7185" font-family="monospace" font-size="9.5">#14  access.denied  ben  /Program-Alpha/secret.txt  sha256:9f4a...</text>
+            <rect x="34" y="164" width="136" height="28" rx="6" fill="#4f46e5"/>
+            <text x="102" y="182" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Export JSON / CSV</text>
+            <text x="182" y="182" fill="#cbd5e1" font-size="9.5">Formula-safe CSV + full SOC 2 JSON</text>
+          </svg>
         </div>
       </div>
     </section>
@@ -160,7 +276,7 @@
 
   <footer>
     <div class="wrap foot-grid">
-      <div><strong>ZTHR Files</strong> · <span class="lic-wrap"><a class="lic-trigger" href="https://fsl.software/" target="_blank" rel="noopener">Fair Source (<code>FSL-1.1-ALv2</code>)</a><span class="lic-pop" role="tooltip"><strong>Fair Source (FSL-1.1-ALv2)</strong><br>It may be used in the following ways:<ul><li>Run internally for unlimited users, teams, or clients at $0 license fee.</li><li>Inspect, modify, fork, and integrate into your own stack.</li><li>Provide paid consulting, setup, or support for a client’s own instance.</li><li>Converts automatically to <strong>Apache-2.0</strong> 2 years after each release.</li></ul><strong>Restriction:</strong> Only selling or offering this exact codebase as a competing commercial SaaS product is restricted.</span></span> · <a href="https://github.com/russlittle/zthr-files">GitHub</a> · <a href="https://zthr.ai">Built with ZTHR (zthr.ai)</a></div>
+      <div><strong>ZTHR Files</strong> · <span class="lic-wrap"><a class="lic-trigger" href="https://fsl.software/" target="_blank" rel="noopener">Fair Source (<code>FSL-1.1-ALv2</code>)</a><span class="lic-pop" role="tooltip"><strong>Fair Source (FSL-1.1-ALv2)</strong><br>It may be used in the following ways:<ul><li>Run internally for unlimited users, teams, or clients at $0 license fee.</li><li>Inspect, modify, fork, and integrate into your own stack.</li><li>Provide paid consulting, hosting setup, or support for a client’s own instance.</li><li>Converts automatically to <strong>Apache-2.0</strong> 2 years after each release.</li></ul><strong>Restriction:</strong> Only selling or offering this exact codebase as a competing commercial SaaS product is restricted.</span></span> · <a href="https://github.com/russlittle/zthr-files">GitHub</a> · <a href="https://zthr.ai">Built with ZTHR (zthr.ai)</a></div>
       <div id="visitor-counter" class="muted" style="font-size:.82rem"></div>
     </div>
   </footer>
