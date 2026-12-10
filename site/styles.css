@@ -529,3 +529,26 @@ footer strong { color: var(--dark-ink) !important; }
 footer a { color: var(--indigo); font-weight: 600; }
 :root[data-theme="dark"] footer a { color: #67e8f9; }
 .foot-grid { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+.lic-wrap { position: relative; display: inline-block; }
+.lic-trigger { border-bottom: 1px dotted currentColor; cursor: help; font-weight: 700; color: var(--dark-ink); }
+.lic-pop {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: min(380px, 88vw);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-lg);
+  font-size: .84rem;
+  line-height: 1.45;
+  z-index: 60;
+  text-align: left;
+}
+.lic-wrap:hover .lic-pop,
+.lic-wrap:focus-within .lic-pop { display: block; }
+.lic-pop ul { margin: .4rem 0 .5rem; padding-left: 1.15rem; }
+.lic-pop li { margin-bottom: .22rem; }
