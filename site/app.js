@@ -4,7 +4,7 @@ const applyTheme = (t) => {
   if (t) document.documentElement.setAttribute('data-theme', t);
   if (themeBtn) {
     const isDark = (t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-    themeBtn.textContent = isDark ? '☀ Light' : '🌙 Dark';
+    themeBtn.textContent = isDark ? '☀' : '🌙';
   }
 };
 applyTheme(localStorage.getItem('zthr-theme'));
