@@ -35,7 +35,23 @@
 
   <main class="wrap">
 
-    <section>
+    <section style="padding-bottom:1rem">
+      <div class="filter-bar" style="margin-bottom:1rem">
+        <a class="pill" href="#setup">Setup</a>
+        <a class="pill" href="#arch">Architecture</a>
+        <a class="pill" href="#env">Environment Variables</a>
+        <a class="pill" href="#endpoints">Key Endpoints</a>
+        <a class="pill" href="#ocs-examples">OCS API Examples</a>
+        <a class="pill" href="#deploy">Deployment</a>
+        <a class="pill" href="#verify">Verification</a>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+        <input id="docs-filter" type="search" placeholder="Filter environment variables or endpoints (e.g. FILES_, WebDAV, webhook)..." aria-label="Filter environment variables and endpoints" style="flex:1;min-width:260px;padding:.65rem .95rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit">
+        <span id="docs-filter-count" class="muted" style="font-size:.9rem"></span>
+      </div>
+    </section>
+
+    <section id="setup">
       <h2>First-Time Setup &amp; Provisioning</h2>
       <p class="sub">When starting a fresh server, set <code>FILES_ADMIN</code> and <code>FILES_ADMIN_PASSWORD</code> (at least 10 characters) to create the initial admin user. Add team members via OCS Provisioning:</p>
       <div class="code-wrap">
@@ -50,7 +66,7 @@ curl -u "admin:$FILES_ADMIN_PASSWORD" -H "OCS-APIRequest: true" \
       </div>
     </section>
 
-    <section>
+    <section id="arch">
       <h2>System Architecture</h2>
       <p class="sub">Zero runtime npm dependencies. Clean TypeScript core security, storage, and protocol modules under a WebDAV, OCS, and Web UI router.</p>
       <div class="arch">
@@ -89,10 +105,10 @@ curl -u "admin:$FILES_ADMIN_PASSWORD" -H "OCS-APIRequest: true" \
       </div>
     </section>
 
-    <section>
+    <section id="env">
       <h2>Environment Variables</h2>
       <div class="table-wrap">
-        <table>
+        <table id="env-table">
           <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
           <tbody>
             <tr><td><code>PORT</code></td><td><code>8080</code></td><td>HTTP listening port</td></tr>
@@ -112,10 +128,10 @@ curl -u "admin:$FILES_ADMIN_PASSWORD" -H "OCS-APIRequest: true" \
       </div>
     </section>
 
-    <section>
+    <section id="endpoints">
       <h2>Key Endpoints</h2>
       <div class="table-wrap">
-        <table>
+        <table id="endpoints-table">
           <thead><tr><th>Surface</th><th>Endpoint</th><th>Purpose</th></tr></thead>
           <tbody>
             <tr><td>WebDAV</td><td><code>/remote.php/dav/files/&lt;user&gt;/...</code></td><td>File CRUD, <code>PROPFIND</code>, <code>PROPPATCH oc:tags/oc:favorite</code>, byte-range <code>PATCH</code> delta-sync</td></tr>
@@ -131,7 +147,27 @@ curl -u "admin:$FILES_ADMIN_PASSWORD" -H "OCS-APIRequest: true" \
       </div>
     </section>
 
-    <section>
+    <section id="ocs-examples">
+      <h2>OCS API Quick-Reference</h2>
+      <p class="sub">Common automation calls for sharing, deduplication telemetry, activity audit, and full-text search.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code># Create a password-protected public link share (shareType=3)
+curl -u "alice:app-pass" -H "OCS-APIRequest: true" \
+  -d "path=/Quarterly.pdf&amp;shareType=3&amp;password=client-pw-123&amp;expireDate=2027-12-31" \
+  "https://&lt;your-host&gt;/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json"
+
+# Inspect storage deduplication savings &amp; Activity v2 feed
+curl -u "alice:app-pass" -H "OCS-APIRequest: true" \
+  "https://&lt;your-host&gt;/ocs/v2.php/apps/files/api/v1/storage?format=json"
+
+# Search across file names, tags, and text content
+curl -u "alice:app-pass" -H "OCS-APIRequest: true" \
+  "https://&lt;your-host&gt;/ocs/v2.php/search/providers/files/search?term=invoice&amp;format=json"</code></pre>
+      </div>
+    </section>
+
+    <section id="deploy">
       <h2>Deployment Playbooks (Docker, Disk &amp; Cloud Run)</h2>
       <p class="sub">Run locally in one command, via Docker Compose, or serverless on Google Cloud Run + Cloud Storage.</p>
       <div class="code-wrap">
@@ -149,7 +185,7 @@ gcloud run deploy files --source . --region us-central1 --min-instances 0 --max-
       </div>
     </section>
 
-    <section>
+    <section id="verify">
       <h2>Verification, Parity Oracle &amp; Benchmarks</h2>
       <p class="sub">Every claim is backed by runnable verification tools in <code>tools/</code>.</p>
       <div class="table-wrap">

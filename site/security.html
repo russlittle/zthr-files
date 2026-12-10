@@ -28,7 +28,7 @@
   <div class="hero-band" style="padding:3rem 0">
     <div class="wrap">
       <div class="eyebrow">Zero Trust Architecture</div>
-      <h1>Security Architecture &amp; Guarantees</h1>
+      <h1>Security Architecture &amp; Threat Model</h1>
       <p class="lead">Built zero-trust from the ground up: strict session isolation, cryptographic integrity, permission monotonicity, and crash-safe durability.</p>
     </div>
   </div>
@@ -75,6 +75,37 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const expected = 'sha256=' + createHmac('sha256', WEBHOOK_SECRET).update(rawBody).digest('hex');
 const valid = timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers['x-zthr-signature']));</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Threat &amp; Control Matrix</h2>
+      <p class="sub">Each threat surface is mapped directly to its enforcement layer and automated regression tests.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Threat Vector</th><th>Control</th><th>Where Enforced</th><th>Verification</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Credential Stuffing / Brute Force</strong></td><td>Per-IP &amp; per-login adaptive rate limiting + <code>scrypt</code> password hashing</td><td><code>server.ts</code>, <code>blocks/scrypt</code></td><td><code>test/auth.test.ts</code></td></tr>
+            <tr><td><strong>CSRF &amp; Cross-Origin WebDAV</strong></td><td><code>__Host-files_session</code> cookie, matching <code>Origin</code> check, per-session <code>requesttoken</code>, <code>OCS-APIRequest: true</code></td><td><code>web.ts</code>, <code>ocs.ts</code>, <code>webdav.ts</code></td><td><code>test/web.test.ts</code></td></tr>
+            <tr><td><strong>Reshare Privilege Escalation</strong></td><td>Monotonic permission intersection; revoking parent share terminates downstream links</td><td><code>blocks/grants</code>, <code>app.ts</code></td><td><code>test/shares.test.ts</code></td></tr>
+            <tr><td><strong>Weak or Stale Public Links</strong></td><td>Optional mandatory link passwords (<code>FILES_ENFORCE_LINK_PASSWORD</code>) &amp; max expiry cap</td><td><code>app.ts</code>, <code>web.ts</code>, <code>ocs.ts</code></td><td><code>test/shares.test.ts</code></td></tr>
+            <tr><td><strong>XSS / MIME Confusion in Previews</strong></td><td>Strict CSP (<code>script-src 'self'</code>), <code>X-Content-Type-Options: nosniff</code>, sandboxed preview headers</td><td><code>blocks/secheaders</code>, <code>web.ts</code></td><td><code>test/web.test.ts</code></td></tr>
+            <tr><td><strong>Crash Corruption / Orphan Blobs</strong></td><td><code>fsync</code> WAL / GCS generation guards + reference-counted blob GC</td><td><code>state.ts</code>, <code>blocks/objects</code></td><td><code>test/wal.test.ts</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Production Hardening Quick-Start</h2>
+      <p class="sub">Recommended environment flags for public-facing or regulated deployments:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code>FILES_ENFORCE_LINK_PASSWORD=true
+FILES_MAX_LINK_EXPIRY_DAYS=30
+FILES_DISABLE_ZIP=false
+FILES_PROXY_HOPS=1
+FILES_CORS_ORIGINS=https://app.obsidian.md</code></pre>
       </div>
     </section>
   </main>

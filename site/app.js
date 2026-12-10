@@ -80,3 +80,73 @@ if (gbInput && usersInput && dedupInput) {
   dedupInput.addEventListener('input', update);
   update();
 }
+
+// Training modules: role filter + persistent completion progress
+const rolePills = document.querySelectorAll('[data-role-filter]');
+const modules = document.querySelectorAll('[data-module]');
+if (rolePills.length && modules.length) {
+  rolePills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const role = pill.getAttribute('data-role-filter') || 'all';
+      rolePills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      modules.forEach((mod) => {
+        const roles = (mod.getAttribute('data-roles') || '').split(/\s+/);
+        mod.style.display = role === 'all' || roles.includes(role) ? '' : 'none';
+      });
+    });
+  });
+}
+
+const modChecks = [...document.querySelectorAll('.mod-done[data-mod-id]')];
+if (modChecks.length) {
+  const KEY = 'zthr-training-done';
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { done = {}; }
+  const bar = document.getElementById('training-progress-bar');
+  const label = document.getElementById('training-progress-label');
+  const renderProgress = () => {
+    const count = modChecks.filter((c) => c.checked).length;
+    const pct = Math.round((count / modChecks.length) * 100);
+    if (bar) bar.style.width = `${pct}%`;
+    if (label) label.textContent = `${count} of ${modChecks.length} modules completed (${pct}%)`;
+  };
+  modChecks.forEach((c) => {
+    const id = c.getAttribute('data-mod-id');
+    if (id && done[id]) c.checked = true;
+    c.addEventListener('change', () => {
+      if (id) done[id] = c.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch { /* ignore */ }
+      renderProgress();
+    });
+  });
+  const resetBtn = document.getElementById('training-reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      done = {};
+      modChecks.forEach((c) => { c.checked = false; });
+      try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+      renderProgress();
+    });
+  }
+  renderProgress();
+}
+
+// Tech Docs table filter (Environment Variables & Endpoints)
+const docsFilter = document.getElementById('docs-filter');
+if (docsFilter) {
+  const rows = [...document.querySelectorAll('#env-table tbody tr, #endpoints-table tbody tr')];
+  const countEl = document.getElementById('docs-filter-count');
+  const applyDocsFilter = () => {
+    const q = (docsFilter.value || '').trim().toLowerCase();
+    let shown = 0;
+    rows.forEach((tr) => {
+      const hit = !q || (tr.textContent || '').toLowerCase().includes(q);
+      tr.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    if (countEl) countEl.textContent = q ? `Showing ${shown} of ${rows.length} entries` : `${rows.length} configuration & API entries`;
+  };
+  docsFilter.addEventListener('input', applyDocsFilter);
+  applyDocsFilter();
+}
