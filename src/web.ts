@@ -1146,6 +1146,7 @@ function aboutPage(who: Who): Reply {
   <span id="about-count" class="muted" role="status" aria-live="polite">${FEATURES.length} of ${FEATURES.length} features</span>
 </div>
 <p><a href="/apps/files/help">Training &amp; Help Guide</a> · <a href="/apps/files/shares">Shares &amp; Links</a> · <a href="/apps/files/activity">Activity &amp; Dedup</a> · <a href="/apps/files/devices">Devices</a></p>
+<p class="muted"><strong>Factory Lineage:</strong> <a href="https://zthr.ai/files/intake" target="_blank" rel="noopener">Factory Spec &amp; Intake (zthr.ai/files/intake)</a> · <a href="https://zthr.ai/plant" target="_blank" rel="noopener">ZTHR Factory Plant</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/evidence.html" target="_blank" rel="noopener">Glass Box Evidence</a></p>
 <div id="about-empty" class="note" hidden>No matching features or endpoints found. Clear your search or select <strong>All</strong>.</div>
 ${sections.join('')}`,
     who,
