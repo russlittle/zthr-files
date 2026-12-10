@@ -150,3 +150,19 @@ if (docsFilter) {
   docsFilter.addEventListener('input', applyDocsFilter);
   applyDocsFilter();
 }
+
+// Glass Panel of Trust filter pills
+const trustPills = document.querySelectorAll('[data-trust-filter]');
+const trustRows = document.querySelectorAll('[data-trust-cat]');
+if (trustPills.length && trustRows.length) {
+  trustPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const cat = pill.getAttribute('data-trust-filter') || 'all';
+      trustPills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      trustRows.forEach((row) => {
+        row.style.display = cat === 'all' || row.getAttribute('data-trust-cat') === cat ? '' : 'none';
+      });
+    });
+  });
+}

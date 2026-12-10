@@ -216,6 +216,90 @@
     </section>
   </div>
 
+  <section id="trust-panel" class="wrap">
+    <div class="eyebrow">Glass Panel of Trust</div>
+    <h2>Don’t take our word for it — inspect every test, walk, and benchmark</h2>
+    <p class="sub">Every security control, compatibility claim, and performance number on this page is backed by runnable verification suites in GitHub CI on every push.</p>
+
+    <div class="grid" style="margin-bottom:1.5rem">
+      <div class="card">
+        <span class="tag">Automated Suite</span>
+        <h3>109+ Automated Tests</h3>
+        <p>Covers WebDAV, OCS v1/v2, scrypt auth, CSRF/Origin checks, reshare monotonicity, WAL crash recovery, and compliance.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Parity Oracle</span>
+        <h3>Nextcloud 32.0.15 Side-by-Side</h3>
+        <p>Replays identical sync and sharing sequences against a live Nextcloud container to verify protocol behavior.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Scale Benchmark</span>
+        <h3>25,000-File Load Test</h3>
+        <p>Verified at 1,779 small files/sec (7.3 ms p95 upload) and 0.7 ms root ETag sync checks.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Adversarial QA</span>
+        <h3>Intent Walks &amp; Security Audits</h3>
+        <p>End-to-end role walks plus adversarial bypass tests across ZIP, Diff, Preview, WebDAV MOVE, Search, and CSV exports.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter verification evidence">
+      <button class="pill active" type="button" data-trust-filter="all">All Verification</button>
+      <button class="pill" type="button" data-trust-filter="tests">Automated Tests</button>
+      <button class="pill" type="button" data-trust-filter="walks">Intent Walks</button>
+      <button class="pill" type="button" data-trust-filter="security">Security &amp; Compliance</button>
+      <button class="pill" type="button" data-trust-filter="bench">Parity &amp; Load</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Verification</th><th>What It Proves in Plain English</th><th>How to Run / Inspect</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr data-trust-cat="security">
+            <td><strong>Tamper-Evident Audit Ledger &amp; Compartments</strong></td>
+            <td>Every upload, download, preview, and access denial is SHA-256 hash-chained; <code>No Access</code> compartments block Web, ZIP, Diff, Preview, WebDAV MOVE, Search, and public links.</td>
+            <td><code>test/compliance.test.ts</code></td>
+            <td class="pass">✓ Verified in CI</td>
+          </tr>
+          <tr data-trust-cat="security">
+            <td><strong>User Agreement &amp; CSRF / Origin Pinning</strong></td>
+            <td>Users cannot browse or <code>POST</code> until accepting the active agreement version; state changes require matching Origin and per-session CSRF token.</td>
+            <td><code>test/web.test.ts</code> · <code>test/compliance.test.ts</code></td>
+            <td class="pass">✓ Verified in CI</td>
+          </tr>
+          <tr data-trust-cat="walks">
+            <td><strong>End-to-End Browser &amp; Role Walks</strong></td>
+            <td>Walks sign-in, folder creation, WebDAV upload, Share Link creation/password/expiry/revocation, Group Admin management, and Empty-State previews.</td>
+            <td><code>test/web.test.ts</code> · <code>test/community.test.ts</code></td>
+            <td class="pass">✓ Verified in CI</td>
+          </tr>
+          <tr data-trust-cat="tests">
+            <td><strong>Crash-Safe WAL &amp; Zero Orphan Blobs</strong></td>
+            <td>Simulates mid-write crashes and torn log lines, verifying zero acknowledged data loss and zero orphaned blobs after deletes.</td>
+            <td><code>test/wal.test.ts</code> · <code>test/state.test.ts</code></td>
+            <td class="pass">✓ Verified in CI</td>
+          </tr>
+          <tr data-trust-cat="bench">
+            <td><strong>9-Point Superiority Scorecard &amp; 25k Load</strong></td>
+            <td>Measures 99.80% <code>PATCH</code> delta-sync bandwidth savings, SHA-256 deduplication, and 25,000-file throughput on every CI run.</td>
+            <td><code>node tools/superiority.ts</code> · <code>node tools/load.ts</code></td>
+            <td class="pass">✓ Verified in CI</td>
+          </tr>
+          <tr data-trust-cat="bench">
+            <td><strong>Nextcloud 32.0.15 Parity Oracle &amp; Docs Gate</strong></td>
+            <td>Confirms unchanged client compatibility against Nextcloud 32 and enforces that all 25 features remain documented across README and docs.</td>
+            <td><code>node tools/oracle.ts</code> · <code>node tools/docs-check.ts</code></td>
+            <td class="pass">✓ Verified in CI</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="trust-note" style="margin-top:1rem">Inspect live CI runs on <a href="https://github.com/russlittle/zthr-files/actions">GitHub Actions</a> or review the <a href="security.html">Security Architecture &amp; Threat Model</a>.</p>
+  </section>
+
   <div class="band-dark">
     <section id="quickstart" class="wrap">
       <h2>Start in 60 seconds</h2>
