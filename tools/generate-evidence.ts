@@ -137,42 +137,51 @@ const html = `<!doctype html>
         <a id="live-ci-link" class="btn" href="https://github.com/russlittle/zthr-files/actions" target="_blank" rel="noopener">Inspect CI Logs →</a>
       </div>
 
-      <h2>Verification Readings</h2>
+      <div class="filter-bar" style="margin-bottom:1.25rem">
+        <a class="pill" href="#readings">Readings</a>
+        <a class="pill" href="#redteam">Red Team</a>
+        <a class="pill" href="#blocks">Blocks (${blocks.length})</a>
+        <a class="pill" href="#features-matrix">Features (${FEATURES.length})</a>
+        <a class="pill" href="#operations">Operations &amp; Cost</a>
+        <a class="pill" href="#every-test">Every Test (${totalTests})</a>
+      </div>
+
+      <h2 id="readings">Verification Readings</h2>
       <p class="sub">Live measurements from this build’s local run (<code>${esc(process.platform)}</code>) and Linux GitHub Actions CI.</p>
       <div class="readings" style="margin-bottom:2rem">
-        <div class="reading">
+        <a class="reading" href="#every-test" style="text-decoration:none;color:inherit">
           <span class="l">Tests passing (this build)<small>${reports.length} test files · ${totalPassed} passed, ${totalFailed} failed</small></span>
           <span class="v">${totalPassed}<span> / ${totalTests}</span></span>
           <div class="gauge"><i style="width:${totalTests ? Math.round((totalPassed / totalTests) * 100) : 0}%"></i></div>
           <span class="state ${totalFailed === 0 ? 'pass' : 'fail'}">${totalFailed === 0 ? 'Held' : `${totalFailed} failed`}</span>
-        </div>
-        <div class="reading">
+        </a>
+        <a class="reading" href="#every-test" style="text-decoration:none;color:inherit">
           <span class="l">TypeScript static check<small><code>tsc --noEmit -p .</code> across core, blocks, and tests</small></span>
           <span class="v">${tscOk ? '0' : 'ERR'}<span> errors</span></span>
           <div class="gauge"><i style="width:${tscOk ? 100 : 0}%"></i></div>
           <span class="state ${tscOk ? 'pass' : 'fail'}">${tscOk ? 'Held' : 'Failed'}</span>
-        </div>
-        <div class="reading">
+        </a>
+        <a class="reading" href="#features-matrix" style="text-decoration:none;color:inherit">
           <span class="l">Documentation freshness gate<small>${esc(docsLine || 'All 25 features verified across README.md and docs/')}</small></span>
-          <span class="v">25<span> / 25</span></span>
+          <span class="v">${FEATURES.length}<span> / ${FEATURES.length}</span></span>
           <div class="gauge"><i style="width:${docsOk ? 100 : 0}%"></i></div>
           <span class="state ${docsOk ? 'pass' : 'fail'}">${docsOk ? 'Held' : 'Failed'}</span>
-        </div>
-        <div class="reading">
+        </a>
+        <a class="reading" href="#redteam" style="text-decoration:none;color:inherit">
           <span class="l">Adversarial &amp; compliance controls<small>Audit chain tamper detection, No-Access locks, Agreement POST gate, CSV safety</small></span>
           <span class="v">${reports.find((r) => r.file === 'test/compliance.test.ts')?.passed ?? 0}<span> / ${reports.find((r) => r.file === 'test/compliance.test.ts')?.cases.length ?? 0}</span></span>
           <div class="gauge"><i style="width:100%"></i></div>
           <span class="state pass">Held</span>
-        </div>
-        <div class="reading">
+        </a>
+        <a class="reading" href="#blocks" style="text-decoration:none;color:inherit">
           <span class="l">Zero-dependency block library<small><code>blocks/</code> reusable security, protocol, and storage modules</small></span>
           <span class="v">${blocks.length}<span> blocks</span></span>
           <div class="gauge"><i style="width:100%"></i></div>
           <span class="state count">Recorded</span>
-        </div>
+        </a>
       </div>
 
-      <h2>Red-Team &amp; Adversarial Controls Tested</h2>
+      <h2 id="redteam">Red-Team &amp; Adversarial Controls Tested</h2>
       <p class="sub">Every attack vector below is exercised by automated regression tests.</p>
       <div class="table-wrap" style="margin-bottom:2rem">
         <table>
@@ -190,13 +199,13 @@ const html = `<!doctype html>
         </table>
       </div>
 
-      <h2>Zero-Dependency Block Library (${blocks.length} blocks)</h2>
+      <h2 id="blocks">Zero-Dependency Block Library (${blocks.length} blocks)</h2>
       <p class="sub">Auditable, self-contained modules under <code>blocks/</code> with zero runtime npm dependencies.</p>
       <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem">
         ${blocks.map((b) => `<a class="pill" href="https://github.com/russlittle/zthr-files/tree/main/blocks/${esc(b)}" target="_blank" rel="noopener">${esc(b)}</a>`).join('')}
       </div>
 
-      <h2>All ${FEATURES.length} Features &amp; Surfaces</h2>
+      <h2 id="features-matrix">All ${FEATURES.length} Features &amp; Surfaces</h2>
       <p class="sub">Single source of truth from <code>src/features.ts</code>, verified against <code>README.md</code>, <code>docs/</code>, and <code>/apps/files/about</code> by <code>tools/docs-check.ts</code> and <code>test/docs.test.ts</code>.</p>
       <div class="table-wrap" style="margin-bottom:2rem">
         <table>
@@ -207,7 +216,7 @@ const html = `<!doctype html>
         </table>
       </div>
 
-      <h2>Operations, Cost &amp; Domain Mapping</h2>
+      <h2 id="operations">Operations, Cost &amp; Domain Mapping</h2>
       <p class="sub">How ZTHR factory evidence categories map to a zero-LLM serverless file &amp; sync server.</p>
       <div class="table-wrap" style="margin-bottom:1.5rem">
         <table>
@@ -221,7 +230,7 @@ const html = `<!doctype html>
       </div>
     </section>
 
-    <section style="padding-top:1rem">
+    <section id="every-test" style="padding-top:1rem">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
         <div>
           <h2 style="margin-bottom:.25rem">Every Test File &amp; Case (${totalTests} tests)</h2>
