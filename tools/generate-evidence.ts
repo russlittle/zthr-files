@@ -98,6 +98,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Evidence Glass Box — ZTHR Files</title>
   <link rel="stylesheet" href="styles.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-12ENZ47TSG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-12ENZ47TSG');</script>
 </head>
 <body>
   <header>
@@ -251,6 +252,7 @@ const html = `<!doctype html>
   <footer>
     <div class="wrap foot-grid">
       <div><strong>ZTHR Files</strong> (<code>FSL-1.1-ALv2</code>) · <a href="https://github.com/russlittle/zthr-files">GitHub</a> · <a href="https://zthr.ai">Built with ZTHR (zthr.ai)</a></div>
+      <div id="visitor-counter" class="muted" style="font-size:.82rem"></div>
     </div>
   </footer>
   <script src="app.js" defer></script>

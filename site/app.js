@@ -210,3 +210,15 @@ if (evFiles.length) {
   if (exp) exp.addEventListener('click', () => evFiles.forEach((d) => { d.open = true; }));
   if (col) col.addEventListener('click', () => evFiles.forEach((d) => { d.open = false; }));
 }
+
+// Live visitor counter (unique vs repeat visitors from /stats.json)
+const vcEl = document.getElementById('visitor-counter');
+if (vcEl) {
+  fetch('/stats.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((s) => {
+      if (!s) return;
+      vcEl.textContent = `Unique visitors: ${s.uniqueVisitors} · Repeat visitors: ${s.repeatVisitors} · Views: ${s.totalPageviews}`;
+    })
+    .catch(() => { /* static hosting without /stats.json */ });
+}
