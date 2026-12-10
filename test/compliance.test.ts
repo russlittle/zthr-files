@@ -133,6 +133,43 @@ test('compliance: toggleable User Agreement gate, compartments, No-Access locks,
     const csvRes = await anaAs('/apps/files/compliance/export?format=csv');
     assert.equal(csvRes.status, 200);
     assert.match(await csvRes.text(), /^seq,timestamp_utc,actor,owner,action,target,detail,hash,prev_hash/m);
+
+    // Adversarial bypass checks on No-Access compartment (/Program-Alpha)
+    assert.equal((await benAs('/apps/files/zip?dir=%2FProgram-Alpha')).status, 403);
+    assert.equal((await benAs('/apps/files/diff?path=%2FProgram-Alpha%2Fsecret.txt')).status, 403);
+    const { node: secNode } = await s.files.resolve('ben', '/Program-Alpha/secret.txt');
+    assert.ok(secNode);
+    assert.equal((await benAs(`/apps/files/preview?fileId=${secNode.id}`)).status, 403);
+    assert.equal((await s.as('ben', PASS)('/remote.php/dav/files/ben/Program-Alpha/secret.txt', {
+      method: 'MOVE',
+      headers: { destination: `${s.base}/remote.php/dav/files/ben/escaped.txt` },
+    })).status, 403);
+
+    // Public share link created on /Program-Alpha/secret.txt is also blocked by compartment No-Access lock
+    const sh = await s.files.share('ben', '/Program-Alpha/secret.txt', { kind: 'link' });
+    assert.equal((await s.anon(`/s/${sh.token}/download`)).status, 403);
+
+    // Search content snippets do not leak contents of No-Access files
+    const hits = await s.files.search('ben', 'classified');
+    assert.equal(hits.some((h) => h.snippet !== undefined), false);
+
+    // CSV formula injection neutralization
+    s.files.recordAudit('ben', 'ben', 'file.created', "=CMD|'/C calc'!A0");
+    const csvSafe = await (await anaAs('/apps/files/compliance/export?format=csv')).text();
+    assert.match(csvSafe, /"'=CMD\|'\/C calc'!A0"/);
+
+    // Agreement POST bypass check: bump agreement version to 3.0 and verify ben cannot POST /apps/files/mkdir
+    const fPol3 = form({
+      requesttoken: anaToken,
+      audit_enabled: '1',
+      agreement_required: '1',
+      agreement_version: '3.0',
+      agreement_title: 'Program Security Agreement',
+      agreement_text: 'Updated terms v3.',
+    });
+    await anaAs('/apps/files/compliance/policy', { ...fPol3, headers: { ...fPol3.headers, origin: s.base } });
+    const postBypass = await benAs('/apps/files/mkdir', { ...form({ requesttoken: benToken, dir: '/', name: 'BypassDir' }), headers: { 'content-type': 'application/x-www-form-urlencoded', origin: s.base } });
+    assert.equal(postBypass.status, 403);
   } finally {
     await s.close();
   }

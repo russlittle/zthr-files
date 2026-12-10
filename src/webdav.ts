@@ -359,6 +359,7 @@ async function filesArea(files: Files, r: Req, path: string, user: string, base:
       return { status: 204 };
     case 'MOVE':
     case 'COPY': {
+      files.enforceReadAccess(user, user, path);
       const opts = { destination: header(r, 'destination') ?? null, host: header(r, 'host') ?? '', overwrite: header(r, 'overwrite') ?? null, depth: header(r, 'depth') ?? null };
       const dp = davProps(files, user, tokens);
       return r.method === 'MOVE' ? await dp.move({ owner: user, base }, path, opts) : await dp.copy({ owner: user, base }, path, opts);
@@ -571,7 +572,14 @@ async function versions(files: Files, r: Req, p: DavPath, user: string): Promise
   }
   const v = list.find((x) => x.id === vid);
   if (!v) throw new NotFound(vid ?? '');
-  if (r.method === 'GET' || r.method === 'HEAD') return { status: 200, headers: { 'content-type': mimeOf(node.name), 'content-length': String(v.size), etag: `"${v.etag}"` }, body: r.method === 'HEAD' ? '' : await files.objects.get(v.blob) };
+  if (r.method === 'GET' || r.method === 'HEAD') {
+    if (r.method === 'GET') {
+      const fullPath = await files.ownerPathOf(node);
+      files.enforceReadAccess(user, node.owner, fullPath);
+      files.recordAudit(user, node.owner, 'file.download', fullPath, `via=webdav-version v=${v.id}`);
+    }
+    return { status: 200, headers: { 'content-type': mimeOf(node.name), 'content-length': String(v.size), etag: `"${v.etag}"` }, body: r.method === 'HEAD' ? '' : await files.objects.get(v.blob) };
+  }
   if (r.method === 'MOVE') {
     const n = await files.restoreVersion(user, node.id, v.id);
     return { status: 204, headers: { etag: `"${n.etag}"`, 'oc-etag': `"${n.etag}"` } };

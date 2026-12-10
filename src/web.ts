@@ -287,6 +287,9 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
     const f: Record<string, string> = {};
     for (const [k, v] of params) f[k] = v;
     if (refused(files, r, who, f['requesttoken'], origin)) return page(403, 'Not allowed', '<h1>That request could not be checked</h1><p>Go back, reload the page and try again.</p>', who);
+    if (p !== '/apps/files/agreement' && !files.hasAcceptedAgreement(user)) {
+      return page(403, 'User Agreement Required', '<h1>Please accept the User Agreement first</h1><p><a href="/apps/files/agreement">Review &amp; Accept Agreement</a></p>', who);
+    }
     const dir = `/${(f['dir'] ?? '/').normalize('NFC').split('/').filter(Boolean).join('/')}`;
     const pathField = (f['path'] ?? '').normalize('NFC');
     const back = (note = '') => ({ status: 303, headers: { location: `/apps/files?dir=${encodeURIComponent(dir)}${note ? `&note=${encodeURIComponent(note)}` : ''}` } });
@@ -311,6 +314,7 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
           const addNode = async (sp: string, rel: string): Promise<void> => {
             const { node } = await files.resolve(user, sp);
             if (!node) return;
+            files.enforceReadAccess(user, node.owner, sp);
             if (node.kind === 'file') {
               total += node.size;
               if (total > files.maxZipBytes) throw new Error(`selection exceeds the ${size(files.maxZipBytes)} ZIP limit`);
@@ -502,6 +506,7 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
     const collect = async (cur: string, rel: string): Promise<void> => {
       for (const k of await files.children(user, cur)) {
         const childPath = `${cur === '/' ? '' : cur}/${k.name}`;
+        files.enforceReadAccess(user, k.node.owner, childPath);
         const zipPath = rel ? `${rel}/${k.name}` : k.name;
         if (k.node.kind === 'file') {
           total += k.node.size;
@@ -529,7 +534,8 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
     try {
       await collect(dir, '');
     } catch (e) {
-      return page(413, 'Folder too large', `<h1>Cannot build ZIP</h1><p>${esc(statusOf(e).message)}</p><p><a href="/apps/files?dir=${encodeURIComponent(dir)}">Back to folder</a></p>`, who);
+      const st = statusOf(e);
+      return page(st.status === 403 ? 403 : 413, st.status === 403 ? 'Not allowed' : 'Folder too large', `<h1>Cannot build ZIP</h1><p>${esc(st.message)}</p><p><a href="/apps/files?dir=${encodeURIComponent(dir)}">Back to folder</a></p>`, who);
     }
     const zip = buildZip(entries);
     const baseName = (dir.split('/').filter(Boolean).pop() ?? 'files') + '.zip';
@@ -662,7 +668,7 @@ async function previewPage(files: Files, r: Req, who: Who): Promise<Reply> {
     }
   }
   if (!node || node.kind !== 'file') return { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' }, body: 'No preview available' };
-  const previewTarget = pathParam || `/${node.name}`;
+  const previewTarget = await files.ownerPathOf(node);
   files.enforceReadAccess(who.person.id, node.owner, previewTarget);
   files.recordAudit(who.person.id, node.owner, 'file.preview', previewTarget, 'via=web');
   const ext = node.name.split('.').pop()?.toLowerCase() ?? '';
@@ -902,7 +908,10 @@ function complianceExport(files: Files, r: Req, who: Who): Reply {
   const report = files.soc2Report();
   const allEntries = files.auditEntries(1000);
   if (fmt === 'csv') {
-    const csvEsc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const csvEsc = (v: string) => {
+      const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
     const lines = [
       'seq,timestamp_utc,actor,owner,action,target,detail,hash,prev_hash',
       ...allEntries.map((e) => [String(e.seq), new Date(e.at).toISOString(), csvEsc(e.actor), csvEsc(e.owner), csvEsc(e.action), csvEsc(e.target), csvEsc(e.detail ?? ''), e.hash, e.prevHash].join(',')),
@@ -933,6 +942,7 @@ async function diffPage(files: Files, r: Req, who: Who): Promise<Reply> {
   const path = (r.url.searchParams.get('path') ?? '').normalize('NFC');
   const { node } = await files.resolve(user, path);
   if (!node || node.kind !== 'file') return page(404, 'Not found', '<h1>File not found</h1>', who);
+  files.enforceReadAccess(user, node.owner, path);
   const versions = files.versionsOf(node.id);
   const against = (r.url.searchParams.get('against') ?? '').normalize('NFC');
   const vid = (r.url.searchParams.get('v') ?? versions[0]?.id ?? '').trim();

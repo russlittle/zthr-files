@@ -1233,6 +1233,16 @@ export class Files {
     return null;
   }
 
+  async ownerPathOf(node: Node): Promise<string> {
+    const parts: string[] = [];
+    let cur: Node | undefined = node;
+    while (cur && cur.parent !== null) {
+      parts.unshift(cur.name);
+      cur = await this.tree.get(cur.parent);
+    }
+    return `/${parts.join('/')}`;
+  }
+
   enforceReadAccess(actor: string, owner: string, rawPath: string): void {
     const rule = this.compartmentFor(rawPath);
     if (!rule) return;
@@ -1325,7 +1335,8 @@ export class Files {
       if (o.tag && !tags.includes(o.tag)) return;
       let matched = !q || n.name.toLowerCase().includes(q) || fullPath.toLowerCase().includes(q) || (n.mime ?? '').toLowerCase().includes(q) || tags.some((t) => t.toLowerCase().includes(q));
       let snippet: string | undefined;
-      if (!matched && q && o.content !== false && n.kind === 'file' && n.blob && n.size > 0 && n.size <= 262_144) {
+      const blockedNoAccess = !!this.compartmentFor(fullPath)?.noAccess && !this.person(user)?.admin;
+      if (!matched && !blockedNoAccess && q && o.content !== false && n.kind === 'file' && n.blob && n.size > 0 && n.size <= 262_144) {
         const mime = n.mime ?? '';
         if (mime.startsWith('text/') || mime === 'application/json' || /\.(md|txt|json|csv|xml|log|ts|js|yaml|yml)$/i.test(n.name)) {
           try {

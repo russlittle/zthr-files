@@ -248,8 +248,9 @@ async function fileReply(files: Files, r: Req, node: Node): Promise<Reply> {
   // A public link's file may be fetched from any site, as before the security headers block set same-origin.
   const common = { 'content-type': node.mime ?? mimeOf(node.name), 'content-disposition': `attachment; filename*=UTF-8''${encodeURIComponent(node.name)}`, etag: `"${node.etag}"`, 'last-modified': httpDate(node.mtime), 'accept-ranges': 'bytes', 'cache-control': 'private, no-store', 'cross-origin-resource-policy': 'cross-origin' };
   if (range === 'unsatisfiable') return { status: 416, headers: { 'content-range': `bytes */${node.size}` } };
-  files.enforceReadAccess('public-link', node.owner, `/${node.name}`);
-  files.recordAudit('public-link', node.owner, 'share.download', node.name, range ? `range=${range.start}-${range.end}` : undefined);
+  const fullPath = await files.ownerPathOf(node);
+  files.enforceReadAccess('public-link', node.owner, fullPath);
+  files.recordAudit('public-link', node.owner, 'share.download', fullPath, range ? `range=${range.start}-${range.end}` : undefined);
   if (range) return { status: 206, headers: { ...common, 'content-range': `bytes ${range.start}-${range.end}/${node.size}`, 'content-length': String(range.end - range.start + 1) }, body: await files.objects.get(node.blob!, range) };
   return { status: 200, headers: { ...common, 'content-length': String(node.size) }, body: node.size ? await files.objects.get(node.blob!) : '' };
 }
