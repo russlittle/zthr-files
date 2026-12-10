@@ -13,6 +13,7 @@
  */
 import { mkdir, open, readFile, readdir, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { AgreementAcceptance, AuditEntry, CompartmentRule, CompliancePolicy } from '../blocks/audit/index.ts';
 import type { DeviceStore, Device, Flow } from '../blocks/devices/index.ts';
 import type { Grant, GrantStore } from '../blocks/grants/index.ts';
 import type { Node, NodeStore } from '../blocks/tree/index.ts';
@@ -96,10 +97,14 @@ export interface Doc {
   activities?: Record<string, ActivityEvent[]>;
   webhooks?: Record<string, WebhookConfig>;
   hideDownloads?: Record<string, boolean>;
+  auditEntries?: Record<string, AuditEntry>;
+  agreements?: Record<string, AgreementAcceptance>;
+  compliance?: Record<string, CompliancePolicy>;
+  compartments?: Record<string, CompartmentRule>;
 }
 
-export type Collection = 'nodes' | 'people' | 'devices' | 'grants' | 'sessions' | 'trash' | 'versions' | 'tags' | 'uploaded' | 'deviceScopes' | 'activities' | 'webhooks' | 'hideDownloads';
-const COLLECTIONS: readonly Collection[] = ['nodes', 'people', 'devices', 'grants', 'sessions', 'trash', 'versions', 'tags', 'uploaded', 'deviceScopes', 'activities', 'webhooks', 'hideDownloads'];
+export type Collection = 'nodes' | 'people' | 'devices' | 'grants' | 'sessions' | 'trash' | 'versions' | 'tags' | 'uploaded' | 'deviceScopes' | 'activities' | 'webhooks' | 'hideDownloads' | 'auditEntries' | 'agreements' | 'compliance' | 'compartments';
+const COLLECTIONS: readonly Collection[] = ['nodes', 'people', 'devices', 'grants', 'sessions', 'trash', 'versions', 'tags', 'uploaded', 'deviceScopes', 'activities', 'webhooks', 'hideDownloads', 'auditEntries', 'agreements', 'compliance', 'compartments'];
 
 /** One entry in the log: the records written (a value) or removed (null), and the counters as they now stand. */
 interface Delta {

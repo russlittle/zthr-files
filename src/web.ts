@@ -13,6 +13,7 @@ import { parseCookieHeader } from '../blocks/cors-cookies/index.ts';
 import { randomId } from '../blocks/crypto/index.ts';
 import { encodePath } from '../blocks/dav/index.ts';
 import { csrf, csrfToken, headers as security, sessionCookie } from '../blocks/secheaders/index.ts';
+import { hashAgreementText } from '../blocks/audit/index.ts';
 import { CREATE, READ } from '../blocks/grants/index.ts';
 import { Expired } from '../blocks/sessions/index.ts';
 import { NotFound } from '../blocks/tree/index.ts';
@@ -192,7 +193,7 @@ label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.25rem;color:
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:40rem){td.hide,th.hide{display:none}.hwrap,main{padding-left:1.25rem;padding-right:1.25rem}}
 </style></head><body>
-<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--hfg);font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/shares">Shares &amp; Links</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a>${who.person.admin || (who.person.groupAdmins?.length ?? 0) > 0 ? '<a href="/apps/files/groups">Groups</a>' : ''}<a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem"><button id="theme-toggle" type="button" aria-label="Toggle color theme" style="background:var(--card);color:var(--hfg);border-color:var(--line);padding:.36rem .72rem;font-size:.82rem">🌙 Dark</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:var(--hmute);font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
+<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--hfg);font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/shares">Shares &amp; Links</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a>${who.person.admin || (who.person.groupAdmins?.length ?? 0) > 0 ? '<a href="/apps/files/groups">Groups</a>' : ''}${who.person.admin ? '<a href="/apps/files/compliance">Compliance &amp; Audit</a>' : ''}<a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem"><button id="theme-toggle" type="button" aria-label="Toggle color theme" style="background:var(--card);color:var(--hfg);border-color:var(--line);padding:.36rem .72rem;font-size:.82rem">🌙 Dark</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:var(--hmute);font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
 <main>${body}</main><script src="/apps/files/files.js" defer></script></body></html>`;
 
 const emptyState = (badge: string, title: string, desc: string, svg: string, cta = '') =>
@@ -275,6 +276,10 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
   if (p === '/apps/files/files.js') return { status: 200, headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' }, body: SCRIPT };
   if (!who) return { status: 303, headers: { location: `/login?next=${encodeURIComponent(r.url.pathname + r.url.search)}` } };
   const user = who.person.id;
+
+  if (r.method === 'GET' && p !== '/apps/files/agreement' && p !== '/apps/files/help' && p !== '/apps/files/about' && !files.hasAcceptedAgreement(user)) {
+    return { status: 303, headers: { location: `/apps/files/agreement?next=${encodeURIComponent(r.url.pathname + r.url.search)}` } };
+  }
 
   if (r.method === 'POST') {
     const raw = await text(r);
@@ -432,6 +437,38 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
         }
         return groupBack('Unsupported group action.');
       }
+      if (p === '/apps/files/agreement') {
+        const next = safeNext(f['next']);
+        if (f['accept'] !== '1') return agreementPage(files, r, who, 'Please check the acknowledgment box before continuing.', next);
+        files.acceptAgreement(user);
+        return { status: 303, headers: { location: next } };
+      }
+      if (p === '/apps/files/compliance/policy') {
+        if (!who.person.admin) return page(403, 'Not allowed', '<h1>Only administrators manage compliance policy</h1>', who);
+        const auditEnabled = f['audit_enabled'] === '1';
+        const agreementRequired = f['agreement_required'] === '1';
+        const agreementVersion = (f['agreement_version'] ?? '').trim() || files.compliancePolicy().agreementVersion;
+        const agreementTitle = (f['agreement_title'] ?? '').trim() || files.compliancePolicy().agreementTitle;
+        const agreementText = (f['agreement_text'] ?? '').trim() || files.compliancePolicy().agreementText;
+        files.setCompliancePolicy(user, { auditEnabled, agreementRequired, agreementVersion, agreementTitle, agreementText });
+        return { status: 303, headers: { location: `/apps/files/compliance?note=${encodeURIComponent('Updated compliance & audit policy.')}` } };
+      }
+      if (p === '/apps/files/compliance/compartment') {
+        if (!who.person.admin) return page(403, 'Not allowed', '<h1>Only administrators manage compartments</h1>', who);
+        const op = (f['op'] ?? 'set').trim();
+        const cpath = (f['path'] ?? '').trim();
+        if (!cpath) return { status: 303, headers: { location: `/apps/files/compliance?note=${encodeURIComponent('Path is required.')}` } };
+        if (op === 'clear') {
+          files.removeCompartmentRule(user, cpath);
+          return { status: 303, headers: { location: `/apps/files/compliance?note=${encodeURIComponent(`Cleared compartment rule for ${cpath}.`)}` } };
+        }
+        files.setCompartmentRule(user, cpath, {
+          compartment: (f['compartment'] ?? '').trim() || 'Restricted',
+          noAccess: f['no_access'] === '1',
+          notifyOnAccess: f['notify_on_access'] === '1',
+        });
+        return { status: 303, headers: { location: `/apps/files/compliance?note=${encodeURIComponent(`Saved compartment rule for ${cpath}.`)}` } };
+      }
       if (p === '/apps/files/tags') {
         const raw = (f['tags'] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
         await files.setTags(user, pathField, raw);
@@ -446,6 +483,9 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
   if (p === '/apps/files/devices') return devicesPage(files, r, who);
   if (p === '/apps/files/preview' || p === '/index.php/core/preview') return previewPage(files, r, who);
   if (p === '/apps/files/groups') return groupsPage(files, r, who);
+  if (p === '/apps/files/compliance') return compliancePage(files, r, who);
+  if (p === '/apps/files/compliance/export') return complianceExport(files, r, who);
+  if (p === '/apps/files/agreement') return agreementPage(files, r, who);
   if (p === '/apps/files/activity') return activityPage(files, who);
   if (p === '/apps/files/shares') return sharesPage(files, r, who);
   if (p === '/apps/files/diff') return diffPage(files, r, who);
@@ -500,6 +540,8 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
     const path = (r.url.searchParams.get('path') ?? '').normalize('NFC');
     const { node } = await files.resolve(user, path);
     if (!node || node.kind !== 'file') throw new NotFound(path);
+    files.enforceReadAccess(user, node.owner, path);
+    files.recordAudit(user, node.owner, 'file.download', path, 'via=web');
     return { status: 200, headers: { 'content-type': 'application/octet-stream', 'content-disposition': `attachment; filename*=UTF-8''${encodeURIComponent(node.name)}`, 'content-length': String(node.size), 'cache-control': 'private, no-store' }, body: node.size ? await files.objects.get(node.blob!) : '' };
   }
 
@@ -620,6 +662,9 @@ async function previewPage(files: Files, r: Req, who: Who): Promise<Reply> {
     }
   }
   if (!node || node.kind !== 'file') return { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' }, body: 'No preview available' };
+  const previewTarget = pathParam || `/${node.name}`;
+  files.enforceReadAccess(who.person.id, node.owner, previewTarget);
+  files.recordAudit(who.person.id, node.owner, 'file.preview', previewTarget, 'via=web');
   const ext = node.name.split('.').pop()?.toLowerCase() ?? '';
   const imageTypes: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
   let bytes: Uint8Array = new Uint8Array(0);
@@ -712,6 +757,175 @@ function activityPage(files: Files, who: Who): Reply {
 ${events.length ? `<div class="table-wrap"><table><thead><tr><th scope="col" class="num">Time (UTC)</th><th scope="col">Event</th><th scope="col">Path</th><th scope="col">Actor</th></tr></thead><tbody>${rows}</tbody></table></div>` : emptyState('Preview · Audit & Deduplication', 'No recorded activity yet', 'Every upload, edit, tag, version restore, share, and File Drop is logged here along with real-time SHA-256 physical storage savings.', EMPTY_ACTIVITY_SVG, '<a class="btn" href="/apps/files">Upload First File &rarr;</a>')}`,
     who,
   );
+}
+
+function agreementPage(files: Files, r: Req, who: Who, err = '', nextOverride?: string): Reply {
+  const policy = files.compliancePolicy();
+  const next = nextOverride ?? safeNext(r.url.searchParams.get('next') ?? undefined);
+  const textHash = hashAgreementText(policy.agreementText);
+  const accepted = files.hasAcceptedAgreement(who.person.id);
+  return page(
+    err ? 400 : 200,
+    'User Agreement',
+    `<div class="auth-card" style="max-width:44rem">
+  <span class="empty-badge">Policy Acknowledgment · Version ${esc(policy.agreementVersion)}</span>
+  <h1 style="margin-top:.2rem">${esc(policy.agreementTitle)}</h1>
+  <p class="muted">Document SHA-256: <code>${esc(textHash.slice(0, 16))}…</code>${accepted ? ' · <strong>Already accepted</strong>' : ''}</p>
+  ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}
+  <div class="note" style="white-space:pre-wrap;line-height:1.6">${esc(policy.agreementText)}</div>
+  <form method="post" action="/apps/files/agreement">
+    <input type="hidden" name="requesttoken" value="${esc(who.csrf)}">
+    <input type="hidden" name="next" value="${esc(next)}">
+    <label style="display:flex;align-items:flex-start;gap:.6rem;font-size:.95rem;color:var(--fg);margin-bottom:1rem;cursor:pointer">
+      <input type="checkbox" name="accept" value="1" required style="margin-top:.25rem">
+      <span>I have read and accept <strong>${esc(policy.agreementTitle)}</strong> (v${esc(policy.agreementVersion)}). My acceptance is recorded with timestamp and document digest.</span>
+    </label>
+    <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+      <button type="submit" class="primary">Accept &amp; Continue</button>
+      <a class="btn" href="/apps/files/help">View Training &amp; Help</a>
+    </div>
+  </form>
+</div>`,
+    who,
+  );
+}
+
+async function compliancePage(files: Files, r: Req, who: Who): Promise<Reply> {
+  if (!who.person.admin) return page(403, 'Not allowed', '<h1>Only administrators view compliance &amp; audit reports</h1>', who);
+  const note = r.url.searchParams.get('note') ?? '';
+  const actorF = (r.url.searchParams.get('actor') ?? '').trim();
+  const actionF = (r.url.searchParams.get('action') ?? '').trim();
+  const targetF = (r.url.searchParams.get('target') ?? '').trim();
+  const report = files.soc2Report();
+  const { policy, verify, controls, usage, gcpCost } = report;
+  const csrf = `<input type="hidden" name="requesttoken" value="${esc(who.csrf)}">`;
+  const compRules = files.compartmentRules();
+  const compRows = compRules.map(
+    (c) => `<tr><td><code>${esc(c.path)}</code></td><td><strong>${esc(c.compartment)}</strong></td><td>${c.noAccess ? '<span style="color:#e11d48;font-weight:700">NO ACCESS</span>' : '<span class="muted">Allowed</span>'}</td><td>${c.notifyOnAccess ? '<span style="color:#10b981;font-weight:700">Alert ON</span>' : '<span class="muted">Off</span>'}</td><td><form method="post" action="/apps/files/compliance/compartment" class="inline">${csrf}<input type="hidden" name="op" value="clear"><input type="hidden" name="path" value="${esc(c.path)}"><button type="submit" class="btn-sm btn-danger">Clear</button></form></td></tr>`,
+  );
+  const entries = files.auditEntries(150, {
+    ...(actorF ? { actor: actorF } : {}),
+    ...(actionF ? { action: actionF } : {}),
+    ...(targetF ? { target: targetF } : {}),
+  });
+  const currentHash = hashAgreementText(policy.agreementText);
+  const recordsMap = new Map(files.agreementRecords().map((rec) => [rec.user, rec]));
+  const peopleRows = files.people().sort((a, b) => a.id.localeCompare(b.id)).map((p) => {
+    const rec = recordsMap.get(p.id);
+    const ok = !!rec && rec.version === policy.agreementVersion && rec.textHash === currentHash;
+    return `<tr><td><strong>${esc(p.id)}</strong> <span class="muted">(${esc(p.display)})</span></td><td>${ok ? '<span style="color:#10b981;font-weight:700">Accepted</span>' : '<span class="muted">Pending</span>'}</td><td>${rec ? esc(rec.version) : '—'}</td><td><code>${rec ? esc(rec.textHash.slice(0, 12)) + '…' : '—'}</code></td><td class="num">${rec ? when(Math.floor(rec.acceptedAt / 1000)) : '—'}</td></tr>`;
+  });
+  const controlRows = controls.map(
+    (c) => `<tr><td><strong>${esc(c.criterion)}</strong></td><td>${esc(c.title)}</td><td>${c.status === 'pass' ? '<span style="color:#10b981;font-weight:700">PASS</span>' : '<span style="color:#f59e0b;font-weight:700">REVIEW</span>'}</td><td>${esc(c.detail)}</td></tr>`,
+  );
+  const auditRows = entries.map(
+    (e) => `<tr><td class="num">#${e.seq}</td><td class="num">${when(Math.floor(e.at / 1000))}</td><td><strong>${esc(e.actor)}</strong></td><td><code>${esc(e.action)}</code></td><td><code>${esc(e.target)}</code></td><td>${esc(e.detail ?? '')}</td><td><code title="${esc(e.hash)}">${esc(e.hash.slice(0, 12))}…</code></td><td><code title="${esc(e.prevHash)}">${esc(e.prevHash.slice(0, 12))}…</code></td></tr>`,
+  );
+  return page(
+    200,
+    'Compliance & Audit',
+    `<h1>Compliance, SOC 2 Reporting &amp; Audit Trail</h1>
+<nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Compliance &amp; Audit</li></ol></nav>
+${note ? `<div class="note" role="status">${esc(note)}</div>` : ''}
+<div class="stat-grid">
+  <div class="stat-card"><strong>${verify.ok ? 'Verified' : 'Broken'}</strong><span>Audit Chain Integrity (${verify.count} entries)</span></div>
+  <div class="stat-card"><strong><code>${esc(verify.headHash.slice(0, 12))}…</code></strong><span>Ledger Head SHA-256</span></div>
+  <div class="stat-card"><strong>${usage.acceptedUsers} / ${usage.totalUsers}</strong><span>User Agreement Accepted (v${esc(policy.agreementVersion)})</span></div>
+  <div class="stat-card"><strong>${size(usage.physicalBytes)} / ${size(usage.logicalBytes)}</strong><span>Physical vs. Logical (${usage.totalNodes} nodes)</span></div>
+  <div class="stat-card"><strong>$${gcpCost.totalMonthlyUsd.toFixed(4)}/mo</strong><span>Live GCP Est. (GCS $${gcpCost.gcsMonthlyUsd.toFixed(4)} + Cloud Run $${gcpCost.cloudRunMonthlyUsd.toFixed(2)})</span></div>
+</div>
+
+<h2>Secure Compartments, No-Access Locks &amp; Access Alerts</h2>
+<form method="post" action="/apps/files/compliance/compartment" class="bar">
+  ${csrf}
+  <input type="hidden" name="op" value="set">
+  <div><label for="cmp-path">Folder or file path</label><input id="cmp-path" name="path" type="text" required placeholder="/Program-Alpha"></div>
+  <div><label for="cmp-name">Compartment label</label><input id="cmp-name" name="compartment" type="text" placeholder="ITAR-Restricted"></div>
+  <label style="display:inline-flex;align-items:center;gap:.4rem;color:var(--fg)"><input type="checkbox" name="no_access" value="1"> Mark No Access (block non-admin reads)</label>
+  <label style="display:inline-flex;align-items:center;gap:.4rem;color:var(--fg)"><input type="checkbox" name="notify_on_access" value="1"> Notify on access</label>
+  <button type="submit">Save Compartment Rule</button>
+</form>
+${compRows.length ? `<div class="table-wrap" style="margin-bottom:1.5rem"><table><thead><tr><th scope="col">Path</th><th scope="col">Compartment</th><th scope="col">Access Lock</th><th scope="col">Notifications</th><th scope="col">Clear</th></tr></thead><tbody>${compRows.join('')}</tbody></table></div>` : '<p class="muted" style="margin-bottom:1.5rem">No compartment locks or access-alert rules configured yet.</p>'}
+
+<h2>Policy Toggles &amp; User Agreement Controls</h2>
+<form method="post" action="/apps/files/compliance/policy" class="note" style="display:flex;flex-direction:column;gap:.85rem">
+  ${csrf}
+  <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+    <label style="display:inline-flex;align-items:center;gap:.45rem;color:var(--fg);cursor:pointer"><input type="checkbox" name="audit_enabled" value="1"${policy.auditEnabled ? ' checked' : ''}> Enable write-only hash-chained append-only audit ledger</label>
+    <label style="display:inline-flex;align-items:center;gap:.45rem;color:var(--fg);cursor:pointer"><input type="checkbox" name="agreement_required" value="1"${policy.agreementRequired ? ' checked' : ''}> Require User Agreement acknowledgment on sign-in</label>
+  </div>
+  <div class="bar" style="margin:0">
+    <div><label for="agr-ver">Agreement version</label><input id="agr-ver" name="agreement_version" type="text" value="${esc(policy.agreementVersion)}" style="width:8rem"></div>
+    <div style="flex:1;min-width:200px"><label for="agr-title">Agreement title</label><input id="agr-title" name="agreement_title" type="text" value="${esc(policy.agreementTitle)}" style="width:100%"></div>
+  </div>
+  <div><label for="agr-text">Agreement text (changing version or text prompts users to re-accept)</label><textarea id="agr-text" name="agreement_text" rows="3" style="width:100%;font:inherit;padding:.55rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit">${esc(policy.agreementText)}</textarea></div>
+  <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+    <button type="submit" class="primary">Save Compliance Settings</button>
+    <a class="btn" href="/apps/files/compliance/export?format=json">Export Auditor Report (JSON)</a>
+    <a class="btn" href="/apps/files/compliance/export?format=csv">Export Audit Ledger (CSV)</a>
+    <a class="btn btn-ghost" href="/apps/files/agreement">Preview Agreement Screen</a>
+  </div>
+</form>
+
+<h2>SOC 2 Trust Services Posture</h2>
+<div class="table-wrap" style="margin-bottom:1.5rem">
+  <table>
+    <thead><tr><th scope="col">Criterion</th><th scope="col">Control</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead>
+    <tbody>${controlRows.join('')}</tbody>
+  </table>
+</div>
+
+<h2>User Agreement Acceptance Register</h2>
+<div class="table-wrap" style="margin-bottom:1.5rem">
+  <table>
+    <thead><tr><th scope="col">User</th><th scope="col">Status</th><th scope="col">Version</th><th scope="col">Text SHA-256</th><th scope="col" class="num">Accepted (UTC)</th></tr></thead>
+    <tbody>${peopleRows.join('')}</tbody>
+  </table>
+</div>
+
+<h2>Write-Only Hash-Chained Audit Ledger</h2>
+<form method="get" action="/apps/files/compliance" class="bar">
+  <div><label for="aud-actor">Actor</label><input id="aud-actor" name="actor" type="text" value="${esc(actorF)}" placeholder="e.g. ana, public-link"></div>
+  <div><label for="aud-action">Action</label><input id="aud-action" name="action" type="text" value="${esc(actionF)}" placeholder="e.g. file.download"></div>
+  <div><label for="aud-target">Target path</label><input id="aud-target" name="target" type="text" value="${esc(targetF)}" placeholder="e.g. /Quarterly.pdf"></div>
+  <button type="submit">Filter</button>
+  ${actorF || actionF || targetF ? '<a class="btn btn-ghost" href="/apps/files/compliance">Clear</a>' : ''}
+</form>
+${auditRows.length ? `<div class="table-wrap"><table><thead><tr><th scope="col" class="num">Seq</th><th scope="col" class="num">Time (UTC)</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col">Detail</th><th scope="col">Entry Hash</th><th scope="col">Prev Hash</th></tr></thead><tbody>${auditRows.join('')}</tbody></table></div>` : '<p class="muted">No matching audit entries recorded yet.</p>'}`,
+    who,
+  );
+}
+
+function complianceExport(files: Files, r: Req, who: Who): Reply {
+  if (!who.person.admin) return page(403, 'Not allowed', '<h1>Only administrators export compliance reports</h1>', who);
+  const fmt = (r.url.searchParams.get('format') ?? 'json').toLowerCase();
+  const report = files.soc2Report();
+  const allEntries = files.auditEntries(1000);
+  if (fmt === 'csv') {
+    const csvEsc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const lines = [
+      'seq,timestamp_utc,actor,owner,action,target,detail,hash,prev_hash',
+      ...allEntries.map((e) => [String(e.seq), new Date(e.at).toISOString(), csvEsc(e.actor), csvEsc(e.owner), csvEsc(e.action), csvEsc(e.target), csvEsc(e.detail ?? ''), e.hash, e.prevHash].join(',')),
+    ];
+    return {
+      status: 200,
+      headers: {
+        'content-type': 'text/csv; charset=utf-8',
+        'content-disposition': 'attachment; filename="zthr-files-audit-ledger.csv"',
+        'cache-control': 'private, no-store',
+      },
+      body: lines.join('\n') + '\n',
+    };
+  }
+  return {
+    status: 200,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'content-disposition': 'attachment; filename="zthr-files-soc2-report.json"',
+      'cache-control': 'private, no-store',
+    },
+    body: JSON.stringify({ generatedAt: new Date(files.now()).toISOString(), ...report, agreements: files.agreementRecords(), auditLedger: allEntries }, null, 2),
+  };
 }
 
 async function diffPage(files: Files, r: Req, who: Who): Promise<Reply> {

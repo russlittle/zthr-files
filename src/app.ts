@@ -6,6 +6,23 @@
  * quota, the trash, and versions.
  */
 import { createHash, createHmac, randomBytes } from 'node:crypto';
+import {
+  DEFAULT_AGREEMENT_TEXT,
+  DEFAULT_AGREEMENT_TITLE,
+  appendAuditEntry,
+  estimateGcpCost,
+  evaluateSoc2Controls,
+  hashAgreementText,
+  sortedAuditEntries,
+  verifyAuditChain,
+  type AgreementAcceptance,
+  type AuditEntry,
+  type AuditVerifyResult,
+  type CompartmentRule,
+  type ComplianceControl,
+  type CompliancePolicy,
+  type GcpCostEstimate,
+} from '../blocks/audit/index.ts';
 import { Devices, NotSignedIn } from '../blocks/devices/index.ts';
 import { ALL, CREATE, DELETE, FILE_MAX, Grants, READ, SHARE, UPDATE, checkPassword, reaches, type Grant } from '../blocks/grants/index.ts';
 import { Leases, memoryLeases } from '../blocks/leases/index.ts';
@@ -79,6 +96,12 @@ export interface Options {
   readonly webhookSecret?: string;
   /** Optional public demo credentials shown on /login when FILES_DEMO=1. */
   readonly demoLogin?: { readonly user: string; readonly password: string };
+  /** Enable write-only hash-chained append-only audit ledger (default true; toggleable by admin). */
+  readonly auditEnabled?: boolean;
+  /** Require users to accept the User Agreement before workspace access (default false; toggleable by admin). */
+  readonly agreementRequired?: boolean;
+  readonly agreementTitle?: string;
+  readonly agreementText?: string;
 }
 
 /**
@@ -1059,7 +1082,219 @@ export class Files {
     const list = (acts[owner] ??= []);
     list.unshift(ev);
     if (list.length > 500) list.length = 500;
+    this.recordAudit(actor, owner, type, path, detail);
     return ev;
+  }
+
+  compliancePolicy(): CompliancePolicy {
+    const saved = this.state.doc.compliance?.['policy'];
+    if (saved) return saved;
+    return {
+      auditEnabled: this.o.auditEnabled ?? true,
+      agreementRequired: this.o.agreementRequired ?? false,
+      agreementVersion: '1.0',
+      agreementTitle: this.o.agreementTitle ?? DEFAULT_AGREEMENT_TITLE,
+      agreementText: this.o.agreementText ?? DEFAULT_AGREEMENT_TEXT,
+      updatedAt: 0,
+      updatedBy: 'system',
+    };
+  }
+
+  setCompliancePolicy(
+    actor: string,
+    patch: Partial<Pick<CompliancePolicy, 'auditEnabled' | 'agreementRequired' | 'agreementVersion' | 'agreementTitle' | 'agreementText'>>,
+  ): CompliancePolicy {
+    const prev = this.compliancePolicy();
+    const next: CompliancePolicy = {
+      ...prev,
+      ...patch,
+      updatedAt: this.now(),
+      updatedBy: actor,
+    };
+    (this.state.doc.compliance ??= {})['policy'] = next;
+    this.state.mark('compliance', 'policy');
+    // Always record policy changes if audit was on or is being turned on
+    if (prev.auditEnabled || next.auditEnabled) {
+      const entries = (this.state.doc.auditEntries ??= {});
+      const e = appendAuditEntry(entries, {
+        at: this.now(),
+        actor,
+        owner: actor,
+        action: 'policy.update',
+        target: 'compliance/policy',
+        detail: `audit=${next.auditEnabled} agreement=${next.agreementRequired} v=${next.agreementVersion}`,
+      });
+      this.state.mark('auditEntries', String(e.seq));
+    }
+    return next;
+  }
+
+  recordAudit(actor: string, owner: string, action: string, target: string, detail?: string): AuditEntry | null {
+    if (!this.compliancePolicy().auditEnabled) return null;
+    const entries = (this.state.doc.auditEntries ??= {});
+    const e = appendAuditEntry(entries, {
+      at: this.now(),
+      actor,
+      owner,
+      action,
+      target,
+      ...(detail !== undefined ? { detail } : {}),
+    });
+    this.state.mark('auditEntries', String(e.seq));
+    return e;
+  }
+
+  auditEntries(limit = 200, filter?: { readonly actor?: string; readonly action?: string; readonly target?: string }): readonly AuditEntry[] {
+    let list = [...sortedAuditEntries(this.state.doc.auditEntries)].reverse();
+    if (filter?.actor) {
+      const a = filter.actor.toLowerCase();
+      list = list.filter((e) => e.actor.toLowerCase().includes(a) || e.owner.toLowerCase().includes(a));
+    }
+    if (filter?.action) list = list.filter((e) => e.action === filter.action);
+    if (filter?.target) {
+      const t = filter.target.toLowerCase();
+      list = list.filter((e) => e.target.toLowerCase().includes(t));
+    }
+    return list.slice(0, Math.max(1, Math.min(1000, limit)));
+  }
+
+  verifyAudit(): AuditVerifyResult {
+    return verifyAuditChain(this.state.doc.auditEntries);
+  }
+
+  hasAcceptedAgreement(user: string): boolean {
+    const policy = this.compliancePolicy();
+    if (!policy.agreementRequired) return true;
+    const rec = this.state.doc.agreements?.[user];
+    if (!rec) return false;
+    return rec.version === policy.agreementVersion && rec.textHash === hashAgreementText(policy.agreementText);
+  }
+
+  acceptAgreement(user: string): AgreementAcceptance {
+    const policy = this.compliancePolicy();
+    const textHash = hashAgreementText(policy.agreementText);
+    const rec: AgreementAcceptance = { user, version: policy.agreementVersion, textHash, acceptedAt: this.now() };
+    (this.state.doc.agreements ??= {})[user] = rec;
+    this.state.mark('agreements', user);
+    this.recordAudit(user, user, 'agreement.accept', `agreement:${policy.agreementVersion}`, `sha256=${textHash.slice(0, 12)}`);
+    return rec;
+  }
+
+  agreementRecords(): readonly AgreementAcceptance[] {
+    return Object.values(this.state.doc.agreements ?? {}).sort((a, b) => b.acceptedAt - a.acceptedAt);
+  }
+
+  setCompartmentRule(
+    actor: string,
+    rawPath: string,
+    opts: { readonly compartment: string; readonly noAccess: boolean; readonly notifyOnAccess: boolean },
+  ): CompartmentRule {
+    const norm = `/${rawPath.normalize('NFC').split('/').filter(Boolean).join('/')}`;
+    const rule: CompartmentRule = {
+      path: norm,
+      compartment: opts.compartment.trim() || 'Restricted',
+      noAccess: opts.noAccess,
+      notifyOnAccess: opts.notifyOnAccess,
+      updatedAt: this.now(),
+      updatedBy: actor,
+    };
+    (this.state.doc.compartments ??= {})[norm] = rule;
+    this.state.mark('compartments', norm);
+    this.recordAudit(
+      actor,
+      actor,
+      'policy.compartment',
+      norm,
+      `compartment=${rule.compartment} noAccess=${rule.noAccess} notify=${rule.notifyOnAccess}`,
+    );
+    return rule;
+  }
+
+  removeCompartmentRule(actor: string, rawPath: string): void {
+    const norm = `/${rawPath.normalize('NFC').split('/').filter(Boolean).join('/')}`;
+    if (!this.state.doc.compartments?.[norm]) return;
+    delete this.state.doc.compartments[norm];
+    this.state.mark('compartments', norm);
+    this.recordAudit(actor, actor, 'policy.compartment.clear', norm);
+  }
+
+  compartmentRules(): readonly CompartmentRule[] {
+    return Object.values(this.state.doc.compartments ?? {}).sort((a, b) => a.path.localeCompare(b.path));
+  }
+
+  compartmentFor(rawPath: string): CompartmentRule | null {
+    const map = this.state.doc.compartments;
+    if (!map) return null;
+    const parts = rawPath.normalize('NFC').split('/').filter(Boolean);
+    for (let i = parts.length; i >= 0; i--) {
+      const candidate = i === 0 ? '/' : `/${parts.slice(0, i).join('/')}`;
+      if (map[candidate]) return map[candidate]!;
+    }
+    return null;
+  }
+
+  enforceReadAccess(actor: string, owner: string, rawPath: string): void {
+    const rule = this.compartmentFor(rawPath);
+    if (!rule) return;
+    if (rule.notifyOnAccess) {
+      this.recordAudit(actor, owner, 'compartment.access', rawPath, `compartment=${rule.compartment}`);
+      void this.emitWebhook('compartment.access', { actor, owner, path: rawPath, compartment: rule.compartment, noAccess: rule.noAccess });
+    }
+    const isAdmin = actor !== 'public-link' && !!this.person(actor)?.admin;
+    if (rule.noAccess && !isAdmin) {
+      this.recordAudit(actor, owner, 'access.denied', rawPath, `noAccess compartment=${rule.compartment}`);
+      throw new Denied('Access blocked: this path is marked No Access by administrator policy.', 403);
+    }
+  }
+
+  soc2Report(): {
+    readonly policy: CompliancePolicy;
+    readonly verify: AuditVerifyResult;
+    readonly controls: readonly ComplianceControl[];
+    readonly usage: { readonly totalUsers: number; readonly acceptedUsers: number; readonly totalNodes: number; readonly logicalBytes: number; readonly physicalBytes: number };
+    readonly gcpCost: GcpCostEstimate;
+    readonly recentAudit: readonly AuditEntry[];
+  } {
+    const policy = this.compliancePolicy();
+    const verify = this.verifyAudit();
+    const people = this.people();
+    const acceptedUsers = people.filter((p) => {
+      const rec = this.state.doc.agreements?.[p.id];
+      return rec && rec.version === policy.agreementVersion && rec.textHash === hashAgreementText(policy.agreementText);
+    }).length;
+    const controls = evaluateSoc2Controls({
+      auditEnabled: policy.auditEnabled,
+      verify,
+      agreementRequired: policy.agreementRequired,
+      agreementAcceptedCount: acceptedUsers,
+      totalUsers: people.length,
+      enforceLinkPassword: this.enforceLinkPassword,
+      maxLinkExpiryDays: this.maxLinkExpiryDays,
+    });
+    let logicalBytes = 0;
+    const blobs = new Set<string>();
+    let totalNodes = 0;
+    for (const n of Object.values(this.state.doc.nodes)) {
+      totalNodes++;
+      if (n.kind === 'file') {
+        logicalBytes += n.size;
+        if (n.blob) blobs.add(n.blob);
+      }
+    }
+    const blobSizes = new Map<string, number>();
+    for (const n of Object.values(this.state.doc.nodes)) {
+      if (n.kind === 'file' && n.blob && !blobSizes.has(n.blob)) blobSizes.set(n.blob, n.size);
+    }
+    let physicalBytes = 0;
+    for (const s of blobSizes.values()) physicalBytes += s;
+    return {
+      policy,
+      verify,
+      controls,
+      usage: { totalUsers: people.length, acceptedUsers, totalNodes, logicalBytes, physicalBytes },
+      gcpCost: estimateGcpCost(logicalBytes, physicalBytes, verify.count),
+      recentAudit: this.auditEntries(100),
+    };
   }
 
   activitiesOf(user: string, limit = 50, typeFilter?: string): readonly ActivityEvent[] {

@@ -308,6 +308,10 @@ async function filesArea(files: Files, r: Req, path: string, user: string, base:
       const ocSum = node.checksums?.find((c) => c.startsWith('SHA256:')) ?? node.checksums?.[0];
       const common = { etag: `"${node.etag}"`, 'oc-etag': `"${node.etag}"`, 'last-modified': httpDate(node.mtime), 'accept-ranges': 'bytes', 'content-type': node.mime ?? mimeOf(node.name), 'content-disposition': `attachment; filename*=UTF-8''${encodeURIComponent(node.name)}`, ...(ocSum ? { 'oc-checksum': ocSum } : {}) };
       if (range === 'unsatisfiable') return { status: 416, headers: { 'content-range': `bytes */${node.size}` } };
+      if (r.method === 'GET') {
+        files.enforceReadAccess(user, node.owner, path);
+        files.recordAudit(user, node.owner, 'file.download', path, 'via=webdav');
+      }
       if (range) return { status: 206, headers: { ...common, 'content-range': `bytes ${range.start}-${range.end}/${node.size}`, 'content-length': String(range.end - range.start + 1) }, body: r.method === 'HEAD' ? '' : await files.objects.get(node.blob!, range) };
       return { status: 200, headers: { ...common, 'content-length': String(node.size) }, body: r.method === 'HEAD' || node.size === 0 ? '' : await files.objects.get(node.blob!) };
     }

@@ -51,8 +51,11 @@ async function main() {
   const webhookSecret = env['FILES_WEBHOOK_SECRET']?.trim() || undefined;
   const demoOn = env['FILES_DEMO'] ? ['1', 'true', 'yes'].includes(env['FILES_DEMO'].toLowerCase()) : false;
   const demoLogin = demoOn ? { user: env['FILES_DEMO_USER']?.trim() || 'demo', password: env['FILES_DEMO_PASSWORD']?.trim() || 'ZthrDemoPass123!' } : undefined;
+  const auditEnabled = env['FILES_AUDIT_LOG'] ? !['0', 'false', 'no'].includes(env['FILES_AUDIT_LOG'].toLowerCase()) : true;
+  const agreementRequired = env['FILES_REQUIRE_AGREEMENT'] ? ['1', 'true', 'yes'].includes(env['FILES_REQUIRE_AGREEMENT'].toLowerCase()) : false;
+  const agreementText = env['FILES_AGREEMENT_TEXT']?.trim() || undefined;
   const corsOrigins = env['FILES_CORS_ORIGINS'] ? env['FILES_CORS_ORIGINS'].split(',').map((s) => s.trim()).filter(Boolean) : [];
-  const files = new Files(state, objects, { defaultQuota: env['FILES_QUOTA'] ? quotaBytes(env['FILES_QUOTA']) : null, zipDownloads, enforceLinkPassword, maxLinkExpiryDays, ...(webhookUrl ? { webhookUrl } : {}), ...(webhookSecret ? { webhookSecret } : {}), ...(demoLogin ? { demoLogin } : {}), ...(maxChunk ? { maxChunk } : {}) });
+  const files = new Files(state, objects, { defaultQuota: env['FILES_QUOTA'] ? quotaBytes(env['FILES_QUOTA']) : null, zipDownloads, enforceLinkPassword, maxLinkExpiryDays, auditEnabled, agreementRequired, ...(agreementText ? { agreementText } : {}), ...(webhookUrl ? { webhookUrl } : {}), ...(webhookSecret ? { webhookSecret } : {}), ...(demoLogin ? { demoLogin } : {}), ...(maxChunk ? { maxChunk } : {}) });
   if (!files.people().length) {
     const id = env['FILES_ADMIN'];
     const pw = env['FILES_ADMIN_PASSWORD'];
