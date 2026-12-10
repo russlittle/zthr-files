@@ -15,6 +15,7 @@ const files = {
   '/training.html': { body: readFileSync(new URL('./training.html', import.meta.url)), type: 'text/html; charset=utf-8' },
   '/styles.css': { body: readFileSync(new URL('./styles.css', import.meta.url)), type: 'text/css; charset=utf-8' },
   '/app.js': { body: readFileSync(new URL('./app.js', import.meta.url)), type: 'text/javascript; charset=utf-8' },
+  '/favicon.svg': { body: readFileSync(new URL('./favicon.svg', import.meta.url)), type: 'image/svg+xml; charset=utf-8' },
 };
 
 const startedAt = new Date().toISOString();

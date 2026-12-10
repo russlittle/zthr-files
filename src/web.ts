@@ -154,7 +154,7 @@ export function cookieAuth(files: Files, r: Req, origin: string): boolean {
 }
 
 const shell = (title: string, body: string, who?: { person: Person; csrf: string }) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ZTHR Files</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/core/img/logo/logo.svg" type="image/svg+xml"><title>${esc(title)} · ZTHR Files</title>
 <style>
 :root{color-scheme:light dark;--fg:#0f172a;--bg:#f4f7fb;--card:#fff;--line:#dbe3ee;--accent:#4f46e5;--accent2:#06b6d4;--muted:#475569;--hover:#eef2ff;--hbg:rgba(255,255,255,.94);--hfg:#0f172a;--hmute:#475569}
 :root[data-theme="dark"]{--fg:#f8fafc;--bg:#090d1a;--card:#11192e;--line:rgba(148,163,184,.2);--accent:#6366f1;--accent2:#06b6d4;--muted:#94a3b8;--hover:#1e293b;--hbg:rgba(9,13,26,.95);--hfg:#f8fafc;--hmute:#cbd5e1}
@@ -248,7 +248,7 @@ const dirOf = (r: Req) => {
 export async function web(files: Files, r: Req, origin: string): Promise<Reply> {
   const p = r.path;
   if (p === '/core/img/logo/logo.svg' && r.method === 'GET') {
-    return { status: 200, headers: { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }, body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f5f8b"/><text x="32" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="26" fill="#fff">ZF</text></svg>' };
+    return { status: 200, headers: { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }, body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="zfg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfg)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".95"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg>' };
   }
   if (p === '/apps/theming/img/background/zthr-bg.svg' && r.method === 'GET') {
     return { status: 200, headers: { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }, body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f2f46"/><stop offset="100%" stop-color="#1f5f8b"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/></svg>' };
