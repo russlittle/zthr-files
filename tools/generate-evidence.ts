@@ -45,6 +45,7 @@ for (const file of testFiles) {
   const cases: TestCase[] = [];
   for (const line of out.split(/\r?\n/)) {
     const clean = line.replace(/\x1b\[[0-9;]*m/g, '').trim();
+    if (/^✖\s+failing tests:/.test(clean)) break;
     const mPass = /^✔\s+(.+?)\s+\(([\d.]+)ms\)$/.exec(clean);
     const mFail = /^✖\s+(.+?)\s+\(([\d.]+)ms\)$/.exec(clean);
     if (mPass) cases.push({ name: mPass[1]!, ok: true, durationMs: Number(mPass[2]) });

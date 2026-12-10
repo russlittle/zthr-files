@@ -155,6 +155,8 @@ async function syncDir(dir: string): Promise<void> {
   const fh = await open(dir, 'r');
   try {
     await fh.sync();
+  } catch (e) {
+    if (!(process.platform === 'win32' && (e as { code?: string })?.code === 'EPERM')) throw e;
   } finally {
     await fh.close();
   }
