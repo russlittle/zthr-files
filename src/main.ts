@@ -64,6 +64,22 @@ async function main() {
     await state.flush();
     log({ severity: 'NOTICE', message: `created the first admin, ${id}` });
   }
+  const extraAdmins = (env['FILES_EXTRA_ADMINS'] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  for (const adminId of extraAdmins) {
+    const existing = files.person(adminId);
+    if (!existing) {
+      const pw = env['FILES_ADMIN_PASSWORD'];
+      if (pw) {
+        await files.addPerson(adminId, pw, { admin: true });
+        await state.flush();
+        log({ severity: 'NOTICE', message: `provisioned admin ${adminId}` });
+      }
+    } else if (!existing.admin) {
+      files.updatePerson(adminId, { admin: true });
+      await state.flush();
+      log({ severity: 'NOTICE', message: `promoted ${adminId} to admin` });
+    }
+  }
   if (demoLogin && !files.person(demoLogin.user)) {
     await files.addPerson(demoLogin.user, demoLogin.password, { display: 'Demo User', admin: true, quota: 100 * 1024 * 1024 });
     const putTxt = async (path: string, body: string) => {
