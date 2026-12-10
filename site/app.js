@@ -151,7 +151,7 @@ if (docsFilter) {
   applyDocsFilter();
 }
 
-// Glass Panel of Trust filter pills
+// Glass Panel of Trust filter pills + live GitHub Actions CI run evidence
 const trustPills = document.querySelectorAll('[data-trust-filter]');
 const trustRows = document.querySelectorAll('[data-trust-cat]');
 if (trustPills.length && trustRows.length) {
@@ -165,4 +165,28 @@ if (trustPills.length && trustRows.length) {
       });
     });
   });
+}
+
+const ciMeta = document.getElementById('live-ci-meta');
+const ciLink = document.getElementById('live-ci-link');
+const ciTitle = document.getElementById('live-ci-title');
+if (ciMeta && ciLink && ciTitle) {
+  fetch('https://api.github.com/repos/russlittle/zthr-files/actions/workflows/ci.yml/runs?branch=main&per_page=1')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      const run = data?.workflow_runs?.[0];
+      if (!run) {
+        ciMeta.textContent = 'View live workflow runs directly on GitHub Actions.';
+        return;
+      }
+      const sha = (run.head_sha || '').slice(0, 7);
+      const status = run.conclusion || run.status || 'running';
+      const when = run.updated_at ? new Date(run.updated_at).toLocaleString() : '';
+      ciTitle.textContent = `Latest CI Run #${run.run_number} (${status.toUpperCase()}) · commit ${sha}`;
+      ciMeta.textContent = `${run.display_title || 'CI'} · Updated ${when}`;
+      if (run.html_url) ciLink.href = run.html_url;
+    })
+    .catch(() => {
+      ciMeta.textContent = 'View live workflow runs directly on GitHub Actions.';
+    });
 }

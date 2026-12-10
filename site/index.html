@@ -218,34 +218,42 @@
 
   <section id="trust-panel" class="wrap">
     <div class="eyebrow">Glass Panel of Trust</div>
-    <h2>Don’t take our word for it — inspect every test, walk, and benchmark</h2>
-    <p class="sub">Every security control, compatibility claim, and performance number on this page is backed by runnable verification suites in GitHub CI on every push.</p>
+    <h2>Inspectable evidence — tests, walks, benchmarks &amp; live CI</h2>
+    <p class="sub">Every claim links to the exact test file, benchmark script, measured output, and latest GitHub Actions run on <code>main</code>.</p>
+
+    <div id="live-ci-banner" class="card" style="margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-left:4px solid var(--emerald)">
+      <div>
+        <strong id="live-ci-title">Latest GitHub Actions CI Run (main)</strong>
+        <p id="live-ci-meta" class="muted" style="margin:.2rem 0 0;font-size:.9rem">Loading latest verified run from GitHub Actions…</p>
+      </div>
+      <a id="live-ci-link" class="btn" href="https://github.com/russlittle/zthr-files/actions" target="_blank" rel="noopener">Inspect CI Logs →</a>
+    </div>
 
     <div class="grid" style="margin-bottom:1.5rem">
       <div class="card">
         <span class="tag">Automated Suite</span>
         <h3>109+ Automated Tests</h3>
-        <p>Covers WebDAV, OCS v1/v2, scrypt auth, CSRF/Origin checks, reshare monotonicity, WAL crash recovery, and compliance.</p>
+        <p>Covers WebDAV, OCS v1/v2, scrypt auth, CSRF/Origin checks, reshare monotonicity, WAL crash recovery, and compliance. <a href="https://github.com/russlittle/zthr-files/tree/main/test" target="_blank" rel="noopener">Browse <code>test/</code> →</a></p>
       </div>
       <div class="card">
         <span class="tag">Parity Oracle</span>
         <h3>Nextcloud 32.0.15 Side-by-Side</h3>
-        <p>Replays identical sync and sharing sequences against a live Nextcloud container to verify protocol behavior.</p>
+        <p>Replays identical sync &amp; sharing sequences against a live Nextcloud container. <a href="https://github.com/russlittle/zthr-files/blob/main/tools/oracle.ts" target="_blank" rel="noopener">View <code>tools/oracle.ts</code> →</a></p>
       </div>
       <div class="card">
         <span class="tag">Scale Benchmark</span>
         <h3>25,000-File Load Test</h3>
-        <p>Verified at 1,779 small files/sec (7.3 ms p95 upload) and 0.7 ms root ETag sync checks.</p>
+        <p>Measured <strong>1,779 files/sec</strong> (<strong>7.3 ms p95</strong> upload) and <strong>0.7 ms</strong> root ETag sync checks. <a href="https://github.com/russlittle/zthr-files/blob/main/tools/load.ts" target="_blank" rel="noopener">View <code>tools/load.ts</code> →</a></p>
       </div>
       <div class="card">
         <span class="tag">Adversarial QA</span>
         <h3>Intent Walks &amp; Security Audits</h3>
-        <p>End-to-end role walks plus adversarial bypass tests across ZIP, Diff, Preview, WebDAV MOVE, Search, and CSV exports.</p>
+        <p>Verified <code>403</code> blocks on No-Access ZIP, Diff, Preview, WebDAV MOVE, Search snippets, POST agreement bypass, and CSV formula neutralization. <a href="https://github.com/russlittle/zthr-files/blob/main/test/compliance.test.ts" target="_blank" rel="noopener">View assertions →</a></p>
       </div>
     </div>
 
     <div class="filter-bar" role="group" aria-label="Filter verification evidence">
-      <button class="pill active" type="button" data-trust-filter="all">All Verification</button>
+      <button class="pill active" type="button" data-trust-filter="all">All Evidence</button>
       <button class="pill" type="button" data-trust-filter="tests">Automated Tests</button>
       <button class="pill" type="button" data-trust-filter="walks">Intent Walks</button>
       <button class="pill" type="button" data-trust-filter="security">Security &amp; Compliance</button>
@@ -255,49 +263,42 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Verification</th><th>What It Proves in Plain English</th><th>How to Run / Inspect</th><th>Status</th></tr>
+          <tr><th>Verification Area</th><th>Concrete Assertions &amp; Measured Output</th><th>Source File (GitHub)</th></tr>
         </thead>
         <tbody>
           <tr data-trust-cat="security">
             <td><strong>Tamper-Evident Audit Ledger &amp; Compartments</strong></td>
-            <td>Every upload, download, preview, and access denial is SHA-256 hash-chained; <code>No Access</code> compartments block Web, ZIP, Diff, Preview, WebDAV MOVE, Search, and public links.</td>
-            <td><code>test/compliance.test.ts</code></td>
-            <td class="pass">✓ Verified in CI</td>
+            <td>Asserts <code>verifyAuditChain()</code> catches modified entry at <code>seq=1</code>; verifies <code>403</code> on <code>/apps/files/zip</code>, <code>/apps/files/diff</code>, <code>/apps/files/preview?fileId=</code>, WebDAV <code>MOVE</code>, and <code>/s/&lt;token&gt;/download</code> under a <code>No Access</code> compartment; confirms search omits content snippets.</td>
+            <td><a href="https://github.com/russlittle/zthr-files/blob/main/test/compliance.test.ts" target="_blank" rel="noopener"><code>test/compliance.test.ts</code></a></td>
           </tr>
           <tr data-trust-cat="security">
-            <td><strong>User Agreement &amp; CSRF / Origin Pinning</strong></td>
-            <td>Users cannot browse or <code>POST</code> until accepting the active agreement version; state changes require matching Origin and per-session CSRF token.</td>
-            <td><code>test/web.test.ts</code> · <code>test/compliance.test.ts</code></td>
-            <td class="pass">✓ Verified in CI</td>
+            <td><strong>User Agreement Gate, CSRF &amp; CSV Safety</strong></td>
+            <td>Verifies <code>303</code> redirect to <code>/apps/files/agreement</code> on GET and <code>403</code> on unaccepted <code>POST /apps/files/mkdir</code>; verifies Origin + <code>requesttoken</code> on all writes and <code>'=CMD</code> prefixing in CSV export.</td>
+            <td><a href="https://github.com/russlittle/zthr-files/blob/main/test/web.test.ts" target="_blank" rel="noopener"><code>test/web.test.ts</code></a> · <a href="https://github.com/russlittle/zthr-files/blob/main/test/compliance.test.ts" target="_blank" rel="noopener"><code>compliance.test.ts</code></a></td>
           </tr>
           <tr data-trust-cat="walks">
             <td><strong>End-to-End Browser &amp; Role Walks</strong></td>
-            <td>Walks sign-in, folder creation, WebDAV upload, Share Link creation/password/expiry/revocation, Group Admin management, and Empty-State previews.</td>
-            <td><code>test/web.test.ts</code> · <code>test/community.test.ts</code></td>
-            <td class="pass">✓ Verified in CI</td>
+            <td>Walks login (<code>__Host-files_session</code>), folder creation, WebDAV upload, Share Link creation/password/expiry/revocation, role-hidden <code>Groups</code> nav for non-admins, and member add/remove for admins.</td>
+            <td><a href="https://github.com/russlittle/zthr-files/blob/main/test/web.test.ts" target="_blank" rel="noopener"><code>test/web.test.ts</code></a> · <a href="https://github.com/russlittle/zthr-files/blob/main/test/community.test.ts" target="_blank" rel="noopener"><code>community.test.ts</code></a></td>
           </tr>
           <tr data-trust-cat="tests">
             <td><strong>Crash-Safe WAL &amp; Zero Orphan Blobs</strong></td>
-            <td>Simulates mid-write crashes and torn log lines, verifying zero acknowledged data loss and zero orphaned blobs after deletes.</td>
-            <td><code>test/wal.test.ts</code> · <code>test/state.test.ts</code></td>
-            <td class="pass">✓ Verified in CI</td>
+            <td>Tests mid-write torn log truncation on startup, fail-closed rejection of corrupt mid-log lines, and zero orphaned physical blobs after user deletion.</td>
+            <td><a href="https://github.com/russlittle/zthr-files/blob/main/test/wal.test.ts" target="_blank" rel="noopener"><code>test/wal.test.ts</code></a> · <a href="https://github.com/russlittle/zthr-files/blob/main/test/state.test.ts" target="_blank" rel="noopener"><code>state.test.ts</code></a></td>
           </tr>
           <tr data-trust-cat="bench">
             <td><strong>9-Point Superiority Scorecard &amp; 25k Load</strong></td>
-            <td>Measures 99.80% <code>PATCH</code> delta-sync bandwidth savings, SHA-256 deduplication, and 25,000-file throughput on every CI run.</td>
-            <td><code>node tools/superiority.ts</code> · <code>node tools/load.ts</code></td>
-            <td class="pass">✓ Verified in CI</td>
+            <td>Measured: 2 MiB edit via <code>PATCH</code> transfers <strong>4 KiB (99.80% saved)</strong>; 25,000 small-file uploads run at <strong>1,779/sec (7.3 ms p95)</strong>; root ETag check takes <strong>0.7 ms</strong>.</td>
+            <td><a href="https://github.com/russlittle/zthr-files/blob/main/tools/superiority.ts" target="_blank" rel="noopener"><code>tools/superiority.ts</code></a> · <a href="https://github.com/russlittle/zthr-files/blob/main/tools/load.ts" target="_blank" rel="noopener"><code>load.ts</code></a></td>
           </tr>
           <tr data-trust-cat="bench">
             <td><strong>Nextcloud 32.0.15 Parity Oracle &amp; Docs Gate</strong></td>
-            <td>Confirms unchanged client compatibility against Nextcloud 32 and enforces that all 25 features remain documented across README and docs.</td>
-            <td><code>node tools/oracle.ts</code> · <code>node tools/docs-check.ts</code></td>
-            <td class="pass">✓ Verified in CI</td>
+            <td>Side-by-side step replay against Nextcloud 32.0.15 plus CI-enforced check verifying all 25 features are documented in <code>README.md</code> and <code>docs/</code>.</td>
+            <td><a href="https://github.com/russlittle/zthr-files/blob/main/tools/oracle.ts" target="_blank" rel="noopener"><code>tools/oracle.ts</code></a> · <a href="https://github.com/russlittle/zthr-files/blob/main/tools/docs-check.ts" target="_blank" rel="noopener"><code>docs-check.ts</code></a></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="trust-note" style="margin-top:1rem">Inspect live CI runs on <a href="https://github.com/russlittle/zthr-files/actions">GitHub Actions</a> or review the <a href="security.html">Security Architecture &amp; Threat Model</a>.</p>
   </section>
 
   <div class="band-dark">
