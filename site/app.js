@@ -190,3 +190,23 @@ if (ciMeta && ciLink && ciTitle) {
       ciMeta.textContent = 'View live workflow runs directly on GitHub Actions.';
     });
 }
+
+// Evidence Glass Box search & expand/collapse
+const evSearch = document.getElementById('ev-search');
+const evFiles = [...document.querySelectorAll('.ev-file')];
+if (evFiles.length) {
+  if (evSearch) {
+    evSearch.addEventListener('input', () => {
+      const q = (evSearch.value || '').trim().toLowerCase();
+      evFiles.forEach((d) => {
+        const hit = !q || (d.textContent || '').toLowerCase().includes(q);
+        d.style.display = hit ? '' : 'none';
+        if (q && hit) d.open = true;
+      });
+    });
+  }
+  const exp = document.getElementById('ev-expand');
+  const col = document.getElementById('ev-collapse');
+  if (exp) exp.addEventListener('click', () => evFiles.forEach((d) => { d.open = true; }));
+  if (col) col.addEventListener('click', () => evFiles.forEach((d) => { d.open = false; }));
+}
