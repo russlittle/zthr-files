@@ -119,6 +119,7 @@ test('compliance: toggleable User Agreement gate, compartments, No-Access locks,
 
     // Admin views /apps/files/compliance and exports JSON & CSV
     const compPage = await (await anaAs('/apps/files/compliance')).text();
+    assert.match(compPage, /Admin Glass Panel of Trust/);
     assert.match(compPage, /SOC 2 Trust Services Posture/);
     assert.match(compPage, /Program-Alpha/);
     assert.match(compPage, /NO ACCESS/);
