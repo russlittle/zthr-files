@@ -175,3 +175,79 @@ test('compliance: toggleable User Agreement gate, compartments, No-Access locks,
     await s.close();
   }
 });
+
+test('admin: ⚙ Admin provisioning UI adds users, toggles roles, and disables accounts', async () => {
+  const s = await start();
+  try {
+    const { as: anaAs, token: anaToken } = await signIn(s, 'ana');
+    const { as: benAs } = await signIn(s, 'ben');
+
+    // Non-admin does not see ⚙ Admin link and cannot access /apps/files/admin
+    const benHome = await (await benAs('/apps/files')).text();
+    assert.equal(benHome.includes('/apps/files/admin'), false);
+    assert.equal((await benAs('/apps/files/admin')).status, 403);
+
+    // Admin sees ⚙ Admin link and can load /apps/files/admin
+    const anaHome = await (await anaAs('/apps/files')).text();
+    assert.match(anaHome, /href="\/apps\/files\/admin"[^>]*>⚙ Admin<\/a>/);
+    const adminRes = await anaAs('/apps/files/admin');
+    assert.equal(adminRes.status, 200);
+    const adminHtml = await adminRes.text();
+    assert.match(adminHtml, /Admin &amp; User Provisioning/);
+
+    // Provision a new admin user carol@zthr.ai
+    const addRes = await anaAs('/apps/files/admin/user/add', form({
+      requesttoken: anaToken,
+      userid: 'carol@zthr.ai',
+      display: 'Carol ZTHR',
+      password: 'carol-strong-pass-123',
+      quota: '10 GB',
+      admin: '1',
+    }));
+    assert.equal(addRes.status, 303);
+    assert.match(addRes.headers.get('location') ?? '', /note=/);
+
+    const afterAddHtml = await (await anaAs('/apps/files/admin')).text();
+    assert.match(afterAddHtml, /carol@zthr\.ai/);
+    assert.match(afterAddHtml, /Carol ZTHR/);
+
+    // New user can sign in
+    const carolLogin = await s.anon('/login', form({ user: 'carol@zthr.ai', password: 'carol-strong-pass-123', next: '/apps/files' }));
+    assert.equal(carolLogin.status, 303);
+
+    // Toggle role and disable carol@zthr.ai
+    const demoteRes = await anaAs('/apps/files/admin/user/update', form({
+      requesttoken: anaToken,
+      userid: 'carol@zthr.ai',
+      op: 'toggle_admin',
+    }));
+    assert.equal(demoteRes.status, 303);
+
+    const disableRes = await anaAs('/apps/files/admin/user/update', form({
+      requesttoken: anaToken,
+      userid: 'carol@zthr.ai',
+      op: 'toggle_enabled',
+    }));
+    assert.equal(disableRes.status, 303);
+
+    // Disabled user cannot log in
+    const carolDisabledLogin = await s.anon('/login', form({ user: 'carol@zthr.ai', password: 'carol-strong-pass-123', next: '/apps/files' }));
+    assert.equal(carolDisabledLogin.status, 401);
+
+    // Self-demote is blocked
+    const selfRes = await anaAs('/apps/files/admin/user/update', form({
+      requesttoken: anaToken,
+      userid: 'ana',
+      op: 'toggle_admin',
+    }));
+    assert.equal(selfRes.status, 303);
+    assert.equal((await anaAs('/apps/files/admin')).status, 200);
+
+    const actions = s.files.auditEntries().map((e) => e.action);
+    assert.ok(actions.includes('user.provisioned'));
+    assert.ok(actions.includes('user.role'));
+    assert.ok(actions.includes('user.status'));
+  } finally {
+    await s.close();
+  }
+});

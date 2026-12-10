@@ -20,7 +20,7 @@ import { NotFound } from '../blocks/tree/index.ts';
 import type { Files } from './app.ts';
 import { FEATURES } from './features.ts';
 import { esc, fields, header, signInAs, statusOf, text, type Reply, type Req } from './http.ts';
-import { VERSION } from './ocs.ts';
+import { VERSION, quotaBytes } from './ocs.ts';
 import type { Person } from './state.ts';
 
 const CRC_TABLE = (() => {
@@ -200,7 +200,7 @@ label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.25rem;color:
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:40rem){td.hide,th.hide{display:none}.hwrap,main{padding-left:1.25rem;padding-right:1.25rem}}
 </style></head><body>
-<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--hfg);font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/shares">Shares &amp; Links</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a>${who.person.admin || (who.person.groupAdmins?.length ?? 0) > 0 ? '<a href="/apps/files/groups">Groups</a>' : ''}${who.person.admin ? '<a href="/apps/files/compliance">Compliance &amp; Audit</a>' : ''}<a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/evidence.html">Evidence</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem"><button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme" style="background:var(--card);color:var(--hfg);border-color:var(--line);padding:.36rem .62rem;font-size:.9rem">🌙</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:var(--hmute);font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
+<header><div class="hwrap"><div style="display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap"><a href="/apps/files" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--hfg);font-weight:800;font-size:1.1rem"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfapp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfapp)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".92"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg><span>ZTHR Files</span></a>${who ? `<nav aria-label="Primary"><a href="/apps/files">Files</a><a href="/apps/files?fav=1">Favorites</a><a href="/apps/files/shares">Shares &amp; Links</a><a href="/apps/files/activity">Activity &amp; Dedup</a><a href="/apps/files/devices">Devices</a>${who.person.admin || (who.person.groupAdmins?.length ?? 0) > 0 ? '<a href="/apps/files/groups">Groups</a>' : ''}${who.person.admin ? '<a href="/apps/files/compliance">Compliance &amp; Audit</a>' : ''}<a href="/apps/files/help">Training &amp; Help</a><a href="/apps/files/about">About</a></nav>` : `<nav aria-label="Primary"><a href="https://zthr-files-site-567326777025.us-central1.run.app/">Overview</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/evidence.html">Evidence</a><a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a><a href="https://github.com/russlittle/zthr-files">GitHub</a></nav>`}</div><div style="display:flex;align-items:center;gap:.65rem">${who?.person.admin ? '<a class="btn btn-sm" href="/apps/files/admin" title="Admin &amp; User Provisioning" aria-label="Admin &amp; User Provisioning">⚙ Admin</a>' : ''}<button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme" style="background:var(--card);color:var(--hfg);border-color:var(--line);padding:.36rem .62rem;font-size:.9rem">🌙</button>${who ? `<form method="post" action="/logout"><input type="hidden" name="requesttoken" value="${esc(who.csrf)}"><span style="color:var(--hmute);font-size:.9rem;margin-right:.6rem">${esc(who.person.display)}</span><button type="submit">Sign out</button></form>` : ''}</div></div></header>
 <main>${body}</main><script src="/apps/files/files.js" defer></script></body></html>`;
 
 const emptyState = (badge: string, title: string, desc: string, svg: string, cta = '') =>
@@ -475,6 +475,44 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
         files.setCompliancePolicy(user, { auditEnabled, agreementRequired, agreementVersion, agreementTitle, agreementText });
         return { status: 303, headers: { location: `/apps/files/compliance?note=${encodeURIComponent('Updated compliance & audit policy.')}` } };
       }
+      if (p === '/apps/files/admin/user/add') {
+        if (!who.person.admin) return page(403, 'Not allowed', '<h1>Only administrators provision accounts</h1>', who);
+        const adminBack = (note: string) => ({ status: 303, headers: { location: `/apps/files/admin?note=${encodeURIComponent(note)}` } });
+        const userid = (f['userid'] ?? '').trim();
+        const display = (f['display'] ?? '').trim();
+        const password = f['password'] ?? '';
+        const quotaRaw = (f['quota'] ?? '').trim();
+        const makeAdmin = f['admin'] === '1';
+        if (!/^[a-zA-Z0-9_.@-]{1,64}$/.test(userid)) return adminBack('Login name must be 1 to 64 letters, digits, dots, dashes, underscores, or @.');
+        if (files.person(userid)) return adminBack(`Account ${userid} already exists.`);
+        if (password.length < 10) return adminBack('Password must be at least 10 characters.');
+        const quota = quotaRaw ? quotaBytes(quotaRaw) : undefined;
+        await files.addPerson(userid, password, { ...(display ? { display } : {}), admin: makeAdmin, ...(quota !== undefined ? { quota } : {}) });
+        files.recordAudit(user, userid, 'user.provisioned', userid, `admin=${makeAdmin}`);
+        return adminBack(`Provisioned account ${userid}${makeAdmin ? ' (admin)' : ''}.`);
+      }
+      if (p === '/apps/files/admin/user/update') {
+        if (!who.person.admin) return page(403, 'Not allowed', '<h1>Only administrators manage accounts</h1>', who);
+        const adminBack = (note: string) => ({ status: 303, headers: { location: `/apps/files/admin?note=${encodeURIComponent(note)}` } });
+        const targetId = (f['userid'] ?? '').trim();
+        const op = (f['op'] ?? '').trim();
+        const target = files.person(targetId);
+        if (!target) return adminBack('User not found.');
+        if (targetId === user) return adminBack('You cannot demote or disable your own active admin account.');
+        if (op === 'toggle_admin') {
+          const nextAdmin = !target.admin;
+          files.updatePerson(targetId, { admin: nextAdmin });
+          files.recordAudit(user, targetId, 'user.role', targetId, `admin=${nextAdmin}`);
+          return adminBack(`${targetId} is now ${nextAdmin ? 'an administrator' : 'a standard user'}.`);
+        }
+        if (op === 'toggle_enabled') {
+          const nextEnabled = !!target.disabled;
+          await files.setEnabled(targetId, nextEnabled);
+          files.recordAudit(user, targetId, 'user.status', targetId, `enabled=${nextEnabled}`);
+          return adminBack(`${targetId} is now ${nextEnabled ? 'enabled' : 'disabled'}.`);
+        }
+        return adminBack('Unsupported user action.');
+      }
       if (p === '/apps/files/compliance/compartment') {
         if (!who.person.admin) return page(403, 'Not allowed', '<h1>Only administrators manage compartments</h1>', who);
         const op = (f['op'] ?? 'set').trim();
@@ -505,6 +543,7 @@ export async function web(files: Files, r: Req, origin: string): Promise<Reply> 
   if (p === '/apps/files/devices') return devicesPage(files, r, who);
   if (p === '/apps/files/preview' || p === '/index.php/core/preview') return previewPage(files, r, who);
   if (p === '/apps/files/groups') return groupsPage(files, r, who);
+  if (p === '/apps/files/admin') return adminPage(files, r, who);
   if (p === '/apps/files/compliance') return compliancePage(files, r, who);
   if (p === '/apps/files/compliance/export') return complianceExport(files, r, who);
   if (p === '/apps/files/agreement') return agreementPage(files, r, who);
@@ -809,6 +848,57 @@ function agreementPage(files: Files, r: Req, who: Who, err = '', nextOverride?: 
       <a class="btn" href="/apps/files/help">View Training &amp; Help</a>
     </div>
   </form>
+</div>`,
+    who,
+  );
+}
+
+async function adminPage(files: Files, r: Req, who: Who): Promise<Reply> {
+  if (!who.person.admin) return page(403, 'Not allowed', '<h1>Only administrators manage accounts &amp; provisioning</h1>', who);
+  const note = r.url.searchParams.get('note') ?? '';
+  const csrf = `<input type="hidden" name="requesttoken" value="${esc(who.csrf)}">`;
+  const people = files.people().sort((a, b) => a.id.localeCompare(b.id));
+  const adminsCount = people.filter((p) => p.admin).length;
+  const disabledCount = people.filter((p) => p.disabled).length;
+  const rows = people.map((p) => {
+    const isSelf = p.id === who.person.id;
+    const roleBadge = p.admin ? '<span style="color:#4f46e5;font-weight:700">Admin</span>' : '<span class="muted">User</span>';
+    const statusBadge = p.disabled ? '<span style="color:#e11d48;font-weight:700">Disabled</span>' : '<span style="color:#10b981;font-weight:700">Active</span>';
+    const actions = isSelf
+      ? '<span class="muted">Current session</span>'
+      : `<form method="post" action="/apps/files/admin/user/update" class="inline">${csrf}<input type="hidden" name="userid" value="${esc(p.id)}"><input type="hidden" name="op" value="toggle_admin"><button type="submit" class="btn-sm">${p.admin ? 'Remove Admin' : 'Make Admin'}</button></form> <form method="post" action="/apps/files/admin/user/update" class="inline">${csrf}<input type="hidden" name="userid" value="${esc(p.id)}"><input type="hidden" name="op" value="toggle_enabled"><button type="submit" class="btn-sm ${p.disabled ? '' : 'btn-danger'}">${p.disabled ? 'Enable' : 'Disable'}</button></form>`;
+    return `<tr><td><strong>${esc(p.id)}</strong></td><td>${esc(p.display)}</td><td>${roleBadge}</td><td>${statusBadge}</td><td class="num">${p.quota === null ? 'Unlimited' : size(p.quota)}</td><td>${p.groups.length ? esc(p.groups.join(', ')) : '<span class="muted">—</span>'}</td><td><div class="actions">${actions} <a class="btn btn-sm" href="/apps/files/devices?user=${encodeURIComponent(p.id)}">Devices</a></div></td></tr>`;
+  });
+  return page(
+    200,
+    'Admin & Provisioning',
+    `<h1>Admin Account Access &amp; Provisioning</h1>
+<nav aria-label="Folder path"><ol><li><a href="/apps/files">Your files</a></li><li aria-current="page">Admin</li></ol></nav>
+${note ? `<div class="note" role="status">${esc(note)}</div>` : ''}
+<div class="stat-grid">
+  <div class="stat-card"><strong>${people.length}</strong><span>Total Accounts</span></div>
+  <div class="stat-card"><strong>${adminsCount}</strong><span>Administrators</span></div>
+  <div class="stat-card"><strong>${disabledCount}</strong><span>Disabled Accounts</span></div>
+  <div class="stat-card"><strong><a href="/apps/files/compliance">Open Compliance &amp; Glass Box →</a></strong><span>Audit Ledger, SOC 2 &amp; Compartments</span></div>
+</div>
+
+<h2>Provision New Account</h2>
+<form method="post" action="/apps/files/admin/user/add" class="bar">
+  ${csrf}
+  <div><label for="adm-uid">Login name (or email)</label><input id="adm-uid" name="userid" type="text" required placeholder="alice@zthr.ai"></div>
+  <div><label for="adm-disp">Display name</label><input id="adm-disp" name="display" type="text" placeholder="Alice Smith"></div>
+  <div><label for="adm-pw">Password (min 10 chars)</label><input id="adm-pw" name="password" type="password" required minlength="10" placeholder="Strong passphrase"></div>
+  <div><label for="adm-quota">Quota (optional)</label><input id="adm-quota" name="quota" type="text" placeholder="e.g. 10 GB" style="width:8rem"></div>
+  <label style="display:inline-flex;align-items:center;gap:.4rem;color:var(--fg)"><input type="checkbox" name="admin" value="1"> Grant Admin</label>
+  <button type="submit" class="primary">Create Account</button>
+</form>
+
+<h2>Account Directory</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Login</th><th scope="col">Display</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col" class="num">Quota</th><th scope="col">Groups</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+    <tbody>${rows.join('')}</tbody>
+  </table>
 </div>`,
     who,
   );
