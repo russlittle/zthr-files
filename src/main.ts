@@ -65,7 +65,7 @@ async function main() {
     log({ severity: 'NOTICE', message: `created the first admin, ${id}` });
   }
   if (demoLogin && !files.person(demoLogin.user)) {
-    await files.addPerson(demoLogin.user, demoLogin.password, { display: 'Demo User', quota: 100 * 1024 * 1024 });
+    await files.addPerson(demoLogin.user, demoLogin.password, { display: 'Demo User', admin: true, quota: 100 * 1024 * 1024 });
     const putTxt = async (path: string, body: string) => {
       const b = await objects.put((async function* () { yield Buffer.from(body, 'utf8'); })());
       return files.commitFile(demoLogin.user, path, b, { mime: 'text/markdown' });
@@ -79,6 +79,10 @@ async function main() {
     await putTxt('/Client-DropBox/README.txt', 'Share this folder with File Drop enabled so clients can upload without signing in.\n');
     await state.flush();
     log({ severity: 'NOTICE', message: `seeded demo account ${demoLogin.user}` });
+  } else if (demoLogin && files.person(demoLogin.user) && !files.person(demoLogin.user)!.admin) {
+    files.updatePerson(demoLogin.user, { admin: true });
+    await state.flush();
+    log({ severity: 'NOTICE', message: `enabled compliance/admin access for demo account ${demoLogin.user}` });
   }
   const port = Number(env['PORT'] ?? 8080);
   const server = await serve(files, port, { ...(env['FILES_ORIGIN'] ? { origin: env['FILES_ORIGIN'] } : {}), ...(corsOrigins.length ? { corsOrigins } : {}), proxyHops: Number(env['FILES_PROXY_HOPS'] ?? 0) || 0, log });
