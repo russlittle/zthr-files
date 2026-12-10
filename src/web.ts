@@ -188,7 +188,14 @@ td .bar{background:transparent;border:0;box-shadow:none;padding:0;margin:0;align
 .stat-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}.stat-card strong{display:block;font-size:1.25rem;letter-spacing:-.02em}.stat-card span{font-size:.8rem;color:var(--muted)}
 label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.25rem;color:var(--muted)}input[type=text],input[type=password],select{font:inherit;padding:.52rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
 .muted{color:var(--muted);font-size:.92rem}.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:1.1rem 1.25rem;border-radius:12px;margin:0 0 1.2rem;box-shadow:0 6px 18px -6px rgba(15,23,42,.06)}
-.auth-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.75rem;max-width:28rem;box-shadow:0 18px 40px -12px rgba(15,23,42,.12);margin:1rem 0 1.5rem}
+.auth-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2rem;width:100%;max-width:27rem;box-shadow:0 22px 48px -14px rgba(15,23,42,.14)}
+.auth-shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,27rem);gap:2.5rem;align-items:center;padding:1.5rem 0 2rem}
+.auth-hero h1{font-size:clamp(1.9rem,3.4vw,2.55rem);line-height:1.1;margin:.5rem 0 .85rem;letter-spacing:-.03em}
+.auth-points{display:grid;gap:.8rem;margin:1.35rem 0 0}
+.auth-point{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;box-shadow:0 4px 12px -4px rgba(15,23,42,.05)}
+.auth-point strong{display:block;font-size:.94rem;margin-bottom:.15rem}
+.auth-point span{font-size:.86rem;color:var(--muted)}
+@media (max-width:52rem){.auth-shell{grid-template-columns:1fr;gap:1.5rem}.auth-card{max-width:none}}
 .err{color:#e11d48;font-weight:700}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:40rem){td.hide,th.hide{display:none}.hwrap,main{padding-left:1.25rem;padding-right:1.25rem}}
@@ -219,21 +226,32 @@ const page = (status: number, title: string, body: string, who?: { person: Perso
 });
 
 const loginForm = (next: string, err = '', user = '', status = err ? 401 : 200, headers: Record<string, string> = {}, demo?: { readonly user: string; readonly password: string }) =>
-  page(status, 'Sign in', `<div class="auth-card"><h1>Sign in to ZTHR Files</h1>
-<p class="muted" style="margin-top:0">Fast, zero-bloat personal and team cloud storage. Sign in with the account created by your administrator (or <code>FILES_ADMIN</code> on first start).</p>
-${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}<form method="post" action="/login">
-<input type="hidden" name="next" value="${esc(next)}">
-<p><label for="user">Login name</label><input type="text" id="user" name="user" autocomplete="username" required value="${esc(user)}" style="width:100%"></p>
-<p><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required style="width:100%"></p>
-<p style="margin-bottom:0"><button class="primary" type="submit" style="width:100%">Sign in</button></p></form>
-${demo ? `<div style="margin-top:1.1rem;padding:.85rem 1rem;border-radius:10px;background:var(--hover);border:1px solid var(--line)"><strong style="display:block;margin-bottom:.25rem">Try the Live Demo</strong><span class="muted">Login: <code>${esc(demo.user)}</code> · Password: <code aria-label="hidden">••••••••••••</code></span><p style="margin:.55rem 0 0"><button type="button" id="fill-demo" data-user="${esc(demo.user)}" data-pass="${esc(demo.password)}">Fill Demo Credentials</button></p></div>` : ''}</div>
-<div class="note" style="max-width:40rem;margin-top:1.5rem">
-  <strong>New to ZTHR Files?</strong>
-  <ul style="margin:.4rem 0 0;padding-left:1.2rem">
-    <li><strong>Web workspace:</strong> Upload files, search across names, tags, and text content, star favorites, diff versions, download folder ZIPs, and share password-protected or File Drop links.</li>
-    <li><strong>Desktop &amp; mobile sync:</strong> Point any Nextcloud-compatible sync app or standard WebDAV client to this server's URL (WebDAV root: <code>/remote.php/dav/files/&lt;login&gt;/</code>). Browser sign-in issues a scoped device password automatically.</li>
-    <li><strong>Learn more:</strong> <a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs &amp; API</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training Guide</a> · <a href="https://zthr-files-site-567326777025.us-central1.run.app/security.html">Security</a> · <a href="https://github.com/russlittle/zthr-files">GitHub</a> · <a href="https://zthr.ai">Built with ZTHR</a></li>
-  </ul>
+  page(status, 'Sign in', `<div class="auth-shell">
+  <div class="auth-hero">
+    <span class="empty-badge">Zero-Bloat Cloud Drive · Scale to Zero</span>
+    <h1>Private file sync, built to audit.</h1>
+    <p class="muted" style="font-size:1.02rem;max-width:34rem;margin:0">Store, search inside documents, diff versions, lock compartments, and share File Drop or View-Only links—with zero PHP, zero external databases, and full SHA-256 verification.</p>
+    <div class="auth-points">
+      <div class="auth-point"><strong>Web &amp; Native Sync</strong><span>Use the browser workspace or point Nextcloud Desktop, iOS, Android, and WebDAV clients to <code>/remote.php/dav/files/&lt;login&gt;/</code>.</span></div>
+      <div class="auth-point"><strong>Compliance &amp; Compartments Built In</strong><span>Write-only SHA-256 audit ledger, SOC 2 posture, <code>No Access</code> compartment locks, and toggleable User Agreement gate.</span></div>
+      <div class="auth-point"><strong>Glass Box Verified</strong><span>Inspect all <a href="https://zthr-files-site-567326777025.us-central1.run.app/evidence.html">111+ automated tests &amp; benchmarks</a> or review <a href="https://zthr-files-site-567326777025.us-central1.run.app/docs.html">Tech Docs</a> and <a href="https://zthr-files-site-567326777025.us-central1.run.app/training.html">Training</a>.</span></div>
+    </div>
+  </div>
+  <div class="auth-card">
+    <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:.75rem">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="zfl" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#zfl)"/><path d="M8 12.5A2.5 2.5 0 0 1 10.5 10h4l2 2H22a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 21.5v-9Z" fill="#fff" fill-opacity=".95"/><path d="M13 17.5h6M16 14.5v6" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg>
+      <h2 style="margin:0;font-size:1.3rem">Sign in to ZTHR Files</h2>
+    </div>
+    <p class="muted" style="margin:0 0 1rem;font-size:.9rem">Enter the account created by your administrator (or <code>FILES_ADMIN</code> on first start).</p>
+    ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="${esc(next)}">
+      <p><label for="user">Login name</label><input type="text" id="user" name="user" autocomplete="username" required value="${esc(user)}" style="width:100%;padding:.62rem .8rem"></p>
+      <p><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required style="width:100%;padding:.62rem .8rem"></p>
+      <p style="margin:1rem 0 0"><button class="primary" type="submit" style="width:100%;padding:.68rem 1rem;font-size:.95rem">Sign in</button></p>
+    </form>
+    ${demo ? `<div style="margin-top:1.15rem;padding:.95rem 1rem;border-radius:12px;background:var(--hover);border:1px solid var(--line)"><strong style="display:block;margin-bottom:.25rem;font-size:.92rem">Try the Live Demo</strong><span class="muted" style="font-size:.86rem">Login: <code>${esc(demo.user)}</code> · Password: <code aria-label="hidden">••••••••••••</code></span><p class="muted" style="margin:.3rem 0 .6rem;font-size:.82rem">Includes full <strong>Compliance &amp; Audit</strong> and <strong>Admin Glass Panel</strong> access.</p><button type="button" id="fill-demo" data-user="${esc(demo.user)}" data-pass="${esc(demo.password)}" style="width:100%">Fill Demo Credentials</button></div>` : ''}
+  </div>
 </div>`, undefined, headers);
 
 const safeNext = (n: string | undefined) => (n && n.startsWith('/apps/files') ? n : '/apps/files');
